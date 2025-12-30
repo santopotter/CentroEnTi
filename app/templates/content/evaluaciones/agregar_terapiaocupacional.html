@@ -1,0 +1,104 @@
+
+<form id="formAgregartocup">
+  <input type="hidden" name="id" value="{{ tocup.id_estudiante }}">
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ tocup.nombre_completo }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ tocup.rutdv }}" readonly>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <label for="gestion" class="form-label"><b>Año</b></label>
+        <input type="text" class="form-control" name="gestion"  required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="semestre" class="form-label"><b>Semestre</b></label>
+        <input type="text" class="form-control" name="semestre"  required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="rut_evaluador" class="form-label"><b>Rut evaluador</b></label>
+        <input type="text" class="form-control" name="rut_evaluador">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="fecha_evaluacion" class="form-label"><b>Fecha evaluación</b></label>
+        <input type="date" class="form-control" name="fecha_evaluacion" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="par_reev" class="form-label"><b>Reevvaluación</b></label>
+        <input type="text" class="form-control" name="par_reev" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="fortalezas" class="form-label"><b>Fortalezas</b></label>
+        <input type="text" class="form-control" name="fortalezas">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="debilidades" class="form-label"><b>Debilidades</b></label>
+        <input type="text" class="form-control" name="debilidades">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="sugerencias" class="form-label"><b>Sugerencias</b></label>
+        <input type="text" class="form-control" name="sugerencias">
+      </div>      
+      <div class="col-md-4 mb-3">
+        <label for="par_eva_pai_psicomotor" class="form-label"><b>Evaluación PAI psicomotor</b></label>
+        <input type="text" class="form-control" name="par_eva_pai_psicomotor">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="par_eva_pai_psicomotor" class="form-label"><b>Evaluación PAI psicomotor 2ndo semestre</b></label>
+        <input type="text" class="form-control" name="par_eva_pai_psicomotor">
+      </div>      
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_n1" class="form-label"><b>Perfil Sensorial Niños 1</b></label>
+        <input type="text" class="form-control" name="Perf_senso_n1" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_n2" class="form-label"><b>Perfil Sensorial Niños 2</b></label>
+        <input type="text" class="form-control" name="Perf_senso_n2" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_n3" class="form-label"><b>Perfil Sensorial Niños 3</b></label>
+        <input type="text" class="form-control" name="Perf_senso_n3" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_n4" class="form-label"><b>Perfil Sensorial Niños 4</b></label>
+        <input type="text" class="form-control" name="Perf_senso_n4" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_ja1" class="form-label"><b>Perfil Sensorial Jóvenes y Adultos 1</b></label>
+        <input type="text" class="form-control" name="Perf_senso_ja1" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_ja2" class="form-label"><b>Perfil Sensorial Jóvenes y Adultos 2</b></label>
+        <input type="text" class="form-control" name="Perf_senso_ja2" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_ja3" class="form-label"><b>Perfil Sensorial Jóvenes y Adultos 3</b></label>
+        <input type="text" class="form-control" name="Perf_senso_ja3" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="Perf_senso_ja4" class="form-label"><b>Perfil Sensorial Jóvenes y Adultos 4</b></label>
+        <input type="text" class="form-control" name="Perf_senso_ja4" >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="puntaje" class="form-label"><b>Puntaje</b></label>
+        <input type="text" class="form-control" name="puntaje"  >
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="puntaje" class="form-label"><b>Puntaje 2ndo semestre</b></label>
+        <input type="text" class="form-control" name="puntaje_b"  >
+      </div>      
+        <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <div class="col-sm-9">
+      <input type="number" name="estado_tocup" class="form-control" value="0" min="0" max="2" required>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Guardar</button>  </div>
+</form>

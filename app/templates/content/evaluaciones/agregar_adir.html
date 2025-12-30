@@ -1,0 +1,154 @@
+
+<form id="formAgregaradir">
+  <input type="hidden" name="id" value="{{ adir.id_estudiante }}">
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ adir.nombre_completo }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ adir.rutdv }}" readonly>
+    </div>
+  </div>
+
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Año</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="gestion" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Semestre</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="semestre" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Rut Evaluador</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rut_evaluador" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha Evaluación</label>
+    <div class="col-sm-9">
+      
+        <input type="date" name="fecha_evaluacion" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Resultado</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="resultado" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Observación</label>
+    <div class="col-sm-9">
+      
+        <textarea rows="3" name="observacion" class="form-control" required></textarea>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Análisis</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="analisis" class="form-control" required>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Conclusión</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="conclusion" class="form-control" required>
+      
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <div class="col-sm-9">
+      <input type="number" name="estado_adir" class="form-control" value="0" min="0" max="2" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Corte Interacción</label>
+    <div class="col-sm-9">
+      <input type="text" name="corte_int" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Algoritmo Interacción</label>
+    <div class="col-sm-9">
+      <input type="text" name="algor_int" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Corte Comunicación</label>
+    <div class="col-sm-9">
+      <input type="text" name="corte_com" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Algoritmo Comunicación</label>
+    <div class="col-sm-9">
+      <input type="text" name="algor_com" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Corte Conductas</label>
+    <div class="col-sm-9">
+      <input type="text" name="corte_con" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Algoritmo Conductas</label>
+    <div class="col-sm-9">
+      <input type="text" name="algor_con" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Corte Alteraciones en el desarrollo</label>
+    <div class="col-sm-9">
+      <input type="text" name="corte_alt" class="form-control" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Algoritmo Alteraciones en el desarrollo</label>
+    <div class="col-sm-9">
+      <input type="text" name="algor_alt" class="form-control" required>
+    </div>
+  </div>
+
+
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button type="submit" name="guardar" id="guardar" class="btn btn-primary">
+        <i class="fas fa-sync-alt"></i> Guardar
+      </button>
+    </div>
+  </div>
+</form>

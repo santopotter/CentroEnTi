@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Establecimientos</h1>
+<table border="1">
+<tr><th>Nombre</th><th>Dirección</th><th>Comuna</th><th>Representante</th>{% if current_user.es_admin() %}<th>Acciones</th>{% endif %}</tr>
+{% for e in establecimientos %}
+<tr>
+<td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td><td>{{ e[4] }}</td>
+{% if current_user.es_admin() %}
+<td>
+<a href="{{ url_for('establecimientos.editar_establecimiento', id=e[0]) }}">Editar</a> |
+<a href="{{ url_for('establecimientos.eliminar_establecimiento', id=e[0]) }}" onclick="return confirm('¿Eliminar establecimiento?');">Eliminar</a>
+</td>
+{% endif %}
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

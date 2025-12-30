@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Cursos</h1>
+<table border="1">
+<tr><th>Sigla</th><th>Descripción</th><th>Responsable</th>{% if current_user.es_admin() %}<th>Acciones</th>{% endif %}</tr>
+{% for c in cursos %}
+<tr>
+<td>{{ c[0] }}</td><td>{{ c[1] }}</td><td>{{ c[2] }}</td>
+{% if current_user.es_admin() %}
+<td>
+<a href="{{ url_for('cursos.editar_curso', sigla=c[0]) }}">Editar</a> |
+<a href="{{ url_for('cursos.eliminar_curso', sigla=c[0]) }}" onclick="return confirm('¿Eliminar curso?');">Eliminar</a>
+</td>
+{% endif %}
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

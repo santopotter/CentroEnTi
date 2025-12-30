@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+ <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+  
+<script src="{{ url_for('static', filename='js/jquery-3.6.0.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/jquery.dataTables.min.js') }}"></script>
+
+
+<script src="{{ url_for('static', filename='js/helpers/comunhelpers.js') }}"></script>
+
+ <script src="{{ url_for('static', filename='js/evaluaciones/listado_eval_fonoaudiologicos.js') }}"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/jquery.dataTables.min.css') }}">
+
+ 
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Listado Fonoaudiologicos</h1>
+</div>
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" method="post" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_listfonoaudio"
+            id="form_listfonoaudio" class="form-horizontal">
+           <div id="divDatos" class="row justify-content-center">
+             
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <label for="inputState" class="form-label">Establecimiento</label>
+                    <div id="selestablecimiento">
+                        <select class="form-control select-search" id="idestablecimiento" name="idestablecimiento" 
+                            required="">
+                            <option value="">-- Seleccione una opción --</option>
+                        </select>
+                    </div>
+                </div>
+               
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                    <label for="listacurso" class="form-label">Curso</label>
+                    <select class="form-control select-search" id="idcurso" name="idcurso"
+                       required="">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 text-end">
+                    <br>
+                     <button type="submit" name="procesar" id="procesar" class="btn btn-primary"><i
+                                class="fas fa-sync-alt"></i> Procesar</button>
+                </div>
+            </div>  
+              <!-- <div class="row" id="loading" >
+                <div class="d-flex justify-content-center">
+                    <img src="{{ url_for('static', filename='img/loading2.gif')}}" width="50"  height="50" class="align-middle" >
+                </div>
+             </div>     --> 
+             
+        </form>
+    </div>
+      <div class="row card shadow-0 mt-4" id="log">
+        <div class="mt-2 pt-2">
+            <div class="row justify-content-center">
+                <div class="table-responsive col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <table id="miTabla" class="table table-striped"  cellspacing="2">
+                        <thead id="cabeceratabla"></thead>
+                        <tbody id="cuerpotabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ {% endblock %}
+

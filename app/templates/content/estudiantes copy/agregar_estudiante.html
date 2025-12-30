@@ -1,0 +1,115 @@
+
+<form id="formAgregarEstudiante"  class="form-horizontal">
+  
+  
+  <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" required>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="rut" class="form-control" maxlength="12" required>
+    </div>
+  </div>  
+  <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">Nacionalidad</label>
+      <div class="col-sm-9"> 
+         <select class="form-control select-search" id="idnacionalidad" name="idnacionalidad"  required="">
+              <option value="">-- Seleccione una opción --</option>
+        </select>
+      </div>
+  </div> 
+   <div  class="row mb-3">
+    <div class="col-sm-6">
+      <div  class="row mb-3">
+         <label class="col-sm-6 col-form-label">Fecha de nacimiento</label>
+        <div class="col-sm-6">
+        <input type="date" name="fecnacimiento" class="form-control" required>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div  class="row mb-3">
+        <label class="col-sm-6 form-check-label" for="junaebswitch">¿Tiene Junaeb?</label>
+              <div class="col-sm-6"> 
+                  <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" name="junaebswitch" id="junaebswitch">
+                </div>
+              </div>   
+      </div>
+    </div>
+  </div> 
+
+    <hr><h4 class="text-primary" >Datos de Familia</h4>
+     <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre 1°Apoderado</label>
+      <div class="col-sm-9">
+      <input type="text" name="apoderado1" class="form-control" required>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre 2° Apoderado</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="apoderado2" class="form-control">
+    </div>
+  </div> 
+<div  class="row mb-3">
+    <div class="col-sm-6"> 
+       <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Participacion</label>
+           <div class="col-sm-6"> 
+              <select class="form-control select-search" id="participacion" name="participacion" required="">
+                  <option value="">-- Seleccionar --</option>
+                  <option value="S">Siempre</option>
+                  <option value="O">Ocasionalmente</option>
+                  <option value="N">Nunca</option>
+              </select> 
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6"> 
+      <div  class="row mb-3"> 
+         <label class="col-sm-6 col-form-label">Puntuacion</label>
+        <div class="col-sm-6">
+            <input type="number" name="puntuacion" class="form-control" value=0 min="0" max="10" >
+        </div>
+      </div>        
+    </div>
+  </div> 
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto importante</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="aimportante" class="form-control form-control-lg">
+    </div>
+  </div> 
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto Parental</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="aparental" class="form-control form-control-lg">
+    </div>
+  </div> 
+    <div class="row mb-3">
+      <div class="col text-end">
+        <button type="submit" name="guardar" id="guardar"  class="btn btn-primary">
+          <i class="fas fa-sync-alt"></i> Guardar
+        </button>
+      </div>
+    </div>
+ 
+</form>
+<!-- 
+<script>
+
+  $('#formAgregarEstudiante').submit(function(e) {
+    e.preventDefault();
+    alert("entra a agregar")
+    $.post('/estudiantes/agregar', $(this).serialize(), function(data) {
+      alert("Estudiante agregado correctamente.");
+      location.reload();
+    });
+  });
+</script>
+ -->

@@ -1,0 +1,114 @@
+
+
+<form id="formEditarEstudiante"  class="form-horizontal">
+   <input type="hidden" name="id" value="{{ estudiante.id_estudiante }}">
+  <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ estudiante.nombre_completo }}" required>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="rut" class="form-control" value="{{ estudiante.rutdv }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre Social</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre" class="form-control" value="{{ estudiante.nombre }}" required>
+    </div>
+  </div>
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Edad</label>
+    <div class="col-sm-9">
+      <input type="text" name="edad" class="form-control" value="{{ estudiante.edad }}" required>
+    </div>
+  </div>
+  
+  
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee" class="form-control" value="{{ estudiante.nee }}" required>
+    </div>
+  </div>
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Proyección NEE</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee_proyeccion" class="form-control" value="{{ estudiante.nee_proyeccion }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2022</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2022" class="form-control" value="{{ estudiante.nee2022 }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2021</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2021" class="form-control" value="{{ estudiante.nee2021 }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2020</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2020" class="form-control" value="{{ estudiante.nee2020 }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2019</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2019" class="form-control" value="{{ estudiante.nee2019 }}" required>
+    </div>
+  </div>        
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2018</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2018" class="form-control" value="{{ estudiante.nee2018 }}" required>
+    </div>
+  </div>  
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Repitencia</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="repitencia" class="form-control" value="{{ estudiante.repitencia }}" required>
+    </div>
+  </div>
+  <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">Nacionalidad</label>
+      <div class="col-sm-9"> 
+        <input type="text" name="nacionalidad" class="form-control" value="{{ estudiante.nacionalidad }}" readonly >
+      </div>
+  </div> 
+   <div  class="row mb-3">
+      <div class="col-sm-6">
+        <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Fecha de nacimiento</label>
+          <div class="col-sm-6">
+          <input type="date" name="fecnacimiento" class="form-control" value="{{ estudiante.fecnacimiento }}" required>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div  class="row mb-3">
+          <label class="col-sm-6 form-check-label" for="junaebswitch">¿Tiene Junaeb?</label>
+                <div class="col-sm-6"> 
+                    <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" name="junaebswitch" id="junaebswitch"
+                           {% if estudiante.junaeb == 1 %}checked{% endif %}>
+                    </div>
+                </div>   
+        </div>
+      </div>
+  </div> 
+  <div class="row mb-3">
+      <div class="col text-end">
+        <button type="submit" name="actualizar" id="actualizar"  class="btn btn-primary">
+          <i class="fas fa-save"></i> Actualizar
+        </button>
+      </div>
+    </div>
+
+</form>

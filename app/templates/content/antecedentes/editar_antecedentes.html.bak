@@ -1,0 +1,54 @@
+
+<form id="formEditarAntecedentes"  class="form-horizontal">
+  <input type="hidden" name="id" value="{{ antecedentes.id_estudiante}}">
+  <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ antecedentes.nombre_completo }}" readonly>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="rut" class="form-control" value="{{ antecedentes.rutdv }}" readonly>
+    </div>
+  </div>  
+  <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">CN</label>
+      <div class="col-sm-9"> 
+        <input type="text" name="cn" class="form-control" value="{{ antecedentes.cn }}"  >
+      </div>
+  </div> 
+   <div  class="row mb-3">
+      <div class="col-sm-6">
+        <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Fecha de Autorizacion</label>
+          <div class="col-sm-6">
+          <input type="date" name="fecautorizacion" class="form-control" value="{{ antecedentes.fecautorizacion }}" required>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Fecha de Anamnesis</label>
+          <div class="col-sm-6">
+          <input type="date" name="fecanamnesis" class="form-control" value="{{ antecedentes.fecanamnesis }}" required>
+          </div>
+        </div>
+      </div>
+  </div> 
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Detalle de Anamnesis</label>
+    <div class="col-sm-9"> 
+        <textarea rows="5" name="anamnesis" class="form-control" required> {{ antecedentes.anamnesis }}</textarea>
+    </div>
+  </div> 
+  <div class="row mb-3">
+      <div class="col text-end">
+        <button type="submit" name="actualizar" id="actualizar"  class="btn btn-primary">
+          <i class="fas fa-save"></i> Actualizar
+        </button>
+      </div>
+    </div>
+
+</form>

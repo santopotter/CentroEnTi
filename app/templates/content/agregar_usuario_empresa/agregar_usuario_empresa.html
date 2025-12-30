@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="{{ url_for('static', filename='js/agregar_usuario_empresa/agregar_usuario_empresa.js')}}"></script>
+<script src="{{ url_for('static', filename='js/helpers/comunHelpers.js')}}"></script>
+
+
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Agregar Usuarios a Empresa</h1>
+</div>
+
+
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_ag_emp"
+            id="form_ag_emp" class="form-horizontal">
+            <div id="divDatos" class="row justify-content-center">
+              
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="inputState" class="form-label">Convenio</label>
+                    <div id="selconvenio">
+                        <select class="form-control select-search" id="idconvenio" name="idconvenio" disabled="true"
+                            required="">
+                            <option value="">-- Seleccione una opción --</option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" id="hdnUsuario" name="hdnUsuario" value="{{ session['ursNT'] }}" />
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="tipoRutUsuario" class="form-label">Tipo Rut Usuario</label>
+                    <select class="form-control select-search" id="cboTipoRutUsuario" name="cboTipoRutUsuario"
+                        required="">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="MA10">Rut Mayor 10 millones</option>
+                        <option value="ME10">Rut Menor 10 millones</option>
+                        <option value="FICT">Rut Ficticio</option>
+                    </select>
+                </div>
+             
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="tipoUsuario" class="form-label">Tipo de Usuario</label>
+                    <select class="form-control select-search" id="cboTipoUsuario" name="cboTipoUsuario" required="">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="APO">Apoderado</option>
+                        <option value="OPR">Operador</option>
+                        <option value="CON">Contralor</option>
+                        <option value="SUP">Supervisor</option>
+                    </select>
+                </div>
+              
+                <div id="divSend" class="mb-3 row float-right">
+                    <div class="col-sm-12">
+                        <button type="submit" name="procesar" id="procesar" class="btn btn-success btn-form"><i
+                                class="fas fa-sync-alt"></i> Procesar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="loading" class="mx-auto"><img src="{{ url_for('static', filename='img/loading2.gif')}}" width="100"
+                height="100" class="align-middle"></div>
+    </div>
+</div>
+
+{% endblock content %}

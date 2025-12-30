@@ -1,0 +1,1803 @@
+from flask import Blueprint, render_template
+from flask import Blueprint,g, request,current_app,  redirect, url_for,  flash ,jsonify
+from flask_login import login_required, current_user
+import mysql.connector
+from pymysql.err import MySQLError
+import pymysql
+import os
+from flask import current_app
+from docxtpl import DocxTemplate
+from datetime import datetime
+from docx2pdf import convert
+import pythoncom
+
+informes_bp = Blueprint("informes", __name__)
+
+@informes_bp.route("/lista_informes", methods=["POST"])
+def lista_informes():
+    print("Ruta /prueba lista_informes")
+    print("Conexión activa:", g.get('db', None))
+    data = request.get_json()
+    print(data)
+    print(data['establecimiento'])
+
+    establecimiento = data['establecimiento']
+    try:
+        conn = pymysql.connect(**current_app.config["DB_CONFIG"])
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
+        cad=f"SELECT id_plantilla, codigo, nombre_informe, titulo_informe, nombre_plantilla, nombre_archivo, id_establecimiento, estado FROM plantillas_informes where id_establecimiento ='{establecimiento}' "
+        print(cad)
+        cursor.execute(f"SELECT id_plantilla, codigo, nombre_informe, titulo_informe, nombre_plantilla, nombre_archivo, id_establecimiento, estado FROM plantillas_informes where id_establecimiento='{establecimiento}'")
+        informes = cursor.fetchall()
+        print(informes)
+        conn.close()
+        if informes:
+            print("informe:",informes)
+            return jsonify({"status": "ok", "informes": informes})
+        else:
+            print("informe:",informes)
+            return jsonify({"status": "error", "mensaje": "no existen datos"}), 401
+
+    except pymysql.MySQLError as e:
+        return jsonify({"status": "error", "mensaje": f"Error de base de datos: {str(e)}"}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "mensaje": f"Error inesperado: {str(e)}"}), 500
+    
+ 
+
+@informes_bp.route("/genera_informe", methods=["POST"])
+def genera_informe():
+    print("Ruta /prueba genera_informe")
+    print("Conexión activa:", g.get('db', None))
+    data = request.get_json()
+    print(data)
+    establecimiento = data['establecimiento']
+    codigo=data['codigoinforme']
+    try:
+        print("llega aqui")
+        conn = pymysql.connect(**current_app.config["DB_CONFIG"])
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
+
+        cursor.execute(f"SELECT titulo_informe, nombre_plantilla, nombre_archivo FROM plantillas_informes WHERE id_establecimiento = '{establecimiento}' AND codigo = '{codigo}' AND estado=1 ")
+        archivo = cursor.fetchall()
+       
+        conn.close()
+        if archivo:
+            print("archivo:",archivo)
+            titulo_informe = archivo[0]['titulo_informe']
+            nombre_plantilla = archivo[0]['nombre_plantilla']
+            nombre_archivo = archivo[0]['nombre_archivo']
+            archivogenerado=generar_archivo(titulo_informe,nombre_plantilla,nombre_archivo,data)
+            print(archivogenerado)
+            if archivogenerado:
+                return jsonify({
+                    "ruta": url_for('static', filename=f"informes/{archivogenerado}")
+                })
+            else:
+                return jsonify({"error": "No se pudo generar el informe"}), 500
+        else:
+            return jsonify({"status": "error", "mensaje": "no existen nombre_archivo"}), 401
+
+    except pymysql.MySQLError as e:
+        return jsonify({"status": "error", "mensaje": f"Error de base de datos: {str(e)}"}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "mensaje": f"Error inesperado: {str(e)}"}), 500
+    
+def generar_archivo(titulo_informe,nombre_plantilla,nombre_archivo,data):
+    print("titulo_informe:", titulo_informe)
+    print("Plantilla:", nombre_plantilla)
+    print("nombre_archivo:", nombre_archivo)
+
+    print("Establecimiento:", data['establecimiento'])
+    print("fecha articulacion:", data['fecha_articulacion'])
+    # Recuperar datos
+    datosestudiante = recuperar_datos(data)
+    """    
+    if datosestudiante["status"] == "ok":
+        print(datosestudiante["datos"][0]) 
+    else:
+        print("Error:", datosestudiante["mensaje"])
+    """
+    registro=datosestudiante["datos"][0]
+    nombre_estudiante=(registro['nombre_completo']).replace(" ","")
+    print(nombre_estudiante)
+    
+    datos_profesionales= recuperar_datos_profesionales(data['establecimiento'])
+    especialistas=datos_profesionales["especialista"][0]
+    print(especialistas)
+    print(especialistas["nombre_completo"])
+    # Directorios base
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    PROYECTO_DIR = os.path.dirname(BASE_DIR)
+
+    # Ruta de plantilla
+    ruta_plantilla = os.path.join(PROYECTO_DIR, "plantillas", nombre_plantilla)
+    print(ruta_plantilla)
+    if not os.path.exists(ruta_plantilla):
+        print("La plantilla no existe:", ruta_plantilla)
+        return None
+
+    try:
+        doc = DocxTemplate(ruta_plantilla)
+        print("Plantilla cargada correctamente")
+    except Exception as e:
+        print(" Error al cargar la plantilla:", e)
+        return None
+
+    nombre_profesional1 =especialistas["nombre_completo"]
+    nombre_profesional2 ='maria dksdsd'
+    nombre_profesional3 ='fatimadsfds'
+    nombre_profesional4 ='shirley dsdsf'
+    nombre_profesional5 ='lucila dsdsf'
+    nombre_profesional6 ='Karina dffvsgs'
+    especia_profesional1 =especialistas["dato_parametrico"]
+    especia_profesional2 ='Psicologo'
+    especia_profesional3 ='Psicopedagogo'
+    especia_profesional4 ='Fonoaudiologo'
+    especia_profesional5 ='Terapia Ocupacional'
+    especia_profesional6 ='Neurologo'
+    antecedentes_anamnesis =registro['anamnesis']
+    # Contexto de datos para la plantilla
+# Variables con '_' en los nombres y .get() sobre claves con '.'
+    Perf_senso_ja1 = registro.get('Perf_senso_ja1', '')
+    Perf_senso_ja2 = registro.get('Perf_senso_ja2', '')
+    Perf_senso_ja3 = registro.get('Perf_senso_ja3', '')
+    Perf_senso_ja4 = registro.get('Perf_senso_ja4', '')
+    Perf_senso_n1 = registro.get('Perf_senso_n1', '')
+    Perf_senso_n2 = registro.get('Perf_senso_n2', '')
+    Perf_senso_n3 = registro.get('Perf_senso_n3', '')
+    Perf_senso_n4 = registro.get('Perf_senso_n4', '')
+    a_estado = registro.get('a.estado', '')
+    a_id_estudiante = registro.get('a.id_estudiante', '')
+    a_rut = registro.get('a.rut', '')
+    adir_estado = registro.get('adir.estado', '')
+    adir_gestion = registro.get('adir.gestion', '')
+    adir_id_estudiante = registro.get('adir.id_estudiante', '')
+    adir_rutdv = registro.get('adir.rutdv', '')
+    ados_analisis = registro.get('ados.analisis', '')
+    ados_conclusion = registro.get('ados.conclusion', '')
+    ados_estado = registro.get('ados.estado', '')
+    ados_fecha_evaluacion = registro.get('ados.fecha.evaluacion', '')
+    ados_gestion = registro.get('ados.gestion', '')
+    ados_id_estudiante = registro.get('ados.id_estudiante', '')
+    ados_observacion = registro.get('ados.observacion', '')
+    ados_resultado = registro.get('ados.resultado', '')
+    ados_rut_evaluador = registro.get('ados.rut_evaluador', '')
+    ados_rutdv = registro.get('ados.rutdv', '')
+    ados_semestre = registro.get('ados.semestre', '')
+    an_desc = registro.get('an_desc', '')
+    an_diag = registro.get('an_diag', '')
+    an_per = registro.get('an_per', '')
+    an_punt = registro.get('an_punt', '')
+    analisis = registro.get('analisis', '')
+    anamnesis = registro.get('anamnesis', '')
+    antecedentes_der = registro.get('antecedentes.der', '')
+    ari_desc = registro.get('ari_desc', '')
+    ari_diag = registro.get('ari_diag', '')
+    ari_per = registro.get('ari_per', '')
+    ari_punt = registro.get('ari_punt', '')
+    bal_desc = registro.get('bal_desc', '')
+    bal_diag = registro.get('bal_diag', '')
+    bal_per = registro.get('bal_per', '')
+    bal_punt = registro.get('bal_punt', '')
+    bs_desc = registro.get('bs_desc', '')
+    bs_diag = registro.get('bs_diag', '')
+    bs_per = registro.get('bs_per', '')
+    bs_punt = registro.get('bs_punt', '')
+    c_id_curso = registro.get('c.id_curso', '')
+    c_id_establecimiento = registro.get('c.id_establecimiento', '')
+    c_comp = registro.get('c.comp', '')
+    c_desc = registro.get('c.desc', '')
+    c_punt = registro.get('c.punt', '')
+    ca_desc = registro.get('ca.desc', '')
+    ca_diag = registro.get('ca.diag', '')
+    ca_per = registro.get('ca.per', '')
+    ca_punt = registro.get('ca.punt', '')
+    cat = registro.get('cat', '')
+    cc_desc = registro.get('cc.desc', '')
+    cc_diag = registro.get('cc.diag', '')
+    cc_per = registro.get('cc.per', '')
+    cc_punt = registro.get('cc.punt', '')
+    cit_desc = registro.get('cit_desc', '')
+    cit_diag = registro.get('cit_diag', '')
+    cit_per = registro.get('cit_per', '')
+    cit_punt = registro.get('cit_punt', '')
+    cl_desc = registro.get('cl_desc', '')
+    cl_diag = registro.get('cl_diag', '')
+    cl_per = registro.get('cl_per', '')
+    cl_punt = registro.get('cl_punt', '')
+    cn = registro.get('cn', '')
+    comorbilidad = registro.get('comorbilidad', '')
+    comuna = registro.get('comuna', '')
+    con_comp = registro.get('con_comp', '')
+    con_desc = registro.get('con_desc', '')
+    con_punt = registro.get('con_punt', '')
+    conclusion = registro.get('conclusion', '')
+    conducta = registro.get('conducta', '')
+    cv_desc = registro.get('cv.desc', '')
+    cv_diag = registro.get('cv.diag', '')
+    cv_per = registro.get('cv.per', '')
+    cv_punt = registro.get('cv.punt', '')
+    debilidades = registro.get('debilidades', '')
+    descripcion = registro.get('descripcion', '')
+    direccion = registro.get('direccion', '')
+    edad_cronol = registro.get('edad_cronol', '')
+    edad_social = registro.get('edad_social', '')
+    email = registro.get('email', '')
+    es_email = registro.get('es.email', '')
+    es_feccreacion = registro.get('es.feccreacion', '')
+    es_id_establecimiento = registro.get('es.id_establecimiento', '')
+    es_nombre = registro.get('es.nombre', '')
+    es_numcelular = registro.get('es.numcelular', '')
+    es_rut = registro.get('es.rut', '')
+    especialidad = registro.get('especialidad', '')
+    estado = registro.get('estado', '')
+    evapaicog = registro.get('evapaicog', '')
+    evtda = registro.get('evtda', '')
+    farmacos = registro.get('farmacos', '')
+    fcreacion = registro.get('fcreacion', '')
+    fecanamnesis = registro.get('fecanamnesis', '')
+    fecautorizacion = registro.get('fecautorizacion', '')
+    feccreacion = registro.get('feccreacion', '')
+    fecha_diagnostico = registro.get('fecha.diagnostico', '')
+    fecha_evaluacion = registro.get('fecha.evaluacion', '')
+    fecha_proceso = registro.get('fecha.proceso', '')
+    fecnacimiento = registro.get('fecnacimiento', '')
+    fecvaloracion = registro.get('fecvaloracion', '')
+    finicio = registro.get('finicio', '')
+    fono_estado = registro.get('fono.estado', '')
+    fono_gestion = registro.get('fono.gestion', '')
+    fono_id_estudiante = registro.get('fono.id_estudiante', '')
+    fono_rut_evaluador = registro.get('fono.rut_evaluador', '')
+    fono_rutdv = registro.get('fono.rutdv', '')
+    fono_semestre = registro.get('fono.semestre', '')
+    fortalezas = registro.get('fortalezas', '')
+    foto = registro.get('foto', '')
+    fun_pie = registro.get('fun_pie', '')
+    gestion = registro.get('gestion', '')
+    gestion_reev = registro.get('gestion_reev', '')
+    hab_con = registro.get('hab_con', '')
+    hab_pra = registro.get('hab_pra', '')
+    hab_soc = registro.get('hab_soc', '')
+    habla = registro.get('habla', '')
+    icapdia_desc = registro.get('icapdia.desc', '')
+    icapdia_punt = registro.get('icapdia.punt', '')
+    icapmot_desc = registro.get('icapmot_desc', '')
+    icapmot_punt = registro.get('icapmot_punt', '')
+    icapper_desc = registro.get('icapper.desc', '')
+    icapper_punt = registro.get('icapper.punt', '')
+    icapsoc_desc = registro.get('icapsoc.desc', '')
+    icapsoc_punt = registro.get('icapsoc.punt', '')
+    id_adir = registro.get('id_adir', '')
+    id_ados = registro.get('id_ados', '')
+    id_antecedentes = registro.get('id_antecedentes', '')
+    id_curso = registro.get('id_curso', '')
+    id_establecimiento = registro.get('id_establecimiento', '')
+    id_estudiante = registro.get('id_estudiante', '')
+    id_eval_fonoaudio = registro.get('id_eval_fonoaudio', '')
+    id_eval_psico = registro.get('id_eval_psico', '')
+    id_eval_psicope = registro.get('id_eval_psicope', '')
+    id_eval_tocup = registro.get('id_eval_tocup', '')
+    id_registro = registro.get('id_registro', '')
+    id_valoracion = registro.get('id_valoracion', '')
+    idtel1f_infcor = registro.get('idtel1f_infcor', '')
+    idtel1f_infpunt = registro.get('idtel1f_infpunt', '')
+    idtel1fh_infcor = registro.get('idtel1fh_infcor', '')
+    idtel1fh_infpunt = registro.get('idtel1fh_infpunt', '')
+    idtel1m_infcor = registro.get('idtel1m_infcor', '')
+    idtel1m_infpunt = registro.get('idtel1m_infpunt', '')
+    idtel1p_infcor = registro.get('idtel1p_infcor', '')
+    idtel1p_infpunt = registro.get('idtel1p_infpunt', '')
+    idtel1rc_infpunt = registro.get('idtel1rc.infpunt', '')
+    idtel1rf_infcor = registro.get('idtel1rf_infcor', '')
+    idtel1rf_infpunt = registro.get('idtel1rf_infpunt', '')
+    idtel1rm_infcor = registro.get('idtel1rm_infcor', '')
+    idtel1rm_infpunt = registro.get('idtel1rm_infpunt', '')
+    idtel1rp_infcor = registro.get('idtel1rp_infcor', '')
+    idtel1rp_infpunt = registro.get('idtel1rp_infpunt', '')
+    idtel1s_infcor = registro.get('idtel1s_infcor', '')
+    idtel1s_infpunt = registro.get('idtel1s_infpunt', '')
+    idtel1sa_infcor = registro.get('idtel1sa.infcor', '')
+    idtel1sa_infpunt = registro.get('idtel1sa.infpunt', '')
+    idtel1sp_infcor = registro.get('idtel1sp_infcor', '')
+    idtel1sp_infpunt = registro.get('idtel1sp_infpunt', '')
+    idtel1t_infcor = registro.get('idtel1t_infcor', '')
+    idtel1t_infpunt = registro.get('idtel1t_infpunt', '')
+    idtel1tot_infcor = registro.get('idtel1tot_infcor', '')
+    idtel1tot_infpunt = registro.get('idtel1tot_infpunt', '')
+    idtel1trc_infcor = registro.get('idtel1trc.infcor', '')
+    idtel2f_infcor = registro.get('idtel2f_infcor', '')
+    idtel2f_infpunt = registro.get('idtel2f_infpunt', '')
+    idtel2fh_infcor = registro.get('idtel2fh_infcor', '')
+    idtel2fh_infpunt = registro.get('idtel2fh_infpunt', '')
+    idtel2m_infcor = registro.get('idtel2m_infcor', '')
+    idtel2m_infpunt = registro.get('idtel2m_infpunt', '')
+    idtel2p_infcor = registro.get('idtel2p_infcor', '')
+    idtel2p_infpunt = registro.get('idtel2p_infpunt', '')
+    idtel2rc_infpunt = registro.get('idtel2rc.infpunt', '')
+    idtel2rf_infcor = registro.get('idtel2rf_infcor', '')
+    idtel2rf_infpunt = registro.get('idtel2rf_infpunt', '')
+    idtel2rm_infcor = registro.get('idtel2rm_infcor', '')
+    idtel2rm_infpunt = registro.get('idtel2rm_infpunt', '')
+    idtel2rp_infcor = registro.get('idtel2rp_infcor', '')
+    idtel2rp_infpunt = registro.get('idtel2rp_infpunt', '')
+    idtel2s_infcor = registro.get('idtel2s_infcor', '')
+    idtel2s_infpunt = registro.get('idtel2s_infpunt', '')
+    idtel2sa_infcor = registro.get('idtel2sa.infcor', '')
+    idtel2sa_infpunt = registro.get('idtel2sa.infpunt', '')
+    idtel2sp_infcor = registro.get('idtel2sp_infcor', '')
+    idtel2sp_infpunt = registro.get('idtel2sp_infpunt', '')
+    idtel2t_infcor = registro.get('idtel2t_infcor', '')
+    idtel2t_infpunt = registro.get('idtel2t_infpunt', '')
+    idtel2tot_infcor = registro.get('idtel2tot_infcor', '')
+    idtel2tot_infpunt = registro.get('idtel2tot_infpunt', '')
+    idtel2trc_infcor = registro.get('idtel2trc.infcor', '')
+    inf_desc = registro.get('inf_desc', '')
+    inf_diag = registro.get('inf_diag', '')
+    inf_per = registro.get('inf_per', '')
+    inf_punt = registro.get('inf_punt', '')
+    intereses = registro.get('intereses', '')
+    junaeb = registro.get('junaeb', '')
+    logro = registro.get('logro', '')
+    mr_desc = registro.get('mr.desc', '')
+    mr_diag = registro.get('mr.diag', '')
+    mr_per = registro.get('mr.per', '')
+    mr_punt = registro.get('mr.punt', '')
+    mt_desc = registro.get('mt_desc', '')
+    mt_diag = registro.get('mt_diag', '')
+    mt_per = registro.get('mt_per', '')
+    mt_punt = registro.get('mt_punt', '')
+    nacionalidad = registro.get('nacionalidad', '')
+    nivel_fonetico = registro.get('nivel_fonetico', '')
+    nivel_morfosin = registro.get('nivel_morfosin', '')
+    nivel_pragmatico = registro.get('nivel_pragmatico', '')
+    nivel_semantico = registro.get('nivel_semantico', '')
+    nombre = registro.get('nombre', '')
+    nombre_completo = registro.get('nombre.completo', '')
+    numcelular = registro.get('numcelular', '')
+    o_comp = registro.get('o_comp', '')
+    o_desc = registro.get('o_desc', '')
+    o_punt = registro.get('o_punt', '')
+    obser_psi = registro.get('obser.psi', '')
+    observacion = registro.get('observacion', '')
+    oc = registro.get('oc', '')
+    otras_atenciones = registro.get('otras_atenciones', '')
+    par_estado = registro.get('par.estado', '')
+    par_eva_pai_comunicacional = registro.get('par.eva.pai_comunicacional', '')
+    par_eva_pai_psicomotor = registro.get('par.eva.pai_psicomotor', '')
+    par_idtel = registro.get('par.idtel', '')
+    par_reev = registro.get('par.reev', '')
+    par_stsge = registro.get('par.stsge', '')
+    par_stsgr = registro.get('par.stsgr', '')
+    par_tecal = registro.get('par.tecal', '')
+    par_teprosif = registro.get('par.teprosif', '')
+    pefe1ren_infpunt = registro.get('pefe1ren_infpunt', '')
+    pefe1totab_infcor = registro.get('pefe1totab_infcor', '')
+    pefe1totab_infpunt = registro.get('pefe1totab_infpunt', '')
+    pefe2ren_infpunt = registro.get('pefe2ren_infpunt', '')
+    pefe2totabc_infcor = registro.get('pefe2totabc.infcor', '')
+    pefe2totabc_infpunt = registro.get('pefe2totabc.infpunt', '')
+    pefem1arg_infcor = registro.get('pefem1arg_infcor', '')
+    pefem1arg_infpunt = registro.get('pefem1arg_infpunt', '')
+    pefem1co_infcor = registro.get('pefem1co_infcor', '')
+    pefem1co_infpunt = registro.get('pefem1co_infpunt', '')
+    pefem1com_infcor = registro.get('pefem1com_infcor', '')
+    pefem1com_infpunt = registro.get('pefem1com_infpunt', '')
+    pefem1desc_infcor = registro.get('pefem1desc.infcor', '')
+    pefem1desc_infpunt = registro.get('pefem1desc.infpunt', '')
+    pefem1n_infcor = registro.get('pefem1n_infcor', '')
+    pefem1n_infpunt = registro.get('pefem1n_infpunt', '')
+    pefem1totb_infcor = registro.get('pefem1totb_infcor', '')
+    pefem1totb_infpunt = registro.get('pefem1totb_infpunt', '')
+    pefem2co_infcor = registro.get('pefem2co_infcor', '')
+    pefem2co_infpunt = registro.get('pefem2co_infpunt', '')
+    pefem2com_infcor = registro.get('pefem2com_infcor', '')
+    pefem2com_infpunt = registro.get('pefem2com_infpunt', '')
+    pefem2md_infcor = registro.get('pefem2md_infcor', '')
+    pefem2md_infpunt = registro.get('pefem2md_infpunt', '')
+    pefem2totb_infcor = registro.get('pefem2totb_infcor', '')
+    pefem2totb_infpunt = registro.get('pefem2totb_infpunt', '')
+    pefem2ucs_infcor = registro.get('pefem2ucs_infcor', '')
+    pefem2ucs_infpunt = registro.get('pefem2ucs_infpunt', '')
+    pefep2sit_infcor = registro.get('pefep2sit_infcor', '')
+    pefep2sit_infpunt = registro.get('pefep2sit_infpunt', '')
+    pefep2totc_infcor = registro.get('pefep2totc.infcor', '')
+    pefep2totc_infpunt = registro.get('pefep2totc.infpunt', '')
+    pefes1aa_infcor = registro.get('pefes1aa.infcor', '')
+    pefes1aa_infpunt = registro.get('pefes1aa.infpunt', '')
+    pefes1clf_infcor = registro.get('pefes1clf_infcor', '')
+    pefes1clf_infpunt = registro.get('pefes1clf_infpunt', '')
+    pefes1d_infcor = registro.get('pefes1d_infcor', '')
+    pefes1d_infpunt = registro.get('pefes1d_infpunt', '')
+    pefes1ec_infcor = registro.get('pefes1ec.infcor', '')
+    pefes1ec_infpunt = registro.get('pefes1ec.infpunt', '')
+    pefes1rtu_infcor = registro.get('pefes1rtu_infcor', '')
+    pefes1rtu_infpunt = registro.get('pefes1rtu_infpunt', '')
+    pefes1sa_infcor = registro.get('pefes1sa.infcor', '')
+    pefes1sa_infpunt = registro.get('pefes1sa.infpunt', '')
+    pefes1sv_infcor = registro.get('pefes1sv.infcor', '')
+    pefes1sv_infpunt = registro.get('pefes1sv.infpunt', '')
+    pefes1tota_infcor = registro.get('pefes1tota.infcor', '')
+    pefes1tota_infpunt = registro.get('pefes1tota.infpunt', '')
+    pefes2ec_infcor = registro.get('pefes2ec.infcor', '')
+    pefes2ec_infpunt = registro.get('pefes2ec.infpunt', '')
+    pefes2lf_infcor = registro.get('pefes2lf_infcor', '')
+    pefes2lf_infpunt = registro.get('pefes2lf_infpunt', '')
+    pefes2mv_infcor = registro.get('pefes2mv.infcor', '')
+    pefes2mv_infpunt = registro.get('pefes2mv.infpunt', '')
+    pefes2sa_infcor = registro.get('pefes2sa.infcor', '')
+    pefes2sa_infpunt = registro.get('pefes2sa.infpunt', '')
+    pefes2tota_infcor = registro.get('pefes2tota.infcor', '')
+    pefes2tota_infpunt = registro.get('pefes2tota.infpunt', '')
+    predia_infcor = registro.get('predia.infcor', '')
+    predia_infpunt = registro.get('predia.infpunt', '')
+    predicl1_infcor = registro.get('predicl1_infcor', '')
+    predicl1_infpunt = registro.get('predicl1_infpunt', '')
+    predicl2_infcor = registro.get('predicl2_infcor', '')
+    predicl2_infpunt = registro.get('predicl2_infpunt', '')
+    predicntotn = registro.get('predicntotn', '')
+    predicrc = registro.get('predicrc', '')
+    predicre = registro.get('predicre', '')
+    predicrelc = registro.get('predicrelc', '')
+    predicrelt = registro.get('predicrelt', '')
+    predictd = registro.get('predictd', '')
+    predicte = registro.get('predicte', '')
+    predictem = registro.get('predictem', '')
+    predictipm = registro.get('predictipm', '')
+    predictm = registro.get('predictm', '')
+    predide_infcor = registro.get('predide.infcor', '')
+    predide_infpunt = registro.get('predide.infpunt', '')
+    predifapp = registro.get('predifapp', '')
+    predifcs = registro.get('predifcs', '')
+    predife = registro.get('predife', '')
+    predifm = registro.get('predifm', '')
+    predifom = registro.get('predifom', '')
+    predifpm = registro.get('predifpm', '')
+    predifpp = registro.get('predifpp', '')
+    prediinf_infcor = registro.get('prediinf_infcor', '')
+    prediinf_infpunt = registro.get('prediinf_infpunt', '')
+    predin_infcor = registro.get('predin_infcor', '')
+    predin_infpunt = registro.get('predin_infpunt', '')
+    predincoms = registro.get('predincoms', '')
+    predinepc = registro.get('predinepc', '')
+    predinfin = registro.get('predinfin', '')
+    predinnacc = registro.get('predinnacc', '')
+    predinnobs = registro.get('predinnobs', '')
+    predinprep = registro.get('predinprep', '')
+    predinres = registro.get('predinres', '')
+    prediptot_infcor = registro.get('prediptot_infcor', '')
+    prediptot_infpunt = registro.get('prediptot_infpunt', '')
+    predis_infcor = registro.get('predis_infcor', '')
+    predis_infpunt = registro.get('predis_infpunt', '')
+    predisitotc_infcor = registro.get('predisitotc.infcor', '')
+    predisitotc_infpunt = registro.get('predisitotc.infpunt', '')
+    preditota_infcor = registro.get('preditota.infcor', '')
+    preditota_infpunt = registro.get('preditota.infpunt', '')
+    preditotf_infcor = registro.get('preditotf_infcor', '')
+    preditotf_infpunt = registro.get('preditotf_infpunt', '')
+    predominio_hemisferio = registro.get('predominio_hemisferio', '')
+    predominio_lateralidad = registro.get('predominio_lateralidad', '')
+    pscca_a = registro.get('pscca.a', '')
+    pscca_b = registro.get('pscca.b', '')
+    pscoc_a = registro.get('pscoc.a', '')
+    pscoc_b = registro.get('pscoc.b', '')
+    psctda_a = registro.get('psctda.a', '')
+    psctda_b = registro.get('psctda.b', '')
+    psd_a = registro.get('psd_a', '')
+    psd_b = registro.get('psd_b', '')
+    pse2023a_criterio = registro.get('pse2023a.criterio', '')
+    pse2023a_fe = registro.get('pse2023a.fe', '')
+    pse2023a_fi = registro.get('pse2023a.fi', '')
+    pse2023a_fo = registro.get('pse2023a.fo', '')
+    pse2023a_pap = registro.get('pse2023a.pap', '')
+    pse2024b_criterio = registro.get('pse2024b_criterio', '')
+    pse2024b_feb = registro.get('pse2024b_feb', '')
+    psico_debilidades = registro.get('psico.debilidades', '')
+    psico_estado = registro.get('psico.estado', '')
+    psico_fecha_evaluacion = registro.get('psico.fecha.evaluacion', '')
+    psico_fecha_proceso = registro.get('psico.fecha.proceso', '')
+    psico_fortalezas = registro.get('psico.fortalezas', '')
+    psico_gestion = registro.get('psico.gestion', '')
+    psico_id_estudiante = registro.get('psico.id_estudiante', '')
+    psico_puntaje = registro.get('psico.puntaje', '')
+    psico_rut_evaluador = registro.get('psico.rut_evaluador', '')
+    psico_rutdv = registro.get('psico.rutdv', '')
+    psico_semestre = registro.get('psico.semestre', '')
+    psicope_debilidades = registro.get('psicope.debilidades', '')
+    psicope_estado = registro.get('psicope.estado', '')
+    psicope_fecha_evaluacion = registro.get('psicope.fecha.evaluacion', '')
+    psicope_fecha_proceso = registro.get('psicope.fecha.proceso', '')
+    psicope_fortalezas = registro.get('psicope.fortalezas', '')
+    psicope_gestion = registro.get('psicope.gestion', '')
+    psicope_id_estudiante = registro.get('psicope.id_estudiante', '')
+    psicope_par_reev = registro.get('psicope.par.reev', '')
+    psicope_puntaje = registro.get('psicope.puntaje', '')
+    psicope_rut_evaluador = registro.get('psicope.rut_evaluador', '')
+    psicope_rutdv = registro.get('psicope.rutdv', '')
+    psicope_semestre = registro.get('psicope.semestre', '')
+    psicotda = registro.get('psicotda', '')
+    pspd_criterio = registro.get('pspd_criterio', '')
+    pspd_dea = registro.get('pspd_dea', '')
+    pspd_eval = registro.get('pspd_eval', '')
+    pspd_igc = registro.get('pspd_igc', '')
+    pspd_igl = registro.get('pspd_igl', '')
+    pspd_igm = registro.get('pspd_igm', '')
+    pspd_iige = registro.get('pspd_iige', '')
+    pspd_iprom = registro.get('pspd_iprom', '')
+    pspd_tabdea = registro.get('pspd_tabdea', '')
+    puntaje = registro.get('puntaje', '')
+    quienderiva = registro.get('quienderiva', '')
+    r_estado = registro.get('r.estado', '')
+    r_fecautorizacion = registro.get('r.fecautorizacion', '')
+    r_gestion = registro.get('r.gestion', '')
+    r_id_estudiante = registro.get('r.id_estudiante', '')
+    r_rut = registro.get('r.rut', '')
+    rd_desc = registro.get('rd_desc', '')
+    rd_diag = registro.get('rd_diag', '')
+    rd_per = registro.get('rd_per', '')
+    rd_punt = registro.get('rd_punt', '')
+    reev_w = registro.get('reev.w', '')
+    representante = registro.get('representante', '')
+    responsable = registro.get('responsable', '')
+    resultado = registro.get('resultado', '')
+    rf_desc = registro.get('rf_desc', '')
+    rf_diag = registro.get('rf_diag', '')
+    rf_per = registro.get('rf_per', '')
+    rf_punt = registro.get('rf_punt', '')
+    ri_desc = registro.get('ri_desc', '')
+    ri_diag = registro.get('ri_diag', '')
+    ri_per = registro.get('ri_per', '')
+    ri_punt = registro.get('ri_punt', '')
+    rp_desc = registro.get('rp_desc', '')
+    rp_diag = registro.get('rp_diag', '')
+    rp_per = registro.get('rp_per', '')
+    rp_punt = registro.get('rp_punt', '')
+    rut = registro.get('rut', '')
+    rut_doctor = registro.get('rut_doctor', '')
+    rut_evaluador = registro.get('rut_evaluador', '')
+    rut_proceso = registro.get('rut_proceso', '')
+    rutdv = registro.get('rutdv', '')
+    rv_desc = registro.get('rv.desc', '')
+    rv_diag = registro.get('rv.diag', '')
+    rv_per = registro.get('rv.per', '')
+    rv_punt = registro.get('rv.punt', '')
+    semestre = registro.get('semestre', '')
+    sigla = registro.get('sigla', '')
+    stsge_infde = registro.get('stsge.infde', '')
+    stsge_infper = registro.get('stsge.infper', '')
+    stsge_infpunt = registro.get('stsge.infpunt', '')
+    stsge_infren = registro.get('stsge.infren', '')
+    stsgr_infde = registro.get('stsgr.infde', '')
+    stsgr_infper = registro.get('stsgr.infper', '')
+    stsgr_infpunt = registro.get('stsgr.infpunt', '')
+    stsgr_infren = registro.get('stsgr.infren', '')
+    sugerencia = registro.get('sugerencia', '')
+    sugerencias = registro.get('sugerencias', '')
+    ta_comp = registro.get('ta.comp', '')
+    ta_punt = registro.get('ta.punt', '')
+    tda = registro.get('tda', '')
+    tecal_global_infde = registro.get('tecal_global_infde', '')
+    tecal_global_infpunt = registro.get('tecal_global_infpunt', '')
+    tecal_global_infren = registro.get('tecal_global_infren', '')
+    tecal_morf_infde = registro.get('tecal_morf_infde', '')
+    tecal_morf_infpunt = registro.get('tecal_morf_infpunt', '')
+    tecal_morf_infren = registro.get('tecal_morf_infren', '')
+    tecal_sint_infde = registro.get('tecal_sint_infde', '')
+    tecal_sint_infpunt = registro.get('tecal_sint_infpunt', '')
+    tecal_sint_infren = registro.get('tecal_sint_infren', '')
+    tecal_voc_infde = registro.get('tecal_voc.infde', '')
+    tecal_voc_infpunt = registro.get('tecal_voc.infpunt', '')
+    tecal_voc_infren = registro.get('tecal_voc.infren', '')
+    teprosif_infde = registro.get('teprosif_infde', '')
+    teprosif_infpun = registro.get('teprosif_infpun', '')
+    teprosif_infren = registro.get('teprosif_infren', '')
+    tipoevaluacion = registro.get('tipoevaluacion', '')
+    tmta_desc = registro.get('tmta.desc', '')
+    tmta_time = registro.get('tmta.time', '')
+    tmtb_desc = registro.get('tmtb_desc', '')
+    tmtb_time = registro.get('tmtb_time', '')
+    tocup_debilidades = registro.get('tocup.debilidades', '')
+    tocup_estado = registro.get('tocup.estado', '')
+    tocup_fecha_evaluacion = registro.get('tocup.fecha.evaluacion', '')
+    tocup_fortalezas = registro.get('tocup.fortalezas', '')
+    tocup_gestion = registro.get('tocup.gestion', '')
+    tocup_id_estudiante = registro.get('tocup.id_estudiante', '')
+    tocup_par_reev = registro.get('tocup.par.reev', '')
+    tocup_puntaje = registro.get('tocup.puntaje', '')
+    tocup_rut_evaluador = registro.get('tocup.rut_evaluador', '')
+    tocup_rutdv = registro.get('tocup.rutdv', '')
+    tocup_semestre = registro.get('tocup.semestre', '')
+    tot_comp = registro.get('tot_comp', '')
+    tot_desc = registro.get('tot_desc', '')
+    tot_punt = registro.get('tot_punt', '')
+    tr_comp = registro.get('tr.comp', '')
+    tr_punt = registro.get('tr.punt', '')
+    usuarioregistro = registro.get('usuarioregistro', '')
+    v_estado = registro.get('v.estado', '')
+    v_gestion = registro.get('v.gestion', '')
+    v_id_estudiante = registro.get('v.id_estudiante', '')
+    v_rut = registro.get('v.rut', '')
+    valorvs = registro.get('valorvs', '')
+    valorvsc = registro.get('valorvsc', '')
+    valorvsd = registro.get('valorvsd', '')
+    var_comp = registro.get('var.comp', '')
+    var_desc = registro.get('var.desc', '')
+    var_punt = registro.get('var.punt', '')
+    ve_desc = registro.get('ve.desc', '')
+    ve_diag = registro.get('ve.diag', '')
+    ve_per = registro.get('ve.per', '')
+    ve_punt = registro.get('ve.punt', '')
+    voc_desc = registro.get('voc.desc', '')
+    voc_diag = registro.get('voc.diag', '')
+    voc_per = registro.get('voc.per', '')
+    voc_punt = registro.get('voc.punt', '')
+    vp_desc = registro.get('vp_desc', '')
+    vp_diag = registro.get('vp_diag', '')
+    vp_per = registro.get('vp_per', '')
+    vp_punt = registro.get('vp_punt', '')
+
+    codigo= data['codigoinforme']
+    nombre_informe= data['nombre_informe']
+    if (codigo =='INF1' and nombre_informe=='Plan de Apoyo'):
+        contexto = {
+'Perf_senso_ja1': Perf_senso_ja1,
+    'Perf_senso_ja2': Perf_senso_ja2,
+    'Perf_senso_ja3': Perf_senso_ja3,
+    'Perf_senso_ja4': Perf_senso_ja4,
+    'Perf_senso_n1': Perf_senso_n1,
+    'Perf_senso_n2': Perf_senso_n2,
+    'Perf_senso_n3': Perf_senso_n3,
+    'Perf_senso_n4': Perf_senso_n4,
+    'a_estado': a_estado,
+    'a_id_estudiante': a_id_estudiante,
+    'a_rut': a_rut,
+    'adir_estado': adir_estado,
+    'adir_gestion': adir_gestion,
+    'adir_id_estudiante': adir_id_estudiante,
+    'adir_rutdv': adir_rutdv,
+    'ados_analisis': ados_analisis,
+    'ados_conclusion': ados_conclusion,
+    'ados_estado': ados_estado,
+    'ados_fecha_evaluacion': ados_fecha_evaluacion,
+    'ados_gestion': ados_gestion,
+    'ados_id_estudiante': ados_id_estudiante,
+    'ados_observacion': ados_observacion,
+    'ados_resultado': ados_resultado,
+    'ados_rut_evaluador': ados_rut_evaluador,
+    'ados_rutdv': ados_rutdv,
+    'ados_semestre': ados_semestre,
+    'an_desc': an_desc,
+    'an_diag': an_diag,
+    'an_per': an_per,
+    'an_punt': an_punt,
+    'analisis': analisis,
+    'anamnesis': anamnesis,
+    'antecedentes_der': antecedentes_der,
+    'ari_desc': ari_desc,
+    'ari_diag': ari_diag,
+    'ari_per': ari_per,
+    'ari_punt': ari_punt,
+    'bal_desc': bal_desc,
+    'bal_diag': bal_diag,
+    'bal_per': bal_per,
+    'bal_punt': bal_punt,
+    'bs_desc': bs_desc,
+    'bs_diag': bs_diag,
+    'bs_per': bs_per,
+    'bs_punt': bs_punt,
+    'c_id_curso': c_id_curso,
+    'c_id_establecimiento': c_id_establecimiento,
+    'c_comp': c_comp,
+    'c_desc': c_desc,
+    'c_punt': c_punt,
+    'ca_desc': ca_desc,
+    'ca_diag': ca_diag,
+    'ca_per': ca_per,
+    'ca_punt': ca_punt,
+    'cat': cat,
+    'cc_desc': cc_desc,
+    'cc_diag': cc_diag,
+    'cc_per': cc_per,
+    'cc_punt': cc_punt,
+    'cit_desc': cit_desc,
+    'cit_diag': cit_diag,
+    'cit_per': cit_per,
+    'cit_punt': cit_punt,
+    'cl_desc': cl_desc,
+    'cl_diag': cl_diag,
+    'cl_per': cl_per,
+    'cl_punt': cl_punt,
+    'cn': cn,
+    'comorbilidad': comorbilidad,
+    'comuna': comuna,
+    'con_comp': con_comp,
+    'con_desc': con_desc,
+    'con_punt': con_punt,
+    'conclusion': conclusion,
+    'conducta': conducta,
+    'cv_desc': cv_desc,
+    'cv_diag': cv_diag,
+    'cv_per': cv_per,
+    'cv_punt': cv_punt,
+    'debilidades': debilidades,
+    'descripcion': descripcion,
+    'direccion': direccion,
+    'edad_cronol': edad_cronol,
+    'edad_social': edad_social,
+    'email': email,
+    'es_email': es_email,
+    'es_feccreacion': es_feccreacion,
+    'es_id_establecimiento': es_id_establecimiento,
+    'es_nombre': es_nombre,
+    'es_numcelular': es_numcelular,
+    'es_rut': es_rut,
+    'especialidad': especialidad,
+    'estado': estado,
+    'evapaicog': evapaicog,
+    'evtda': evtda,
+    'farmacos': farmacos,
+    'fcreacion': fcreacion,
+    'fecanamnesis': fecanamnesis,
+    'fecautorizacion': fecautorizacion,
+    'feccreacion': feccreacion,
+    'fecha_diagnostico': fecha_diagnostico,
+    'fecha_evaluacion': fecha_evaluacion,
+    'fecha_proceso': fecha_proceso,
+    'fecnacimiento': fecnacimiento,
+    'fecvaloracion': fecvaloracion,
+    'finicio': finicio,
+    'fono_estado': fono_estado,
+    'fono_gestion': fono_gestion,
+    'fono_id_estudiante': fono_id_estudiante,
+    'fono_rut_evaluador': fono_rut_evaluador,
+    'fono_rutdv': fono_rutdv,
+    'fono_semestre': fono_semestre,
+    'fortalezas': fortalezas,
+    'foto': foto,
+    'fun_pie': fun_pie,
+    'gestion': gestion,
+    'gestion_reev': gestion_reev,
+    'hab_con': hab_con,
+    'hab_pra': hab_pra,
+    'hab_soc': hab_soc,
+    'habla': habla,
+    'icapdia_desc': icapdia_desc,
+    'icapdia_punt': icapdia_punt,
+    'icapmot_desc': icapmot_desc,
+    'icapmot_punt': icapmot_punt,
+    'icapper_desc': icapper_desc,
+    'icapper_punt': icapper_punt,
+    'icapsoc_desc': icapsoc_desc,
+    'icapsoc_punt': icapsoc_punt,
+    'id_adir': id_adir,
+    'id_ados': id_ados,
+    'id_antecedentes': id_antecedentes,
+    'id_curso': id_curso,
+    'id_establecimiento': id_establecimiento,
+    'id_estudiante': id_estudiante,
+    'id_eval_fonoaudio': id_eval_fonoaudio,
+    'id_eval_psico': id_eval_psico,
+    'id_eval_psicope': id_eval_psicope,
+    'id_eval_tocup': id_eval_tocup,
+    'id_registro': id_registro,
+    'id_valoracion': id_valoracion,
+    'idtel1f_infcor': idtel1f_infcor,
+    'idtel1f_infpunt': idtel1f_infpunt,
+    'idtel1fh_infcor': idtel1fh_infcor,
+    'idtel1fh_infpunt': idtel1fh_infpunt,
+    'idtel1m_infcor': idtel1m_infcor,
+    'idtel1m_infpunt': idtel1m_infpunt,
+    'idtel1p_infcor': idtel1p_infcor,
+    'idtel1p_infpunt': idtel1p_infpunt,
+    'idtel1rc_infpunt': idtel1rc_infpunt,
+    'idtel1rf_infcor': idtel1rf_infcor,
+    'idtel1rf_infpunt': idtel1rf_infpunt,
+    'idtel1rm_infcor': idtel1rm_infcor,
+    'idtel1rm_infpunt': idtel1rm_infpunt,
+    'idtel1rp_infcor': idtel1rp_infcor,
+    'idtel1rp_infpunt': idtel1rp_infpunt,
+    'idtel1s_infcor': idtel1s_infcor,
+    'idtel1s_infpunt': idtel1s_infpunt,
+    'idtel1sa_infcor': idtel1sa_infcor,
+    'idtel1sa_infpunt': idtel1sa_infpunt,
+    'idtel1sp_infcor': idtel1sp_infcor,
+    'idtel1sp_infpunt': idtel1sp_infpunt,
+    'idtel1t_infcor': idtel1t_infcor,
+    'idtel1t_infpunt': idtel1t_infpunt,
+    'idtel1tot_infcor': idtel1tot_infcor,
+    'idtel1tot_infpunt': idtel1tot_infpunt,
+    'idtel1trc_infcor': idtel1trc_infcor,
+    'idtel2f_infcor': idtel2f_infcor,
+    'idtel2f_infpunt': idtel2f_infpunt,
+    'idtel2fh_infcor': idtel2fh_infcor,
+    'idtel2fh_infpunt': idtel2fh_infpunt,
+    'idtel2m_infcor': idtel2m_infcor,
+    'idtel2m_infpunt': idtel2m_infpunt,
+    'idtel2p_infcor': idtel2p_infcor,
+    'idtel2p_infpunt': idtel2p_infpunt,
+    'idtel2rc_infpunt': idtel2rc_infpunt,
+    'idtel2rf_infcor': idtel2rf_infcor,
+    'idtel2rf_infpunt': idtel2rf_infpunt,
+    'idtel2rm_infcor': idtel2rm_infcor,
+    'idtel2rm_infpunt': idtel2rm_infpunt,
+    'idtel2rp_infcor': idtel2rp_infcor,
+    'idtel2rp_infpunt': idtel2rp_infpunt,
+    'idtel2s_infcor': idtel2s_infcor,
+    'idtel2s_infpunt': idtel2s_infpunt,
+    'idtel2sa_infcor': idtel2sa_infcor,
+    'idtel2sa_infpunt': idtel2sa_infpunt,
+    'idtel2sp_infcor': idtel2sp_infcor,
+    'idtel2sp_infpunt': idtel2sp_infpunt,
+    'idtel2t_infcor': idtel2t_infcor,
+    'idtel2t_infpunt': idtel2t_infpunt,
+    'idtel2tot_infcor': idtel2tot_infcor,
+    'idtel2tot_infpunt': idtel2tot_infpunt,
+    'idtel2trc_infcor': idtel2trc_infcor,
+    'inf_desc': inf_desc,
+    'inf_diag': inf_diag,
+    'inf_per': inf_per,
+    'inf_punt': inf_punt,
+    'intereses': intereses,
+    'junaeb': junaeb,
+    'logro': logro,
+    'mr_desc': mr_desc,
+    'mr_diag': mr_diag,
+    'mr_per': mr_per,
+    'mr_punt': mr_punt,
+    'mt_desc': mt_desc,
+    'mt_diag': mt_diag,
+    'mt_per': mt_per,
+    'mt_punt': mt_punt,
+    'nacionalidad': nacionalidad,
+    'nivel_fonetico': nivel_fonetico,
+    'nivel_morfosin': nivel_morfosin,
+    'nivel_pragmatico': nivel_pragmatico,
+    'nivel_semantico': nivel_semantico,
+    'nombre': nombre,
+    'nombre_completo': nombre_completo,
+    'numcelular': numcelular,
+    'o_comp': o_comp,
+    'o_desc': o_desc,
+    'o_punt': o_punt,
+    'obser_psi': obser_psi,
+    'observacion': observacion,
+    'oc': oc,
+    'otras_atenciones': otras_atenciones,
+    'par_estado': par_estado,
+    'par_eva_pai_comunicacional': par_eva_pai_comunicacional,
+    'par_eva_pai_psicomotor': par_eva_pai_psicomotor,
+    'par_idtel': par_idtel,
+    'par_reev': par_reev,
+    'par_stsge': par_stsge,
+    'par_stsgr': par_stsgr,
+    'par_tecal': par_tecal,
+    'par_teprosif': par_teprosif,
+    'pefe1ren_infpunt': pefe1ren_infpunt,
+    'pefe1totab_infcor': pefe1totab_infcor,
+    'pefe1totab_infpunt': pefe1totab_infpunt,
+    'pefe2ren_infpunt': pefe2ren_infpunt,
+    'pefe2totabc_infcor': pefe2totabc_infcor,
+    'pefe2totabc_infpunt': pefe2totabc_infpunt,
+    'pefem1arg_infcor': pefem1arg_infcor,
+    'pefem1arg_infpunt': pefem1arg_infpunt,
+    'pefem1co_infcor': pefem1co_infcor,
+    'pefem1co_infpunt': pefem1co_infpunt,
+    'pefem1com_infcor': pefem1com_infcor,
+    'pefem1com_infpunt': pefem1com_infpunt,
+    'pefem1desc_infcor': pefem1desc_infcor,
+    'pefem1desc_infpunt': pefem1desc_infpunt,
+    'pefem1n_infcor': pefem1n_infcor,
+    'pefem1n_infpunt': pefem1n_infpunt,
+    'pefem1totb_infcor': pefem1totb_infcor,
+    'pefem1totb_infpunt': pefem1totb_infpunt,
+    'pefem2co_infcor': pefem2co_infcor,
+    'pefem2co_infpunt': pefem2co_infpunt,
+    'pefem2com_infcor': pefem2com_infcor,
+    'pefem2com_infpunt': pefem2com_infpunt,
+    'pefem2md_infcor': pefem2md_infcor,
+    'pefem2md_infpunt': pefem2md_infpunt,
+    'pefem2totb_infcor': pefem2totb_infcor,
+    'pefem2totb_infpunt': pefem2totb_infpunt,
+    'pefem2ucs_infcor': pefem2ucs_infcor,
+    'pefem2ucs_infpunt': pefem2ucs_infpunt,
+    'pefep2sit_infcor': pefep2sit_infcor,
+    'pefep2sit_infpunt': pefep2sit_infpunt,
+    'pefep2totc_infcor': pefep2totc_infcor,
+    'pefep2totc_infpunt': pefep2totc_infpunt,
+    'pefes1aa_infcor': pefes1aa_infcor,
+    'pefes1aa_infpunt': pefes1aa_infpunt,
+    'pefes1clf_infcor': pefes1clf_infcor,
+    'pefes1clf_infpunt': pefes1clf_infpunt,
+    'pefes1d_infcor': pefes1d_infcor,
+    'pefes1d_infpunt': pefes1d_infpunt,
+    'pefes1ec_infcor': pefes1ec_infcor,
+    'pefes1ec_infpunt': pefes1ec_infpunt,
+    'pefes1rtu_infcor': pefes1rtu_infcor,
+    'pefes1rtu_infpunt': pefes1rtu_infpunt,
+    'pefes1sa_infcor': pefes1sa_infcor,
+    'pefes1sa_infpunt': pefes1sa_infpunt,
+    'pefes1sv_infcor': pefes1sv_infcor,
+    'pefes1sv_infpunt': pefes1sv_infpunt,
+    'pefes1tota_infcor': pefes1tota_infcor,
+    'pefes1tota_infpunt': pefes1tota_infpunt,
+    'pefes2ec_infcor': pefes2ec_infcor,
+    'pefes2ec_infpunt': pefes2ec_infpunt,
+    'pefes2lf_infcor': pefes2lf_infcor,
+    'pefes2lf_infpunt': pefes2lf_infpunt,
+    'pefes2mv_infcor': pefes2mv_infcor,
+    'pefes2mv_infpunt': pefes2mv_infpunt,
+    'pefes2sa_infcor': pefes2sa_infcor,
+    'pefes2sa_infpunt': pefes2sa_infpunt,
+    'pefes2tota_infcor': pefes2tota_infcor,
+    'pefes2tota_infpunt': pefes2tota_infpunt,
+    'predia_infcor': predia_infcor,
+    'predia_infpunt': predia_infpunt,
+    'predicl1_infcor': predicl1_infcor,
+    'predicl1_infpunt': predicl1_infpunt,
+    'predicl2_infcor': predicl2_infcor,
+    'predicl2_infpunt': predicl2_infpunt,
+    'predicntotn': predicntotn,
+    'predicrc': predicrc,
+    'predicre': predicre,
+    'predicrelc': predicrelc,
+    'predicrelt': predicrelt,
+    'predictd': predictd,
+    'predicte': predicte,
+    'predictem': predictem,
+    'predictipm': predictipm,
+    'predictm': predictm,
+    'predide_infcor': predide_infcor,
+    'predide_infpunt': predide_infpunt,
+    'predifapp': predifapp,
+    'predifcs': predifcs,
+    'predife': predife,
+    'predifm': predifm,
+    'predifom': predifom,
+    'predifpm': predifpm,
+    'predifpp': predifpp,
+    'prediinf_infcor': prediinf_infcor,
+    'prediinf_infpunt': prediinf_infpunt,
+    'predin_infcor': predin_infcor,
+    'predin_infpunt': predin_infpunt,
+    'predincoms': predincoms,
+    'predinepc': predinepc,
+    'predinfin': predinfin,
+    'predinnacc': predinnacc,
+    'predinnobs': predinnobs,
+    'predinprep': predinprep,
+    'predinres': predinres,
+    'prediptot_infcor': prediptot_infcor,
+    'prediptot_infpunt': prediptot_infpunt,
+    'predis_infcor': predis_infcor,
+    'predis_infpunt': predis_infpunt,
+    'predisitotc_infcor': predisitotc_infcor,
+    'predisitotc_infpunt': predisitotc_infpunt,
+    'preditota_infcor': preditota_infcor,
+    'preditota_infpunt': preditota_infpunt,
+    'preditotf_infcor': preditotf_infcor,
+    'preditotf_infpunt': preditotf_infpunt,
+    'predominio_hemisferio': predominio_hemisferio,
+    'predominio_lateralidad': predominio_lateralidad,
+    'pscca_a': pscca_a,
+    'pscca_b': pscca_b,
+    'pscoc_a': pscoc_a,
+    'pscoc_b': pscoc_b,
+    'psctda_a': psctda_a,
+    'psctda_b': psctda_b,
+    'psd_a': psd_a,
+    'psd_b': psd_b,
+    'pse2023a_criterio': pse2023a_criterio,
+    'pse2023a_fe': pse2023a_fe,
+    'pse2023a_fi': pse2023a_fi,
+    'pse2023a_fo': pse2023a_fo,
+    'pse2023a_pap': pse2023a_pap,
+    'pse2024b_criterio': pse2024b_criterio,
+    'pse2024b_feb': pse2024b_feb,
+    'psico_debilidades': psico_debilidades,
+    'psico_estado': psico_estado,
+    'psico_fecha_evaluacion': psico_fecha_evaluacion,
+    'psico_fecha_proceso': psico_fecha_proceso,
+    'psico_fortalezas': psico_fortalezas,
+    'psico_gestion': psico_gestion,
+    'psico_id_estudiante': psico_id_estudiante,
+    'psico_puntaje': psico_puntaje,
+    'psico_rut_evaluador': psico_rut_evaluador,
+    'psico_rutdv': psico_rutdv,
+    'psico_semestre': psico_semestre,
+    'psicope_debilidades': psicope_debilidades,
+    'psicope_estado': psicope_estado,
+    'psicope_fecha_evaluacion': psicope_fecha_evaluacion,
+    'psicope_fecha_proceso': psicope_fecha_proceso,
+    'psicope_fortalezas': psicope_fortalezas,
+    'psicope_gestion': psicope_gestion,
+    'psicope_id_estudiante': psicope_id_estudiante,
+    'psicope_par_reev': psicope_par_reev,
+    'psicope_puntaje': psicope_puntaje,
+    'psicope_rut_evaluador': psicope_rut_evaluador,
+    'psicope_rutdv': psicope_rutdv,
+    'psicope_semestre': psicope_semestre,
+    'psicotda': psicotda,
+    'pspd_criterio': pspd_criterio,
+    'pspd_dea': pspd_dea,
+    'pspd_eval': pspd_eval,
+    'pspd_igc': pspd_igc,
+    'pspd_igl': pspd_igl,
+    'pspd_igm': pspd_igm,
+    'pspd_iige': pspd_iige,
+    'pspd_iprom': pspd_iprom,
+    'pspd_tabdea': pspd_tabdea,
+    'puntaje': puntaje,
+    'quienderiva': quienderiva,
+    'r_estado': r_estado,
+    'r_fecautorizacion': r_fecautorizacion,
+    'r_gestion': r_gestion,
+    'r_id_estudiante': r_id_estudiante,
+    'r_rut': r_rut,
+    'rd_desc': rd_desc,
+    'rd_diag': rd_diag,
+    'rd_per': rd_per,
+    'rd_punt': rd_punt,
+    'reev_w': reev_w,
+    'representante': representante,
+    'responsable': responsable,
+    'resultado': resultado,
+    'rf_desc': rf_desc,
+    'rf_diag': rf_diag,
+    'rf_per': rf_per,
+    'rf_punt': rf_punt,
+    'ri_desc': ri_desc,
+    'ri_diag': ri_diag,
+    'ri_per': ri_per,
+    'ri_punt': ri_punt,
+    'rp_desc': rp_desc,
+    'rp_diag': rp_diag,
+    'rp_per': rp_per,
+    'rp_punt': rp_punt,
+    'rut': rut,
+    'rut_doctor': rut_doctor,
+    'rut_evaluador': rut_evaluador,
+    'rut_proceso': rut_proceso,
+    'rutdv': rutdv,
+    'rv_desc': rv_desc,
+    'rv_diag': rv_diag,
+    'rv_per': rv_per,
+    'rv_punt': rv_punt,
+    'semestre': semestre,
+    'sigla': sigla,
+    'stsge_infde': stsge_infde,
+    'stsge_infper': stsge_infper,
+    'stsge_infpunt': stsge_infpunt,
+    'stsge_infren': stsge_infren,
+    'stsgr_infde': stsgr_infde,
+    'stsgr_infper': stsgr_infper,
+    'stsgr_infpunt': stsgr_infpunt,
+    'stsgr_infren': stsgr_infren,
+    'sugerencia': sugerencia,
+    'sugerencias': sugerencias,
+    'ta_comp': ta_comp,
+    'ta_punt': ta_punt,
+    'tda': tda,
+    'tecal_global_infde': tecal_global_infde,
+    'tecal_global_infpunt': tecal_global_infpunt,
+    'tecal_global_infren': tecal_global_infren,
+    'tecal_morf_infde': tecal_morf_infde,
+    'tecal_morf_infpunt': tecal_morf_infpunt,
+    'tecal_morf_infren': tecal_morf_infren,
+    'tecal_sint_infde': tecal_sint_infde,
+    'tecal_sint_infpunt': tecal_sint_infpunt,
+    'tecal_sint_infren': tecal_sint_infren,
+    'tecal_voc_infde': tecal_voc_infde,
+    'tecal_voc_infpunt': tecal_voc_infpunt,
+    'tecal_voc_infren': tecal_voc_infren,
+    'teprosif_infde': teprosif_infde,
+    'teprosif_infpun': teprosif_infpun,
+    'teprosif_infren': teprosif_infren,
+    'tipoevaluacion': tipoevaluacion,
+    'tmta_desc': tmta_desc,
+    'tmta_time': tmta_time,
+    'tmtb_desc': tmtb_desc,
+    'tmtb_time': tmtb_time,
+    'tocup_debilidades': tocup_debilidades,
+    'tocup_estado': tocup_estado,
+    'tocup_fecha_evaluacion': tocup_fecha_evaluacion,
+    'tocup_fortalezas': tocup_fortalezas,
+    'tocup_gestion': tocup_gestion,
+    'tocup_id_estudiante': tocup_id_estudiante,
+    'tocup_par_reev': tocup_par_reev,
+    'tocup_puntaje': tocup_puntaje,
+    'tocup_rut_evaluador': tocup_rut_evaluador,
+    'tocup_rutdv': tocup_rutdv,
+    'tocup_semestre': tocup_semestre,
+    'tot_comp': tot_comp,
+    'tot_desc': tot_desc,
+    'tot_punt': tot_punt,
+    'tr_comp': tr_comp,
+    'tr_punt': tr_punt,
+    'usuarioregistro': usuarioregistro,
+    'v_estado': v_estado,
+    'v_gestion': v_gestion,
+    'v_id_estudiante': v_id_estudiante,
+    'v_rut': v_rut,
+    'valorvs': valorvs,
+    'valorvsc': valorvsc,
+    'valorvsd': valorvsd,
+    'var_comp': var_comp,
+    'var_desc': var_desc,
+    'var_punt': var_punt,
+    've_desc': ve_desc,
+    've_diag': ve_diag,
+    've_per': ve_per,
+    've_punt': ve_punt,
+    'voc_desc': voc_desc,
+    'voc_diag': voc_diag,
+    'voc_per': voc_per,
+    'voc_punt': voc_punt,
+    'vp_desc': vp_desc,
+    'vp_diag': vp_diag,
+    'vp_per': vp_per,
+    'vp_punt': vp_punt,
+            'nombre_profesional1':nombre_profesional1,
+            'nombre_profesional2':nombre_profesional2,
+            'nombre_profesional3':nombre_profesional3,
+            'nombre_profesional4':nombre_profesional4,
+            'nombre_profesional5':nombre_profesional5,
+            'nombre_profesional6':nombre_profesional6,
+            'especia_profesional1':especia_profesional1,
+            'especia_profesional2':especia_profesional2,
+            'especia_profesional3':especia_profesional3,
+            'especia_profesional4':especia_profesional4,
+            'especia_profesional5':especia_profesional5,
+            'especia_profesional6':especia_profesional6,
+            'antecedentes_anamnesis':antecedentes_anamnesis,
+            'intereses': intereses,
+            'comorbilidad': comorbilidad,
+            'farmacos': farmacos,
+
+        }
+    else:
+         contexto = {
+    'Perf_senso_ja1': Perf_senso_ja1,
+    'Perf_senso_ja2': Perf_senso_ja2,
+    'Perf_senso_ja3': Perf_senso_ja3,
+    'Perf_senso_ja4': Perf_senso_ja4,
+    'Perf_senso_n1': Perf_senso_n1,
+    'Perf_senso_n2': Perf_senso_n2,
+    'Perf_senso_n3': Perf_senso_n3,
+    'Perf_senso_n4': Perf_senso_n4,
+    'a_estado': a_estado,
+    'a_id_estudiante': a_id_estudiante,
+    'a_rut': a_rut,
+    'adir_estado': adir_estado,
+    'adir_gestion': adir_gestion,
+    'adir_id_estudiante': adir_id_estudiante,
+    'adir_rutdv': adir_rutdv,
+    'ados_analisis': ados_analisis,
+    'ados_conclusion': ados_conclusion,
+    'ados_estado': ados_estado,
+    'ados_fecha_evaluacion': ados_fecha_evaluacion,
+    'ados_gestion': ados_gestion,
+    'ados_id_estudiante': ados_id_estudiante,
+    'ados_observacion': ados_observacion,
+    'ados_resultado': ados_resultado,
+    'ados_rut_evaluador': ados_rut_evaluador,
+    'ados_rutdv': ados_rutdv,
+    'ados_semestre': ados_semestre,
+    'an_desc': an_desc,
+    'an_diag': an_diag,
+    'an_per': an_per,
+    'an_punt': an_punt,
+    'analisis': analisis,
+    'anamnesis': anamnesis,
+    'antecedentes_der': antecedentes_der,
+    'ari_desc': ari_desc,
+    'ari_diag': ari_diag,
+    'ari_per': ari_per,
+    'ari_punt': ari_punt,
+    'bal_desc': bal_desc,
+    'bal_diag': bal_diag,
+    'bal_per': bal_per,
+    'bal_punt': bal_punt,
+    'bs_desc': bs_desc,
+    'bs_diag': bs_diag,
+    'bs_per': bs_per,
+    'bs_punt': bs_punt,
+    'c_id_curso': c_id_curso,
+    'c_id_establecimiento': c_id_establecimiento,
+    'c_comp': c_comp,
+    'c_desc': c_desc,
+    'c_punt': c_punt,
+    'ca_desc': ca_desc,
+    'ca_diag': ca_diag,
+    'ca_per': ca_per,
+    'ca_punt': ca_punt,
+    'cat': cat,
+    'cc_desc': cc_desc,
+    'cc_diag': cc_diag,
+    'cc_per': cc_per,
+    'cc_punt': cc_punt,
+    'cit_desc': cit_desc,
+    'cit_diag': cit_diag,
+    'cit_per': cit_per,
+    'cit_punt': cit_punt,
+    'cl_desc': cl_desc,
+    'cl_diag': cl_diag,
+    'cl_per': cl_per,
+    'cl_punt': cl_punt,
+    'cn': cn,
+    'comorbilidad': comorbilidad,
+    'comuna': comuna,
+    'con_comp': con_comp,
+    'con_desc': con_desc,
+    'con_punt': con_punt,
+    'conclusion': conclusion,
+    'conducta': conducta,
+    'cv_desc': cv_desc,
+    'cv_diag': cv_diag,
+    'cv_per': cv_per,
+    'cv_punt': cv_punt,
+    'debilidades': debilidades,
+    'descripcion': descripcion,
+    'direccion': direccion,
+    'edad_cronol': edad_cronol,
+    'edad_social': edad_social,
+    'email': email,
+    'es_email': es_email,
+    'es_feccreacion': es_feccreacion,
+    'es_id_establecimiento': es_id_establecimiento,
+    'es_nombre': es_nombre,
+    'es_numcelular': es_numcelular,
+    'es_rut': es_rut,
+    'especialidad': especialidad,
+    'estado': estado,
+    'evapaicog': evapaicog,
+    'evtda': evtda,
+    'farmacos': farmacos,
+    'fcreacion': fcreacion,
+    'fecanamnesis': fecanamnesis,
+    'fecautorizacion': fecautorizacion,
+    'feccreacion': feccreacion,
+    'fecha_diagnostico': fecha_diagnostico,
+    'fecha_evaluacion': fecha_evaluacion,
+    'fecha_proceso': fecha_proceso,
+    'fecnacimiento': fecnacimiento,
+    'fecvaloracion': fecvaloracion,
+    'finicio': finicio,
+    'fono_estado': fono_estado,
+    'fono_gestion': fono_gestion,
+    'fono_id_estudiante': fono_id_estudiante,
+    'fono_rut_evaluador': fono_rut_evaluador,
+    'fono_rutdv': fono_rutdv,
+    'fono_semestre': fono_semestre,
+    'fortalezas': fortalezas,
+    'foto': foto,
+    'fun_pie': fun_pie,
+    'gestion': gestion,
+    'gestion_reev': gestion_reev,
+    'hab_con': hab_con,
+    'hab_pra': hab_pra,
+    'hab_soc': hab_soc,
+    'habla': habla,
+    'icapdia_desc': icapdia_desc,
+    'icapdia_punt': icapdia_punt,
+    'icapmot_desc': icapmot_desc,
+    'icapmot_punt': icapmot_punt,
+    'icapper_desc': icapper_desc,
+    'icapper_punt': icapper_punt,
+    'icapsoc_desc': icapsoc_desc,
+    'icapsoc_punt': icapsoc_punt,
+    'id_adir': id_adir,
+    'id_ados': id_ados,
+    'id_antecedentes': id_antecedentes,
+    'id_curso': id_curso,
+    'id_establecimiento': id_establecimiento,
+    'id_estudiante': id_estudiante,
+    'id_eval_fonoaudio': id_eval_fonoaudio,
+    'id_eval_psico': id_eval_psico,
+    'id_eval_psicope': id_eval_psicope,
+    'id_eval_tocup': id_eval_tocup,
+    'id_registro': id_registro,
+    'id_valoracion': id_valoracion,
+    'idtel1f_infcor': idtel1f_infcor,
+    'idtel1f_infpunt': idtel1f_infpunt,
+    'idtel1fh_infcor': idtel1fh_infcor,
+    'idtel1fh_infpunt': idtel1fh_infpunt,
+    'idtel1m_infcor': idtel1m_infcor,
+    'idtel1m_infpunt': idtel1m_infpunt,
+    'idtel1p_infcor': idtel1p_infcor,
+    'idtel1p_infpunt': idtel1p_infpunt,
+    'idtel1rc_infpunt': idtel1rc_infpunt,
+    'idtel1rf_infcor': idtel1rf_infcor,
+    'idtel1rf_infpunt': idtel1rf_infpunt,
+    'idtel1rm_infcor': idtel1rm_infcor,
+    'idtel1rm_infpunt': idtel1rm_infpunt,
+    'idtel1rp_infcor': idtel1rp_infcor,
+    'idtel1rp_infpunt': idtel1rp_infpunt,
+    'idtel1s_infcor': idtel1s_infcor,
+    'idtel1s_infpunt': idtel1s_infpunt,
+    'idtel1sa_infcor': idtel1sa_infcor,
+    'idtel1sa_infpunt': idtel1sa_infpunt,
+    'idtel1sp_infcor': idtel1sp_infcor,
+    'idtel1sp_infpunt': idtel1sp_infpunt,
+    'idtel1t_infcor': idtel1t_infcor,
+    'idtel1t_infpunt': idtel1t_infpunt,
+    'idtel1tot_infcor': idtel1tot_infcor,
+    'idtel1tot_infpunt': idtel1tot_infpunt,
+    'idtel1trc_infcor': idtel1trc_infcor,
+    'idtel2f_infcor': idtel2f_infcor,
+    'idtel2f_infpunt': idtel2f_infpunt,
+    'idtel2fh_infcor': idtel2fh_infcor,
+    'idtel2fh_infpunt': idtel2fh_infpunt,
+    'idtel2m_infcor': idtel2m_infcor,
+    'idtel2m_infpunt': idtel2m_infpunt,
+    'idtel2p_infcor': idtel2p_infcor,
+    'idtel2p_infpunt': idtel2p_infpunt,
+    'idtel2rc_infpunt': idtel2rc_infpunt,
+    'idtel2rf_infcor': idtel2rf_infcor,
+    'idtel2rf_infpunt': idtel2rf_infpunt,
+    'idtel2rm_infcor': idtel2rm_infcor,
+    'idtel2rm_infpunt': idtel2rm_infpunt,
+    'idtel2rp_infcor': idtel2rp_infcor,
+    'idtel2rp_infpunt': idtel2rp_infpunt,
+    'idtel2s_infcor': idtel2s_infcor,
+    'idtel2s_infpunt': idtel2s_infpunt,
+    'idtel2sa_infcor': idtel2sa_infcor,
+    'idtel2sa_infpunt': idtel2sa_infpunt,
+    'idtel2sp_infcor': idtel2sp_infcor,
+    'idtel2sp_infpunt': idtel2sp_infpunt,
+    'idtel2t_infcor': idtel2t_infcor,
+    'idtel2t_infpunt': idtel2t_infpunt,
+    'idtel2tot_infcor': idtel2tot_infcor,
+    'idtel2tot_infpunt': idtel2tot_infpunt,
+    'idtel2trc_infcor': idtel2trc_infcor,
+    'inf_desc': inf_desc,
+    'inf_diag': inf_diag,
+    'inf_per': inf_per,
+    'inf_punt': inf_punt,
+    'intereses': intereses,
+    'junaeb': junaeb,
+    'logro': logro,
+    'mr_desc': mr_desc,
+    'mr_diag': mr_diag,
+    'mr_per': mr_per,
+    'mr_punt': mr_punt,
+    'mt_desc': mt_desc,
+    'mt_diag': mt_diag,
+    'mt_per': mt_per,
+    'mt_punt': mt_punt,
+    'nacionalidad': nacionalidad,
+    'nivel_fonetico': nivel_fonetico,
+    'nivel_morfosin': nivel_morfosin,
+    'nivel_pragmatico': nivel_pragmatico,
+    'nivel_semantico': nivel_semantico,
+    'nombre': nombre,
+    'nombre_completo': nombre_completo,
+    'numcelular': numcelular,
+    'o_comp': o_comp,
+    'o_desc': o_desc,
+    'o_punt': o_punt,
+    'obser_psi': obser_psi,
+    'observacion': observacion,
+    'oc': oc,
+    'otras_atenciones': otras_atenciones,
+    'par_estado': par_estado,
+    'par_eva_pai_comunicacional': par_eva_pai_comunicacional,
+    'par_eva_pai_psicomotor': par_eva_pai_psicomotor,
+    'par_idtel': par_idtel,
+    'par_reev': par_reev,
+    'par_stsge': par_stsge,
+    'par_stsgr': par_stsgr,
+    'par_tecal': par_tecal,
+    'par_teprosif': par_teprosif,
+    'pefe1ren_infpunt': pefe1ren_infpunt,
+    'pefe1totab_infcor': pefe1totab_infcor,
+    'pefe1totab_infpunt': pefe1totab_infpunt,
+    'pefe2ren_infpunt': pefe2ren_infpunt,
+    'pefe2totabc_infcor': pefe2totabc_infcor,
+    'pefe2totabc_infpunt': pefe2totabc_infpunt,
+    'pefem1arg_infcor': pefem1arg_infcor,
+    'pefem1arg_infpunt': pefem1arg_infpunt,
+    'pefem1co_infcor': pefem1co_infcor,
+    'pefem1co_infpunt': pefem1co_infpunt,
+    'pefem1com_infcor': pefem1com_infcor,
+    'pefem1com_infpunt': pefem1com_infpunt,
+    'pefem1desc_infcor': pefem1desc_infcor,
+    'pefem1desc_infpunt': pefem1desc_infpunt,
+    'pefem1n_infcor': pefem1n_infcor,
+    'pefem1n_infpunt': pefem1n_infpunt,
+    'pefem1totb_infcor': pefem1totb_infcor,
+    'pefem1totb_infpunt': pefem1totb_infpunt,
+    'pefem2co_infcor': pefem2co_infcor,
+    'pefem2co_infpunt': pefem2co_infpunt,
+    'pefem2com_infcor': pefem2com_infcor,
+    'pefem2com_infpunt': pefem2com_infpunt,
+    'pefem2md_infcor': pefem2md_infcor,
+    'pefem2md_infpunt': pefem2md_infpunt,
+    'pefem2totb_infcor': pefem2totb_infcor,
+    'pefem2totb_infpunt': pefem2totb_infpunt,
+    'pefem2ucs_infcor': pefem2ucs_infcor,
+    'pefem2ucs_infpunt': pefem2ucs_infpunt,
+    'pefep2sit_infcor': pefep2sit_infcor,
+    'pefep2sit_infpunt': pefep2sit_infpunt,
+    'pefep2totc_infcor': pefep2totc_infcor,
+    'pefep2totc_infpunt': pefep2totc_infpunt,
+    'pefes1aa_infcor': pefes1aa_infcor,
+    'pefes1aa_infpunt': pefes1aa_infpunt,
+    'pefes1clf_infcor': pefes1clf_infcor,
+    'pefes1clf_infpunt': pefes1clf_infpunt,
+    'pefes1d_infcor': pefes1d_infcor,
+    'pefes1d_infpunt': pefes1d_infpunt,
+    'pefes1ec_infcor': pefes1ec_infcor,
+    'pefes1ec_infpunt': pefes1ec_infpunt,
+    'pefes1rtu_infcor': pefes1rtu_infcor,
+    'pefes1rtu_infpunt': pefes1rtu_infpunt,
+    'pefes1sa_infcor': pefes1sa_infcor,
+    'pefes1sa_infpunt': pefes1sa_infpunt,
+    'pefes1sv_infcor': pefes1sv_infcor,
+    'pefes1sv_infpunt': pefes1sv_infpunt,
+    'pefes1tota_infcor': pefes1tota_infcor,
+    'pefes1tota_infpunt': pefes1tota_infpunt,
+    'pefes2ec_infcor': pefes2ec_infcor,
+    'pefes2ec_infpunt': pefes2ec_infpunt,
+    'pefes2lf_infcor': pefes2lf_infcor,
+    'pefes2lf_infpunt': pefes2lf_infpunt,
+    'pefes2mv_infcor': pefes2mv_infcor,
+    'pefes2mv_infpunt': pefes2mv_infpunt,
+    'pefes2sa_infcor': pefes2sa_infcor,
+    'pefes2sa_infpunt': pefes2sa_infpunt,
+    'pefes2tota_infcor': pefes2tota_infcor,
+    'pefes2tota_infpunt': pefes2tota_infpunt,
+    'predia_infcor': predia_infcor,
+    'predia_infpunt': predia_infpunt,
+    'predicl1_infcor': predicl1_infcor,
+    'predicl1_infpunt': predicl1_infpunt,
+    'predicl2_infcor': predicl2_infcor,
+    'predicl2_infpunt': predicl2_infpunt,
+    'predicntotn': predicntotn,
+    'predicrc': predicrc,
+    'predicre': predicre,
+    'predicrelc': predicrelc,
+    'predicrelt': predicrelt,
+    'predictd': predictd,
+    'predicte': predicte,
+    'predictem': predictem,
+    'predictipm': predictipm,
+    'predictm': predictm,
+    'predide_infcor': predide_infcor,
+    'predide_infpunt': predide_infpunt,
+    'predifapp': predifapp,
+    'predifcs': predifcs,
+    'predife': predife,
+    'predifm': predifm,
+    'predifom': predifom,
+    'predifpm': predifpm,
+    'predifpp': predifpp,
+    'prediinf_infcor': prediinf_infcor,
+    'prediinf_infpunt': prediinf_infpunt,
+    'predin_infcor': predin_infcor,
+    'predin_infpunt': predin_infpunt,
+    'predincoms': predincoms,
+    'predinepc': predinepc,
+    'predinfin': predinfin,
+    'predinnacc': predinnacc,
+    'predinnobs': predinnobs,
+    'predinprep': predinprep,
+    'predinres': predinres,
+    'prediptot_infcor': prediptot_infcor,
+    'prediptot_infpunt': prediptot_infpunt,
+    'predis_infcor': predis_infcor,
+    'predis_infpunt': predis_infpunt,
+    'predisitotc_infcor': predisitotc_infcor,
+    'predisitotc_infpunt': predisitotc_infpunt,
+    'preditota_infcor': preditota_infcor,
+    'preditota_infpunt': preditota_infpunt,
+    'preditotf_infcor': preditotf_infcor,
+    'preditotf_infpunt': preditotf_infpunt,
+    'predominio_hemisferio': predominio_hemisferio,
+    'predominio_lateralidad': predominio_lateralidad,
+    'pscca_a': pscca_a,
+    'pscca_b': pscca_b,
+    'pscoc_a': pscoc_a,
+    'pscoc_b': pscoc_b,
+    'psctda_a': psctda_a,
+    'psctda_b': psctda_b,
+    'psd_a': psd_a,
+    'psd_b': psd_b,
+    'pse2023a_criterio': pse2023a_criterio,
+    'pse2023a_fe': pse2023a_fe,
+    'pse2023a_fi': pse2023a_fi,
+    'pse2023a_fo': pse2023a_fo,
+    'pse2023a_pap': pse2023a_pap,
+    'pse2024b_criterio': pse2024b_criterio,
+    'pse2024b_feb': pse2024b_feb,
+    'psico_debilidades': psico_debilidades,
+    'psico_estado': psico_estado,
+    'psico_fecha_evaluacion': psico_fecha_evaluacion,
+    'psico_fecha_proceso': psico_fecha_proceso,
+    'psico_fortalezas': psico_fortalezas,
+    'psico_gestion': psico_gestion,
+    'psico_id_estudiante': psico_id_estudiante,
+    'psico_puntaje': psico_puntaje,
+    'psico_rut_evaluador': psico_rut_evaluador,
+    'psico_rutdv': psico_rutdv,
+    'psico_semestre': psico_semestre,
+    'psicope_debilidades': psicope_debilidades,
+    'psicope_estado': psicope_estado,
+    'psicope_fecha_evaluacion': psicope_fecha_evaluacion,
+    'psicope_fecha_proceso': psicope_fecha_proceso,
+    'psicope_fortalezas': psicope_fortalezas,
+    'psicope_gestion': psicope_gestion,
+    'psicope_id_estudiante': psicope_id_estudiante,
+    'psicope_par_reev': psicope_par_reev,
+    'psicope_puntaje': psicope_puntaje,
+    'psicope_rut_evaluador': psicope_rut_evaluador,
+    'psicope_rutdv': psicope_rutdv,
+    'psicope_semestre': psicope_semestre,
+    'psicotda': psicotda,
+    'pspd_criterio': pspd_criterio,
+    'pspd_dea': pspd_dea,
+    'pspd_eval': pspd_eval,
+    'pspd_igc': pspd_igc,
+    'pspd_igl': pspd_igl,
+    'pspd_igm': pspd_igm,
+    'pspd_iige': pspd_iige,
+    'pspd_iprom': pspd_iprom,
+    'pspd_tabdea': pspd_tabdea,
+    'puntaje': puntaje,
+    'quienderiva': quienderiva,
+    'r_estado': r_estado,
+    'r_fecautorizacion': r_fecautorizacion,
+    'r_gestion': r_gestion,
+    'r_id_estudiante': r_id_estudiante,
+    'r_rut': r_rut,
+    'rd_desc': rd_desc,
+    'rd_diag': rd_diag,
+    'rd_per': rd_per,
+    'rd_punt': rd_punt,
+    'reev_w': reev_w,
+    'representante': representante,
+    'responsable': responsable,
+    'resultado': resultado,
+    'rf_desc': rf_desc,
+    'rf_diag': rf_diag,
+    'rf_per': rf_per,
+    'rf_punt': rf_punt,
+    'ri_desc': ri_desc,
+    'ri_diag': ri_diag,
+    'ri_per': ri_per,
+    'ri_punt': ri_punt,
+    'rp_desc': rp_desc,
+    'rp_diag': rp_diag,
+    'rp_per': rp_per,
+    'rp_punt': rp_punt,
+    'rut': rut,
+    'rut_doctor': rut_doctor,
+    'rut_evaluador': rut_evaluador,
+    'rut_proceso': rut_proceso,
+    'rutdv': rutdv,
+    'rv_desc': rv_desc,
+    'rv_diag': rv_diag,
+    'rv_per': rv_per,
+    'rv_punt': rv_punt,
+    'semestre': semestre,
+    'sigla': sigla,
+    'stsge_infde': stsge_infde,
+    'stsge_infper': stsge_infper,
+    'stsge_infpunt': stsge_infpunt,
+    'stsge_infren': stsge_infren,
+    'stsgr_infde': stsgr_infde,
+    'stsgr_infper': stsgr_infper,
+    'stsgr_infpunt': stsgr_infpunt,
+    'stsgr_infren': stsgr_infren,
+    'sugerencia': sugerencia,
+    'sugerencias': sugerencias,
+    'ta_comp': ta_comp,
+    'ta_punt': ta_punt,
+    'tda': tda,
+    'tecal_global_infde': tecal_global_infde,
+    'tecal_global_infpunt': tecal_global_infpunt,
+    'tecal_global_infren': tecal_global_infren,
+    'tecal_morf_infde': tecal_morf_infde,
+    'tecal_morf_infpunt': tecal_morf_infpunt,
+    'tecal_morf_infren': tecal_morf_infren,
+    'tecal_sint_infde': tecal_sint_infde,
+    'tecal_sint_infpunt': tecal_sint_infpunt,
+    'tecal_sint_infren': tecal_sint_infren,
+    'tecal_voc_infde': tecal_voc_infde,
+    'tecal_voc_infpunt': tecal_voc_infpunt,
+    'tecal_voc_infren': tecal_voc_infren,
+    'teprosif_infde': teprosif_infde,
+    'teprosif_infpun': teprosif_infpun,
+    'teprosif_infren': teprosif_infren,
+    'tipoevaluacion': tipoevaluacion,
+    'tmta_desc': tmta_desc,
+    'tmta_time': tmta_time,
+    'tmtb_desc': tmtb_desc,
+    'tmtb_time': tmtb_time,
+    'tocup_debilidades': tocup_debilidades,
+    'tocup_estado': tocup_estado,
+    'tocup_fecha_evaluacion': tocup_fecha_evaluacion,
+    'tocup_fortalezas': tocup_fortalezas,
+    'tocup_gestion': tocup_gestion,
+    'tocup_id_estudiante': tocup_id_estudiante,
+    'tocup_par_reev': tocup_par_reev,
+    'tocup_puntaje': tocup_puntaje,
+    'tocup_rut_evaluador': tocup_rut_evaluador,
+    'tocup_rutdv': tocup_rutdv,
+    'tocup_semestre': tocup_semestre,
+    'tot_comp': tot_comp,
+    'tot_desc': tot_desc,
+    'tot_punt': tot_punt,
+    'tr_comp': tr_comp,
+    'tr_punt': tr_punt,
+    'usuarioregistro': usuarioregistro,
+    'v_estado': v_estado,
+    'v_gestion': v_gestion,
+    'v_id_estudiante': v_id_estudiante,
+    'v_rut': v_rut,
+    'valorvs': valorvs,
+    'valorvsc': valorvsc,
+    'valorvsd': valorvsd,
+    'var_comp': var_comp,
+    'var_desc': var_desc,
+    'var_punt': var_punt,
+    've_desc': ve_desc,
+    've_diag': ve_diag,
+    've_per': ve_per,
+    've_punt': ve_punt,
+    'voc_desc': voc_desc,
+    'voc_diag': voc_diag,
+    'voc_per': voc_per,
+    'voc_punt': voc_punt,
+    'vp_desc': vp_desc,
+    'vp_diag': vp_diag,
+    'vp_per': vp_per,
+    'vp_punt': vp_punt,
+}
+
+    doc.render(contexto)
+
+    # Crear carpeta de salida
+    carpeta_informes = os.path.join(PROYECTO_DIR, "static", "informes")
+    os.makedirs(carpeta_informes, exist_ok=True)
+
+    # Generar nombres
+    fecha_actual = datetime.today().strftime("%Y-%m-%d")
+    nombre_salida = f"{nombre_archivo}{nombre_estudiante}{fecha_actual}"
+    print(nombre_salida)
+    ruta_docx = os.path.join(carpeta_informes, f"{nombre_salida}.docx")
+    ruta_pdf = os.path.join(carpeta_informes, f"{nombre_salida}.pdf")
+
+    # Guardar archivo .docx
+    try:
+        doc.save(ruta_docx)
+        print("Archivo DOCX guardado:", ruta_docx)
+    except Exception as e:
+        print("Error al guardar DOCX:", e)
+        return None
+   
+    # Convertir a PDF
+    try:
+        pythoncom.CoInitialize()
+        convert(ruta_docx)
+        pythoncom.CoUninitialize()
+        print(" PDF generado correctamente:", ruta_pdf)
+        return f"{nombre_salida}.pdf"  # nombre del archivo para usar en url_for
+    except Exception as e:
+        print(" Error al convertir a PDF:", e)
+        return None
+
+
+def recuperar_datos(data):
+    print("Ruta /llega  a recuperar datos de tablas")
+    print("Conexión activa:", g.get('db', None))
+    data = request.get_json()
+    print(data)
+    establecimiento = data['establecimiento']
+    codigo=data['codigoinforme']
+    idestudiante=data['id_estudiante']
+    try:
+        conn = pymysql.connect(**current_app.config["DB_CONFIG"])
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
+        consulta= """
+        SELECT  
+            e.*, a.*, r.*, c.*, es.*, v.*, adir.*, ados.*, fono.*, psico.*, psicope.*, tocup.*
+        FROM estudiante e
+        LEFT JOIN antecedentes a ON e.id_estudiante = a.id_estudiante
+        LEFT JOIN registro r ON e.id_estudiante = r.id_estudiante
+        LEFT JOIN curso c ON r.id_curso = c.id_curso
+        LEFT JOIN establecimiento es ON r.id_establecimiento = es.id_establecimiento
+        LEFT JOIN valoracion v ON e.id_estudiante = v.id_estudiante
+        LEFT JOIN evaluacion_adir adir ON e.id_estudiante = adir.id_estudiante
+        LEFT JOIN evaluacion_ados ados ON e.id_estudiante = ados.id_estudiante
+        LEFT JOIN evaluacion_fonoaudio fono ON e.id_estudiante = fono.id_estudiante
+        LEFT JOIN evaluacion_psico psico ON e.id_estudiante = psico.id_estudiante
+        LEFT JOIN evaluacion_psicope psicope ON e.id_estudiante = psicope.id_estudiante
+        LEFT JOIN evaluacion_tocup tocup ON e.id_estudiante = tocup.id_estudiante
+        WHERE e.id_estudiante = %s
+        """
+        print (consulta)
+        cursor.execute(consulta, (idestudiante,))
+        datos = cursor.fetchall()
+        conn.close()
+        if datos:
+            print("datos:", datos)
+            return {"status": "ok", "datos": datos}
+        else:
+            return {"status": "error", "mensaje": "no existen nombre_archivo"}
+
+    except pymysql.MySQLError as e:
+        return jsonify({"status": "error", "mensaje": f"Error de base de datos: {str(e)}"}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "mensaje": f"Error inesperado: {str(e)}"}), 500
+ 
+def recuperar_datos_profesionales(idestablecimiento):
+    print("Ruta /llega  a recuperar datos de profesionales")
+    print("Conexión activa:", g.get('db', None))
+    data = request.get_json()
+    print(data)
+    
+    try:
+        conn = pymysql.connect(**current_app.config["DB_CONFIG"])
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
+        consulta= """
+        SELECT e.id_especialista, e.nombre_completo, e.rut, e.par_especialidad,
+        p.dato_parametrico, e.id_establecimiento, e.fecingreso
+        FROM especialista e inner join parametrica p 
+        on e.par_especialidad=p.id_parametrica WHERE e.id_establecimiento = %s
+        """
+        print (consulta)
+        cursor.execute(consulta, (idestablecimiento,))
+        especialista = cursor.fetchall()
+        conn.close()
+        if especialista:
+            print("datos:", especialista)
+            return {"status": "ok", "especialista": especialista}
+        else:
+            return {"status": "error", "mensaje": "no existen nombre_archivo"}
+
+    except pymysql.MySQLError as e:
+        return jsonify({"status": "error", "mensaje": f"Error de base de datos: {str(e)}"}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "mensaje": f"Error inesperado: {str(e)}"}), 500
+
+
+@informes_bp.route("/listado_informes", methods=["POST"])
+def listado_informes_individuales():
+    print("Ruta /prueba  llega a ruta listado_informes_individuales")
+    print("Conexión activa:", g.get('db', None))
+    data = request.get_json()
+    print(data)
+    establecimiento = data['establecimiento']
+    curso = data['curso']
+    gestion = data['gestion']
+    semestre= data['semestre']
+    codigoplantilla=  data['codigoplantilla']
+    try:
+        conn = pymysql.connect(**current_app.config["DB_CONFIG"])
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
+        #  consulta="select e.id_estudiante, a.gestion, e.nombre_completo, e.rutdv ,e.fecnacimiento, e.nacionalidad  FROM estudiante e " \
+        #  +"  inner join registro a on a.id_estudiante = e.id_estudiante " \
+        #  +"   inner join establecimiento b on a.id_establecimiento =b.id_establecimiento  " \
+        #  +"  inner join curso c on a.id_curso= c.id_curso  " \
+        #  +f"  where a.id_establecimiento='{establecimiento}'  and c.sigla='{curso}' "
+        consulta=" SELECT e.id_estudiante, a.gestion,    e.nombre_completo,    e.rutdv,    e.fecnacimiento,  e.nacionalidad,  i.id_informe  FROM estudiante e " \
+            +"  inner join registro a on a.id_estudiante = e.id_estudiante " \
+            +"   inner join establecimiento b on a.id_establecimiento =b.id_establecimiento  " \
+            +"  inner join curso c on a.id_curso= c.id_curso  " \
+            +" left join informes_generados i ON i.id_estudiante = e.id_estudiante " \
+            +f"  and i.gestion = '{gestion}' and i.semestre = '{semestre}' and i.codigo ='{codigoplantilla}' " \
+            +f"  where a.id_establecimiento='{establecimiento}'  and c.sigla='{curso}' "
+
+        print(consulta)
+        cursor.execute(consulta)
+        estudiantes = cursor.fetchall()         
+        conn.close()
+        if estudiantes:
+            print("estudiantes:",estudiantes)
+            return jsonify({"status": "ok", "estudiantes": estudiantes})
+        else:
+            return jsonify({"status": "error", "mensaje": "No existe datos"}), 401
+    except MySQLError as e:
+        return jsonify({"status": "error", "mensaje": f"Error de base de datos: {str(e)}"}), 500
+    except Exception as e:
+        return jsonify({"status": "error", "mensaje": f"Error inesperado: {str(e)}"}), 500

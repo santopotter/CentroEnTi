@@ -1,0 +1,90 @@
+.img-logo-brand {
+    width: 100%;
+    height: 100%;
+}
+
+.card-top-five {
+    min-height: 150px;
+}
+
+.title-content {
+    margin-bottom: 1% !important;
+    margin-top: 1% !important;
+}
+
+.col-xs-equal,
+.col-sm-equal,
+.col-md-equal,
+.col-lg-equal {
+    position: relative;
+    min-height: 1px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-top: 1%;
+    margin-bottom: 1%;
+}
+
+.col-xs-equal {
+    width: 20%;
+    float: left;
+}
+
+@media (min-width: 768px) {
+    .col-sm-equal {
+        width: 20%;
+        float: left;
+    }
+}
+
+@media (min-width: 992px) {
+    .col-md-equal {
+        width: 20%;
+        float: left;
+    }
+}
+
+@media (min-width: 1200px) {
+    .col-lg-equal {
+        width: 20%;
+        float: left;
+    }
+}
+
+.ico-menu {
+    color: white !important;
+}
+
+.btn-form {
+    border-radius: 35px;
+    margin-top: 5%;
+}
+
+.bg-login-image {
+    background: url("../img/centroti.png");
+    background-position: center;
+    background-size: contain !important;
+    background-repeat: no-repeat;
+}
+
+.container-login {
+    display: table-cell;
+    height: 100vh;
+    width: 100vw !important;
+    vertical-align: middle;
+    border: 1px solid black;
+    background-color: #64949c;
+}
+
+.msje-error {
+    margin-top: 1%;
+    font-size: medium !important;
+}
+
+.msje-info-rut {
+    font-size: medium !important;
+}
+
+@media (min-width: 768px) { .sidebar {
+        width: 18rem !important;
+    }
+}

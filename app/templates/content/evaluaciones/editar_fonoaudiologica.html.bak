@@ -1,0 +1,688 @@
+<form id="formEditarFonoaudio">
+    <input name="id" type="hidden" value="{{ fonoaudio.id_estudiante }}" />
+    <div class="mb-3">
+        <label>Nombre completo</label>
+        <input class="form-control" name="nombre_completo" readonly="" type="text"
+            value="{{ fonoaudio.nombre_completo }}" />
+    </div>
+    <div class="mb-3">
+        <label>RUT</label>
+        <input class="form-control" name="rut" readonly="" type="text" value="{{ fonoaudio.rut }}" />
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <label>Rut</label><input class="form-control" id="rutdv" name="rutdv" placeholder="rutdv" type="text"
+                value="{{ fonoaudio.rutdv }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Rut evaluador</label><input class="form-control" id="rut_evaluador"
+                name="rut_evaluador" placeholder="rut_evaluador" type="text" value="{{ fonoaudio.rut_evaluador }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Año</label><input class="form-control" id="gestion" name="gestion"
+                placeholder="gestion" type="text" value="{{ fonoaudio.gestion }}" /></div>
+        <div class="col-md-3 mb-3"><label>Fecha proceso</label><input class="form-control" id="fecha_proceso"
+                name="fecha_proceso" placeholder="fecha_proceso" type="text" value="{{ fonoaudio.fecha_proceso }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Semestre</label><input class="form-control" id="semestre" name="semestre"
+                placeholder="semestre" type="text" value="{{ fonoaudio.semestre }}" /></div>
+        <div class="col-md-3 mb-3"><label>Fecha diagnostico</label><input class="form-control" id="fecha_diagnostico"
+                name="fecha_diagnostico" placeholder="fecha_diagnostico" type="text"
+                value="{{ fonoaudio.fecha_diagnostico }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Tipoevaluacion</label><input class="form-control" id="tipoevaluacion"
+                name="tipoevaluacion" placeholder="tipoevaluacion" type="text" value="{{ fonoaudio.tipoevaluacion }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Par reev</label><input class="form-control" id="par_reev" name="par_reev"
+                placeholder="par_reev" type="text" value="{{ fonoaudio.par_reev }}" /></div>
+        <div class="col-md-3 mb-3"><label>Par teprosif</label><input class="form-control" id="par_teprosif"
+                name="par_teprosif" placeholder="par_teprosif" type="text" value="{{ fonoaudio.par_teprosif }}" /></div>
+        <div class="col-md-3 mb-3"><label>Par tecal</label><input class="form-control" id="par_tecal" name="par_tecal"
+                placeholder="par_tecal" type="text" value="{{ fonoaudio.par_tecal }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Par stsgr</label><input class="form-control" id="par_stsgr" name="par_stsgr"
+                placeholder="par_stsgr" type="text" value="{{ fonoaudio.par_stsgr }}" /></div>
+        <div class="col-md-3 mb-3"><label>Par stsge</label><input class="form-control" id="par_stsge" name="par_stsge"
+                placeholder="par_stsge" type="text" value="{{ fonoaudio.par_stsge }}" /></div>
+        <div class="col-md-3 mb-3"><label>Par idtel</label><input class="form-control" id="par_idtel" name="par_idtel"
+                placeholder="par_idtel" type="text" value="{{ fonoaudio.par_idtel }}" /></div>
+        <div class="col-md-3 mb-3"><label>Teprosif infde</label><input class="form-control" id="teprosif_infde"
+                name="teprosif_infde" placeholder="teprosif_infde" type="text" value="{{ fonoaudio.teprosif_infde }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Teprosif infpun</label><input class="form-control" id="teprosif_infpun"
+                name="teprosif_infpun" placeholder="teprosif_infpun" type="text"
+                value="{{ fonoaudio.teprosif_infpun }}" /></div>
+        <div class="col-md-3 mb-3"><label>Teprosif infren</label><input class="form-control" id="teprosif_infren"
+                name="teprosif_infren" placeholder="teprosif_infren" type="text"
+                value="{{ fonoaudio.teprosif_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal global infde</label><input class="form-control" id="tecal_global_infde"
+                name="tecal_global_infde" placeholder="tecal_global_infde" type="text"
+                value="{{ fonoaudio.tecal_global_infde }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal global infpunt</label><input class="form-control"
+                id="tecal_global_infpunt" name="tecal_global_infpunt" placeholder="tecal_global_infpunt" type="text"
+                value="{{ fonoaudio.tecal_global_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Tecal global infren</label><input class="form-control"
+                id="tecal_global_infren" name="tecal_global_infren" placeholder="tecal_global_infren" type="text"
+                value="{{ fonoaudio.tecal_global_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal voc infde</label><input class="form-control" id="tecal_voc_infde"
+                name="tecal_voc_infde" placeholder="tecal_voc_infde" type="text"
+                value="{{ fonoaudio.tecal_voc_infde }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal voc infpunt</label><input class="form-control" id="tecal_voc_infpunt"
+                name="tecal_voc_infpunt" placeholder="tecal_voc_infpunt" type="text"
+                value="{{ fonoaudio.tecal_voc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal voc infren</label><input class="form-control" id="tecal_voc_infren"
+                name="tecal_voc_infren" placeholder="tecal_voc_infren" type="text"
+                value="{{ fonoaudio.tecal_voc_infren }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Tecal morf infde</label><input class="form-control" id="tecal_morf_infde"
+                name="tecal_morf_infde" placeholder="tecal_morf_infde" type="text"
+                value="{{ fonoaudio.tecal_morf_infde }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal morf infpunt</label><input class="form-control" id="tecal_morf_infpunt"
+                name="tecal_morf_infpunt" placeholder="tecal_morf_infpunt" type="text"
+                value="{{ fonoaudio.tecal_morf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal morf infren</label><input class="form-control" id="tecal_morf_infren"
+                name="tecal_morf_infren" placeholder="tecal_morf_infren" type="text"
+                value="{{ fonoaudio.tecal_morf_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal sint infde</label><input class="form-control" id="tecal_sint_infde"
+                name="tecal_sint_infde" placeholder="tecal_sint_infde" type="text"
+                value="{{ fonoaudio.tecal_sint_infde }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Tecal sint infpunt</label><input class="form-control" id="tecal_sint_infpunt"
+                name="tecal_sint_infpunt" placeholder="tecal_sint_infpunt" type="text"
+                value="{{ fonoaudio.tecal_sint_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Tecal sint infren</label><input class="form-control" id="tecal_sint_infren"
+                name="tecal_sint_infren" placeholder="tecal_sint_infren" type="text"
+                value="{{ fonoaudio.tecal_sint_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsgr infde</label><input class="form-control" id="stsgr_infde"
+                name="stsgr_infde" placeholder="stsgr_infde" type="text" value="{{ fonoaudio.stsgr_infde }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsgr infpunt</label><input class="form-control" id="stsgr_infpunt"
+                name="stsgr_infpunt" placeholder="stsgr_infpunt" type="text" value="{{ fonoaudio.stsgr_infpunt }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Stsgr infper</label><input class="form-control" id="stsgr_infper"
+                name="stsgr_infper" placeholder="stsgr_infper" type="text" value="{{ fonoaudio.stsgr_infper }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsgr infren</label><input class="form-control" id="stsgr_infren"
+                name="stsgr_infren" placeholder="stsgr_infren" type="text" value="{{ fonoaudio.stsgr_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsge infde</label><input class="form-control" id="stsge_infde"
+                name="stsge_infde" placeholder="stsge_infde" type="text" value="{{ fonoaudio.stsge_infde }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsge infpunt</label><input class="form-control" id="stsge_infpunt"
+                name="stsge_infpunt" placeholder="stsge_infpunt" type="text" value="{{ fonoaudio.stsge_infpunt }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Stsge infper</label><input class="form-control" id="stsge_infper"
+                name="stsge_infper" placeholder="stsge_infper" type="text" value="{{ fonoaudio.stsge_infper }}" /></div>
+        <div class="col-md-3 mb-3"><label>Stsge infren</label><input class="form-control" id="stsge_infren"
+                name="stsge_infren" placeholder="stsge_infren" type="text" value="{{ fonoaudio.stsge_infren }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1f infpunt</label><input class="form-control" id="idtel1f_infpunt"
+                name="idtel1f_infpunt" placeholder="idtel1f_infpunt" type="text"
+                value="{{ fonoaudio.idtel1f_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1f infcor</label><input class="form-control" id="idtel1f_infcor"
+                name="idtel1f_infcor" placeholder="idtel1f_infcor" type="text" value="{{ fonoaudio.idtel1f_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1m infpunt</label><input class="form-control" id="idtel1m_infpunt"
+                name="idtel1m_infpunt" placeholder="idtel1m_infpunt" type="text"
+                value="{{ fonoaudio.idtel1m_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1m infcor</label><input class="form-control" id="idtel1m_infcor"
+                name="idtel1m_infcor" placeholder="idtel1m_infcor" type="text" value="{{ fonoaudio.idtel1m_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Idtel1s infpunt</label><input class="form-control" id="idtel1s_infpunt"
+                name="idtel1s_infpunt" placeholder="idtel1s_infpunt" type="text"
+                value="{{ fonoaudio.idtel1s_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1s infcor</label><input class="form-control" id="idtel1s_infcor"
+                name="idtel1s_infcor" placeholder="idtel1s_infcor" type="text" value="{{ fonoaudio.idtel1s_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1p infpunt</label><input class="form-control" id="idtel1p_infpunt"
+                name="idtel1p_infpunt" placeholder="idtel1p_infpunt" type="text"
+                value="{{ fonoaudio.idtel1p_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1p infcor</label><input class="form-control" id="idtel1p_infcor"
+                name="idtel1p_infcor" placeholder="idtel1p_infcor" type="text" value="{{ fonoaudio.idtel1p_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Idtel1t infpunt</label><input class="form-control" id="idtel1t_infpunt"
+                name="idtel1t_infpunt" placeholder="idtel1t_infpunt" type="text"
+                value="{{ fonoaudio.idtel1t_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1t infcor</label><input class="form-control" id="idtel1t_infcor"
+                name="idtel1t_infcor" placeholder="idtel1t_infcor" type="text" value="{{ fonoaudio.idtel1t_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1rp infpunt</label><input class="form-control" id="idtel1rp_infpunt"
+                name="idtel1rp_infpunt" placeholder="idtel1rp_infpunt" type="text"
+                value="{{ fonoaudio.idtel1rp_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1rp infcor</label><input class="form-control" id="idtel1rp_infcor"
+                name="idtel1rp_infcor" placeholder="idtel1rp_infcor" type="text"
+                value="{{ fonoaudio.idtel1rp_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1sp infpunt</label><input class="form-control" id="idtel1sp_infpunt"
+                name="idtel1sp_infpunt" placeholder="idtel1sp_infpunt" type="text"
+                value="{{ fonoaudio.idtel1sp_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1sp infcor</label><input class="form-control" id="idtel1sp_infcor"
+                name="idtel1sp_infcor" placeholder="idtel1sp_infcor" type="text"
+                value="{{ fonoaudio.idtel1sp_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1sa infpunt</label><input class="form-control" id="idtel1sa_infpunt"
+                name="idtel1sa_infpunt" placeholder="idtel1sa_infpunt" type="text"
+                value="{{ fonoaudio.idtel1sa_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1sa infcor</label><input class="form-control" id="idtel1sa_infcor"
+                name="idtel1sa_infcor" placeholder="idtel1sa_infcor" type="text"
+                value="{{ fonoaudio.idtel1sa_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1rf infpunt</label><input class="form-control" id="idtel1rf_infpunt"
+                name="idtel1rf_infpunt" placeholder="idtel1rf_infpunt" type="text"
+                value="{{ fonoaudio.idtel1rf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1rf infcor</label><input class="form-control" id="idtel1rf_infcor"
+                name="idtel1rf_infcor" placeholder="idtel1rf_infcor" type="text"
+                value="{{ fonoaudio.idtel1rf_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1rm infpunt</label><input class="form-control" id="idtel1rm_infpunt"
+                name="idtel1rm_infpunt" placeholder="idtel1rm_infpunt" type="text"
+                value="{{ fonoaudio.idtel1rm_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1rm infcor</label><input class="form-control" id="idtel1rm_infcor"
+                name="idtel1rm_infcor" placeholder="idtel1rm_infcor" type="text"
+                value="{{ fonoaudio.idtel1rm_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1rc infpunt</label><input class="form-control" id="idtel1rc_infpunt"
+                name="idtel1rc_infpunt" placeholder="idtel1rc_infpunt" type="text"
+                value="{{ fonoaudio.idtel1rc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1trc infcor</label><input class="form-control" id="idtel1trc_infcor"
+                name="idtel1trc_infcor" placeholder="idtel1trc_infcor" type="text"
+                value="{{ fonoaudio.idtel1trc_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel1fh infpunt</label><input class="form-control" id="idtel1fh_infpunt"
+                name="idtel1fh_infpunt" placeholder="idtel1fh_infpunt" type="text"
+                value="{{ fonoaudio.idtel1fh_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1fh infcor</label><input class="form-control" id="idtel1fh_infcor"
+                name="idtel1fh_infcor" placeholder="idtel1fh_infcor" type="text"
+                value="{{ fonoaudio.idtel1fh_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1tot infpunt</label><input class="form-control" id="idtel1tot_infpunt"
+                name="idtel1tot_infpunt" placeholder="idtel1tot_infpunt" type="text"
+                value="{{ fonoaudio.idtel1tot_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel1tot infcor</label><input class="form-control" id="idtel1tot_infcor"
+                name="idtel1tot_infcor" placeholder="idtel1tot_infcor" type="text"
+                value="{{ fonoaudio.idtel1tot_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2f infpunt</label><input class="form-control" id="idtel2f_infpunt"
+                name="idtel2f_infpunt" placeholder="idtel2f_infpunt" type="text"
+                value="{{ fonoaudio.idtel2f_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2f infcor</label><input class="form-control" id="idtel2f_infcor"
+                name="idtel2f_infcor" placeholder="idtel2f_infcor" type="text" value="{{ fonoaudio.idtel2f_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Idtel2m infpunt</label><input class="form-control" id="idtel2m_infpunt"
+                name="idtel2m_infpunt" placeholder="idtel2m_infpunt" type="text"
+                value="{{ fonoaudio.idtel2m_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2m infcor</label><input class="form-control" id="idtel2m_infcor"
+                name="idtel2m_infcor" placeholder="idtel2m_infcor" type="text" value="{{ fonoaudio.idtel2m_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2s infpunt</label><input class="form-control" id="idtel2s_infpunt"
+                name="idtel2s_infpunt" placeholder="idtel2s_infpunt" type="text"
+                value="{{ fonoaudio.idtel2s_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2s infcor</label><input class="form-control" id="idtel2s_infcor"
+                name="idtel2s_infcor" placeholder="idtel2s_infcor" type="text" value="{{ fonoaudio.idtel2s_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Idtel2p infpunt</label><input class="form-control" id="idtel2p_infpunt"
+                name="idtel2p_infpunt" placeholder="idtel2p_infpunt" type="text"
+                value="{{ fonoaudio.idtel2p_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2p infcor</label><input class="form-control" id="idtel2p_infcor"
+                name="idtel2p_infcor" placeholder="idtel2p_infcor" type="text" value="{{ fonoaudio.idtel2p_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2t infpunt</label><input class="form-control" id="idtel2t_infpunt"
+                name="idtel2t_infpunt" placeholder="idtel2t_infpunt" type="text"
+                value="{{ fonoaudio.idtel2t_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2t infcor</label><input class="form-control" id="idtel2t_infcor"
+                name="idtel2t_infcor" placeholder="idtel2t_infcor" type="text" value="{{ fonoaudio.idtel2t_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Idtel2rp infpunt</label><input class="form-control" id="idtel2rp_infpunt"
+                name="idtel2rp_infpunt" placeholder="idtel2rp_infpunt" type="text"
+                value="{{ fonoaudio.idtel2rp_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2rp infcor</label><input class="form-control" id="idtel2rp_infcor"
+                name="idtel2rp_infcor" placeholder="idtel2rp_infcor" type="text"
+                value="{{ fonoaudio.idtel2rp_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2sp infpunt</label><input class="form-control" id="idtel2sp_infpunt"
+                name="idtel2sp_infpunt" placeholder="idtel2sp_infpunt" type="text"
+                value="{{ fonoaudio.idtel2sp_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2sp infcor</label><input class="form-control" id="idtel2sp_infcor"
+                name="idtel2sp_infcor" placeholder="idtel2sp_infcor" type="text"
+                value="{{ fonoaudio.idtel2sp_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2sa infpunt</label><input class="form-control" id="idtel2sa_infpunt"
+                name="idtel2sa_infpunt" placeholder="idtel2sa_infpunt" type="text"
+                value="{{ fonoaudio.idtel2sa_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2sa infcor</label><input class="form-control" id="idtel2sa_infcor"
+                name="idtel2sa_infcor" placeholder="idtel2sa_infcor" type="text"
+                value="{{ fonoaudio.idtel2sa_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2rf infpunt</label><input class="form-control" id="idtel2rf_infpunt"
+                name="idtel2rf_infpunt" placeholder="idtel2rf_infpunt" type="text"
+                value="{{ fonoaudio.idtel2rf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2rf infcor</label><input class="form-control" id="idtel2rf_infcor"
+                name="idtel2rf_infcor" placeholder="idtel2rf_infcor" type="text"
+                value="{{ fonoaudio.idtel2rf_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2rm infpunt</label><input class="form-control" id="idtel2rm_infpunt"
+                name="idtel2rm_infpunt" placeholder="idtel2rm_infpunt" type="text"
+                value="{{ fonoaudio.idtel2rm_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2rm infcor</label><input class="form-control" id="idtel2rm_infcor"
+                name="idtel2rm_infcor" placeholder="idtel2rm_infcor" type="text"
+                value="{{ fonoaudio.idtel2rm_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2rc infpunt</label><input class="form-control" id="idtel2rc_infpunt"
+                name="idtel2rc_infpunt" placeholder="idtel2rc_infpunt" type="text"
+                value="{{ fonoaudio.idtel2rc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2trc infcor</label><input class="form-control" id="idtel2trc_infcor"
+                name="idtel2trc_infcor" placeholder="idtel2trc_infcor" type="text"
+                value="{{ fonoaudio.idtel2trc_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2fh infpunt</label><input class="form-control" id="idtel2fh_infpunt"
+                name="idtel2fh_infpunt" placeholder="idtel2fh_infpunt" type="text"
+                value="{{ fonoaudio.idtel2fh_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2fh infcor</label><input class="form-control" id="idtel2fh_infcor"
+                name="idtel2fh_infcor" placeholder="idtel2fh_infcor" type="text"
+                value="{{ fonoaudio.idtel2fh_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Idtel2tot infpunt</label><input class="form-control" id="idtel2tot_infpunt"
+                name="idtel2tot_infpunt" placeholder="idtel2tot_infpunt" type="text"
+                value="{{ fonoaudio.idtel2tot_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Idtel2tot infcor</label><input class="form-control" id="idtel2tot_infcor"
+                name="idtel2tot_infcor" placeholder="idtel2tot_infcor" type="text"
+                value="{{ fonoaudio.idtel2tot_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1ec infpunt</label><input class="form-control" id="pefes1ec_infpunt"
+                name="pefes1ec_infpunt" placeholder="pefes1ec_infpunt" type="text"
+                value="{{ fonoaudio.pefes1ec_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1ec infcor</label><input class="form-control" id="pefes1ec_infcor"
+                name="pefes1ec_infcor" placeholder="pefes1ec_infcor" type="text"
+                value="{{ fonoaudio.pefes1ec_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes1rtu infpunt</label><input class="form-control" id="pefes1rtu_infpunt"
+                name="pefes1rtu_infpunt" placeholder="pefes1rtu_infpunt" type="text"
+                value="{{ fonoaudio.pefes1rtu_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1rtu infcor</label><input class="form-control" id="pefes1rtu_infcor"
+                name="pefes1rtu_infcor" placeholder="pefes1rtu_infcor" type="text"
+                value="{{ fonoaudio.pefes1rtu_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1d infpunt</label><input class="form-control" id="pefes1d_infpunt"
+                name="pefes1d_infpunt" placeholder="pefes1d_infpunt" type="text"
+                value="{{ fonoaudio.pefes1d_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1d infcor</label><input class="form-control" id="pefes1d_infcor"
+                name="pefes1d_infcor" placeholder="pefes1d_infcor" type="text" value="{{ fonoaudio.pefes1d_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes1sv infpunt</label><input class="form-control" id="pefes1sv_infpunt"
+                name="pefes1sv_infpunt" placeholder="pefes1sv_infpunt" type="text"
+                value="{{ fonoaudio.pefes1sv_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1sv infcor</label><input class="form-control" id="pefes1sv_infcor"
+                name="pefes1sv_infcor" placeholder="pefes1sv_infcor" type="text"
+                value="{{ fonoaudio.pefes1sv_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1aa infpunt</label><input class="form-control" id="pefes1aa_infpunt"
+                name="pefes1aa_infpunt" placeholder="pefes1aa_infpunt" type="text"
+                value="{{ fonoaudio.pefes1aa_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1aa infcor</label><input class="form-control" id="pefes1aa_infcor"
+                name="pefes1aa_infcor" placeholder="pefes1aa_infcor" type="text"
+                value="{{ fonoaudio.pefes1aa_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes1sa infpunt</label><input class="form-control" id="pefes1sa_infpunt"
+                name="pefes1sa_infpunt" placeholder="pefes1sa_infpunt" type="text"
+                value="{{ fonoaudio.pefes1sa_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1sa infcor</label><input class="form-control" id="pefes1sa_infcor"
+                name="pefes1sa_infcor" placeholder="pefes1sa_infcor" type="text"
+                value="{{ fonoaudio.pefes1sa_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1clf infpunt</label><input class="form-control" id="pefes1clf_infpunt"
+                name="pefes1clf_infpunt" placeholder="pefes1clf_infpunt" type="text"
+                value="{{ fonoaudio.pefes1clf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1clf infcor</label><input class="form-control" id="pefes1clf_infcor"
+                name="pefes1clf_infcor" placeholder="pefes1clf_infcor" type="text"
+                value="{{ fonoaudio.pefes1clf_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes1tota infpunt</label><input class="form-control" id="pefes1tota_infpunt"
+                name="pefes1tota_infpunt" placeholder="pefes1tota_infpunt" type="text"
+                value="{{ fonoaudio.pefes1tota_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes1tota infcor</label><input class="form-control" id="pefes1tota_infcor"
+                name="pefes1tota_infcor" placeholder="pefes1tota_infcor" type="text"
+                value="{{ fonoaudio.pefes1tota_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1co infpunt</label><input class="form-control" id="pefem1co_infpunt"
+                name="pefem1co_infpunt" placeholder="pefem1co_infpunt" type="text"
+                value="{{ fonoaudio.pefem1co_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1co infcor</label><input class="form-control" id="pefem1co_infcor"
+                name="pefem1co_infcor" placeholder="pefem1co_infcor" type="text"
+                value="{{ fonoaudio.pefem1co_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem1com infpunt</label><input class="form-control" id="pefem1com_infpunt"
+                name="pefem1com_infpunt" placeholder="pefem1com_infpunt" type="text"
+                value="{{ fonoaudio.pefem1com_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1com infcor</label><input class="form-control" id="pefem1com_infcor"
+                name="pefem1com_infcor" placeholder="pefem1com_infcor" type="text"
+                value="{{ fonoaudio.pefem1com_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1n infpunt</label><input class="form-control" id="pefem1n_infpunt"
+                name="pefem1n_infpunt" placeholder="pefem1n_infpunt" type="text"
+                value="{{ fonoaudio.pefem1n_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1n infcor</label><input class="form-control" id="pefem1n_infcor"
+                name="pefem1n_infcor" placeholder="pefem1n_infcor" type="text" value="{{ fonoaudio.pefem1n_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem1desc infpunt</label><input class="form-control" id="pefem1desc_infpunt"
+                name="pefem1desc_infpunt" placeholder="pefem1desc_infpunt" type="text"
+                value="{{ fonoaudio.pefem1desc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1desc infcor</label><input class="form-control" id="pefem1desc_infcor"
+                name="pefem1desc_infcor" placeholder="pefem1desc_infcor" type="text"
+                value="{{ fonoaudio.pefem1desc_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1arg infpunt</label><input class="form-control" id="pefem1arg_infpunt"
+                name="pefem1arg_infpunt" placeholder="pefem1arg_infpunt" type="text"
+                value="{{ fonoaudio.pefem1arg_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1arg infcor</label><input class="form-control" id="pefem1arg_infcor"
+                name="pefem1arg_infcor" placeholder="pefem1arg_infcor" type="text"
+                value="{{ fonoaudio.pefem1arg_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem1totb infpunt</label><input class="form-control" id="pefem1totb_infpunt"
+                name="pefem1totb_infpunt" placeholder="pefem1totb_infpunt" type="text"
+                value="{{ fonoaudio.pefem1totb_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem1totb infcor</label><input class="form-control" id="pefem1totb_infcor"
+                name="pefem1totb_infcor" placeholder="pefem1totb_infcor" type="text"
+                value="{{ fonoaudio.pefem1totb_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefe1totab infpunt</label><input class="form-control" id="pefe1totab_infpunt"
+                name="pefe1totab_infpunt" placeholder="pefe1totab_infpunt" type="text"
+                value="{{ fonoaudio.pefe1totab_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefe1totab infcor</label><input class="form-control" id="pefe1totab_infcor"
+                name="pefe1totab_infcor" placeholder="pefe1totab_infcor" type="text"
+                value="{{ fonoaudio.pefe1totab_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefe1ren infpunt</label><input class="form-control" id="pefe1ren_infpunt"
+                name="pefe1ren_infpunt" placeholder="pefe1ren_infpunt" type="text"
+                value="{{ fonoaudio.pefe1ren_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2mv infpunt</label><input class="form-control" id="pefes2mv_infpunt"
+                name="pefes2mv_infpunt" placeholder="pefes2mv_infpunt" type="text"
+                value="{{ fonoaudio.pefes2mv_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2mv infcor</label><input class="form-control" id="pefes2mv_infcor"
+                name="pefes2mv_infcor" placeholder="pefes2mv_infcor" type="text"
+                value="{{ fonoaudio.pefes2mv_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2sa infpunt</label><input class="form-control" id="pefes2sa_infpunt"
+                name="pefes2sa_infpunt" placeholder="pefes2sa_infpunt" type="text"
+                value="{{ fonoaudio.pefes2sa_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes2sa infcor</label><input class="form-control" id="pefes2sa_infcor"
+                name="pefes2sa_infcor" placeholder="pefes2sa_infcor" type="text"
+                value="{{ fonoaudio.pefes2sa_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2ec infpunt</label><input class="form-control" id="pefes2ec_infpunt"
+                name="pefes2ec_infpunt" placeholder="pefes2ec_infpunt" type="text"
+                value="{{ fonoaudio.pefes2ec_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2ec infcor</label><input class="form-control" id="pefes2ec_infcor"
+                name="pefes2ec_infcor" placeholder="pefes2ec_infcor" type="text"
+                value="{{ fonoaudio.pefes2ec_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2lf infpunt</label><input class="form-control" id="pefes2lf_infpunt"
+                name="pefes2lf_infpunt" placeholder="pefes2lf_infpunt" type="text"
+                value="{{ fonoaudio.pefes2lf_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefes2lf infcor</label><input class="form-control" id="pefes2lf_infcor"
+                name="pefes2lf_infcor" placeholder="pefes2lf_infcor" type="text"
+                value="{{ fonoaudio.pefes2lf_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2tota infpunt</label><input class="form-control" id="pefes2tota_infpunt"
+                name="pefes2tota_infpunt" placeholder="pefes2tota_infpunt" type="text"
+                value="{{ fonoaudio.pefes2tota_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefes2tota infcor</label><input class="form-control" id="pefes2tota_infcor"
+                name="pefes2tota_infcor" placeholder="pefes2tota_infcor" type="text"
+                value="{{ fonoaudio.pefes2tota_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2co infpunt</label><input class="form-control" id="pefem2co_infpunt"
+                name="pefem2co_infpunt" placeholder="pefem2co_infpunt" type="text"
+                value="{{ fonoaudio.pefem2co_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem2co infcor</label><input class="form-control" id="pefem2co_infcor"
+                name="pefem2co_infcor" placeholder="pefem2co_infcor" type="text"
+                value="{{ fonoaudio.pefem2co_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2ucs infpunt</label><input class="form-control" id="pefem2ucs_infpunt"
+                name="pefem2ucs_infpunt" placeholder="pefem2ucs_infpunt" type="text"
+                value="{{ fonoaudio.pefem2ucs_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2ucs infcor</label><input class="form-control" id="pefem2ucs_infcor"
+                name="pefem2ucs_infcor" placeholder="pefem2ucs_infcor" type="text"
+                value="{{ fonoaudio.pefem2ucs_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2md infpunt</label><input class="form-control" id="pefem2md_infpunt"
+                name="pefem2md_infpunt" placeholder="pefem2md_infpunt" type="text"
+                value="{{ fonoaudio.pefem2md_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem2md infcor</label><input class="form-control" id="pefem2md_infcor"
+                name="pefem2md_infcor" placeholder="pefem2md_infcor" type="text"
+                value="{{ fonoaudio.pefem2md_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2com infpunt</label><input class="form-control" id="pefem2com_infpunt"
+                name="pefem2com_infpunt" placeholder="pefem2com_infpunt" type="text"
+                value="{{ fonoaudio.pefem2com_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2com infcor</label><input class="form-control" id="pefem2com_infcor"
+                name="pefem2com_infcor" placeholder="pefem2com_infcor" type="text"
+                value="{{ fonoaudio.pefem2com_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefem2totb infpunt</label><input class="form-control" id="pefem2totb_infpunt"
+                name="pefem2totb_infpunt" placeholder="pefem2totb_infpunt" type="text"
+                value="{{ fonoaudio.pefem2totb_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefem2totb infcor</label><input class="form-control" id="pefem2totb_infcor"
+                name="pefem2totb_infcor" placeholder="pefem2totb_infcor" type="text"
+                value="{{ fonoaudio.pefem2totb_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefep2sit infpunt</label><input class="form-control" id="pefep2sit_infpunt"
+                name="pefep2sit_infpunt" placeholder="pefep2sit_infpunt" type="text"
+                value="{{ fonoaudio.pefep2sit_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefep2sit infcor</label><input class="form-control" id="pefep2sit_infcor"
+                name="pefep2sit_infcor" placeholder="pefep2sit_infcor" type="text"
+                value="{{ fonoaudio.pefep2sit_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefep2totc infpunt</label><input class="form-control" id="pefep2totc_infpunt"
+                name="pefep2totc_infpunt" placeholder="pefep2totc_infpunt" type="text"
+                value="{{ fonoaudio.pefep2totc_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Pefep2totc infcor</label><input class="form-control" id="pefep2totc_infcor"
+                name="pefep2totc_infcor" placeholder="pefep2totc_infcor" type="text"
+                value="{{ fonoaudio.pefep2totc_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefe2totabc infpunt</label><input class="form-control"
+                id="pefe2totabc_infpunt" name="pefe2totabc_infpunt" placeholder="pefe2totabc_infpunt" type="text"
+                value="{{ fonoaudio.pefe2totabc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefe2totabc infcor</label><input class="form-control" id="pefe2totabc_infcor"
+                name="pefe2totabc_infcor" placeholder="pefe2totabc_infcor" type="text"
+                value="{{ fonoaudio.pefe2totabc_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Pefe2ren infpunt</label><input class="form-control" id="pefe2ren_infpunt"
+                name="pefe2ren_infpunt" placeholder="pefe2ren_infpunt" type="text"
+                value="{{ fonoaudio.pefe2ren_infpunt }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predis infpunt</label><input class="form-control" id="predis_infpunt"
+                name="predis_infpunt" placeholder="predis_infpunt" type="text" value="{{ fonoaudio.predis_infpunt }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Predis infcor</label><input class="form-control" id="predis_infcor"
+                name="predis_infcor" placeholder="predis_infcor" type="text" value="{{ fonoaudio.predis_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Predicl1 infpunt</label><input class="form-control" id="predicl1_infpunt"
+                name="predicl1_infpunt" placeholder="predicl1_infpunt" type="text"
+                value="{{ fonoaudio.predicl1_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicl1 infcor</label><input class="form-control" id="predicl1_infcor"
+                name="predicl1_infcor" placeholder="predicl1_infcor" type="text"
+                value="{{ fonoaudio.predicl1_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predia infpunt</label><input class="form-control" id="predia_infpunt"
+                name="predia_infpunt" placeholder="predia_infpunt" type="text" value="{{ fonoaudio.predia_infpunt }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Predia infcor</label><input class="form-control" id="predia_infcor"
+                name="predia_infcor" placeholder="predia_infcor" type="text" value="{{ fonoaudio.predia_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Predicl2 infpunt</label><input class="form-control" id="predicl2_infpunt"
+                name="predicl2_infpunt" placeholder="predicl2_infpunt" type="text"
+                value="{{ fonoaudio.predicl2_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicl2 infcor</label><input class="form-control" id="predicl2_infcor"
+                name="predicl2_infcor" placeholder="predicl2_infcor" type="text"
+                value="{{ fonoaudio.predicl2_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Prediinf infpunt</label><input class="form-control" id="prediinf_infpunt"
+                name="prediinf_infpunt" placeholder="prediinf_infpunt" type="text"
+                value="{{ fonoaudio.prediinf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Prediinf infcor</label><input class="form-control" id="prediinf_infcor"
+                name="prediinf_infcor" placeholder="prediinf_infcor" type="text"
+                value="{{ fonoaudio.prediinf_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Preditota infpunt</label><input class="form-control" id="preditota_infpunt"
+                name="preditota_infpunt" placeholder="preditota_infpunt" type="text"
+                value="{{ fonoaudio.preditota_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Preditota infcor</label><input class="form-control" id="preditota_infcor"
+                name="preditota_infcor" placeholder="preditota_infcor" type="text"
+                value="{{ fonoaudio.preditota_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Prediptot infpunt</label><input class="form-control" id="prediptot_infpunt"
+                name="prediptot_infpunt" placeholder="prediptot_infpunt" type="text"
+                value="{{ fonoaudio.prediptot_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Prediptot infcor</label><input class="form-control" id="prediptot_infcor"
+                name="prediptot_infcor" placeholder="prediptot_infcor" type="text"
+                value="{{ fonoaudio.prediptot_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predide infpunt</label><input class="form-control" id="predide_infpunt"
+                name="predide_infpunt" placeholder="predide_infpunt" type="text"
+                value="{{ fonoaudio.predide_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predide infcor</label><input class="form-control" id="predide_infcor"
+                name="predide_infcor" placeholder="predide_infcor" type="text" value="{{ fonoaudio.predide_infcor }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predin infpunt</label><input class="form-control" id="predin_infpunt"
+                name="predin_infpunt" placeholder="predin_infpunt" type="text" value="{{ fonoaudio.predin_infpunt }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Predin infcor</label><input class="form-control" id="predin_infcor"
+                name="predin_infcor" placeholder="predin_infcor" type="text" value="{{ fonoaudio.predin_infcor }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Preditotf infpunt</label><input class="form-control" id="preditotf_infpunt"
+                name="preditotf_infpunt" placeholder="preditotf_infpunt" type="text"
+                value="{{ fonoaudio.preditotf_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Preditotf infcor</label><input class="form-control" id="preditotf_infcor"
+                name="preditotf_infcor" placeholder="preditotf_infcor" type="text"
+                value="{{ fonoaudio.preditotf_infcor }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predisitotc infpunt</label><input class="form-control"
+                id="predisitotc_infpunt" name="predisitotc_infpunt" placeholder="predisitotc_infpunt" type="text"
+                value="{{ fonoaudio.predisitotc_infpunt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predisitotc infcor</label><input class="form-control" id="predisitotc_infcor"
+                name="predisitotc_infcor" placeholder="predisitotc_infcor" type="text"
+                value="{{ fonoaudio.predisitotc_infcor }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predifpp</label><input class="form-control" id="predifpp" name="predifpp"
+                placeholder="predifpp" type="text" value="{{ fonoaudio.predifpp }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predife</label><input class="form-control" id="predife" name="predife"
+                placeholder="predife" type="text" value="{{ fonoaudio.predife }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predifom</label><input class="form-control" id="predifom" name="predifom"
+                placeholder="predifom" type="text" value="{{ fonoaudio.predifom }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predifpm</label><input class="form-control" id="predifpm" name="predifpm"
+                placeholder="predifpm" type="text" value="{{ fonoaudio.predifpm }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predifm</label><input class="form-control" id="predifm" name="predifm"
+                placeholder="predifm" type="text" value="{{ fonoaudio.predifm }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predifapp</label><input class="form-control" id="predifapp" name="predifapp"
+                placeholder="predifapp" type="text" value="{{ fonoaudio.predifapp }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predifcs</label><input class="form-control" id="predifcs" name="predifcs"
+                placeholder="predifcs" type="text" value="{{ fonoaudio.predifcs }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predinprep</label><input class="form-control" id="predinprep"
+                name="predinprep" placeholder="predinprep" type="text" value="{{ fonoaudio.predinprep }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predinnacc</label><input class="form-control" id="predinnacc"
+                name="predinnacc" placeholder="predinnacc" type="text" value="{{ fonoaudio.predinnacc }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predinnobs</label><input class="form-control" id="predinnobs"
+                name="predinnobs" placeholder="predinnobs" type="text" value="{{ fonoaudio.predinnobs }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predinres</label><input class="form-control" id="predinres" name="predinres"
+                placeholder="predinres" type="text" value="{{ fonoaudio.predinres }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predinepc</label><input class="form-control" id="predinepc" name="predinepc"
+                placeholder="predinepc" type="text" value="{{ fonoaudio.predinepc }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predinfin</label><input class="form-control" id="predinfin" name="predinfin"
+                placeholder="predinfin" type="text" value="{{ fonoaudio.predinfin }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predincoms</label><input class="form-control" id="predincoms"
+                name="predincoms" placeholder="predincoms" type="text" value="{{ fonoaudio.predincoms }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predicte</label><input class="form-control" id="predicte" name="predicte"
+                placeholder="predicte" type="text" value="{{ fonoaudio.predicte }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicre</label><input class="form-control" id="predicre" name="predicre"
+                placeholder="predicre" type="text" value="{{ fonoaudio.predicre }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicrc</label><input class="form-control" id="predicrc" name="predicrc"
+                placeholder="predicrc" type="text" value="{{ fonoaudio.predicrc }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predictm</label><input class="form-control" id="predictm" name="predictm"
+                placeholder="predictm" type="text" value="{{ fonoaudio.predictm }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predictd</label><input class="form-control" id="predictd" name="predictd"
+                placeholder="predictd" type="text" value="{{ fonoaudio.predictd }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predictem</label><input class="form-control" id="predictem" name="predictem"
+                placeholder="predictem" type="text" value="{{ fonoaudio.predictem }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicrelt</label><input class="form-control" id="predicrelt"
+                name="predicrelt" placeholder="predicrelt" type="text" value="{{ fonoaudio.predicrelt }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicrelc</label><input class="form-control" id="predicrelc"
+                name="predicrelc" placeholder="predicrelc" type="text" value="{{ fonoaudio.predicrelc }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Predictipm</label><input class="form-control" id="predictipm"
+                name="predictipm" placeholder="predictipm" type="text" value="{{ fonoaudio.predictipm }}" /></div>
+        <div class="col-md-3 mb-3"><label>Predicntotn</label><input class="form-control" id="predicntotn"
+                name="predicntotn" placeholder="predicntotn" type="text" value="{{ fonoaudio.predicntotn }}" /></div>
+        <div class="col-md-3 mb-3"><label>Habla</label><input class="form-control" id="habla" name="habla"
+                placeholder="habla" type="text" value="{{ fonoaudio.habla }}" /></div>
+        <div class="col-md-3 mb-3"><label>Nivel fonetico</label><input class="form-control" id="nivel_fonetico"
+                name="nivel_fonetico" placeholder="nivel_fonetico" type="text" value="{{ fonoaudio.nivel_fonetico }}" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Nivel semantico</label><input class="form-control" id="nivel_semantico"
+                name="nivel_semantico" placeholder="nivel_semantico" type="text"
+                value="{{ fonoaudio.nivel_semantico }}" /></div>
+        <div class="col-md-3 mb-3"><label>Nivel morfosin</label><input class="form-control" id="nivel_morfosin"
+                name="nivel_morfosin" placeholder="nivel_morfosin" type="text" value="{{ fonoaudio.nivel_morfosin }}" />
+        </div>
+        <div class="col-md-3 mb-3"><label>Nivel pragmatico</label><input class="form-control" id="nivel_pragmatico"
+                name="nivel_pragmatico" placeholder="nivel_pragmatico" type="text"
+                value="{{ fonoaudio.nivel_pragmatico }}" /></div>
+        <div class="col-md-3 mb-3"><label>Sugerencias</label><input class="form-control" id="sugerencias"
+                name="sugerencias" placeholder="sugerencias" type="text" value="{{ fonoaudio.sugerencias }}" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-3"><label>Fortalezas</label><input class="form-control" id="fortalezas"
+                name="fortalezas" placeholder="fortalezas" type="text" value="{{ fonoaudio.fortalezas }}" /></div>
+        <div class="col-md-3 mb-3"><label>Debilidades</label><input class="form-control" id="debilidades"
+                name="debilidades" placeholder="debilidades" type="text" value="{{ fonoaudio.debilidades }}" /></div>
+        <div class="col-md-3 mb-3"><label>Par eva pai comunicacional</label><input class="form-control"
+                id="par_eva_pai_comunicacional" name="par_eva_pai_comunicacional"
+                placeholder="par_eva_pai_comunicacional" type="text"
+                value="{{ fonoaudio.par_eva_pai_comunicacional }}" /></div>
+        <div class="col-md-3 mb-3"><label>Puntaje</label><input class="form-control" id="puntaje" name="puntaje"
+                placeholder="puntaje" type="text" value="{{ fonoaudio.puntaje }}" /></div>
+    </div>
+    <div class="mb-3"> 
+    <label>Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <input type="number" name="estado_fono" class="form-control" value="{{ fonoaudio.estado_ev }}" min="0" max="2" required>
+</div>
+    
+    <div class="row">
+        <button class="btn btn-primary" type="submit">Actualizar</button>
+
+    </div>
+</form>

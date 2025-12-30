@@ -1,0 +1,152 @@
+<form id="formEditarvaloracion">
+
+  <input type="hidden" name="id" value="{{ valoracion.id_estudiante }}">
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ valoracion.nombre_completo }}" readonly>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ valoracion.rutdv }}" readonly>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Valoración VS</label>
+        <div class="col-sm-6">
+          <input type="text" name="valorvs" class="form-control" value="{{ valoracion.valorvs }}" required>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Valoración VSd</label>
+        <div class="col-sm-6">
+          <input type="text" name="valorvsd" class="form-control" value="{{ valoracion.valorvsd }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Valoración VSc</label>
+        <div class="col-sm-6">
+          <input type="text" name="valorvsc" class="form-control" value="{{ valoracion.valorvsc }}">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label"> RUT Doctor</label>
+        <div class="col-sm-6">
+          <input type="text" name="rutdr" class="form-control" value="{{ valoracion.rut_doctor }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Reevaluación</label>
+        <div class="col-sm-6">
+          <input type="text" name="gestionrev" class="form-control" value="{{ valoracion.gestion_reev }}">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Fecha de Valoración</label>
+        <div class="col-sm-6">
+          <input type="date" name="fecvaloracion" class="form-control" value="{{ valoracion.fecvaloracion }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Comorbilidad</label>
+        <div class="col-sm-6">
+          <input type="text" name="comorbilidad" class="form-control" value="{{ valoracion.comorbilidad }}">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Fármacos</label>
+        <div class="col-sm-6">
+          <input type="text" name="farmacos" class="form-control" value="{{ valoracion.farmacos }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">OC</label>
+        <div class="col-sm-6">
+          <input type="text" name="oc" class="form-control" value="{{ valoracion.oc }}">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Indicaciones</label>
+        <div class="col-sm-6">
+          <input type="text" name="otrasat" class="form-control" value="{{ valoracion.otras_atenciones }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Especialidad</label>
+        <div class="col-sm-6">
+          <input type="text" name="especialidad" class="form-control" value="{{ valoracion.especialidad }}">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Especialista que deriva</label>
+        <div class="col-sm-6">
+          <input type="text" name="quienderiva" class="form-control" value="{{ valoracion.quienderiva }}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <div class="row mb-3">
+        <label class="col-sm-6 col-form-label">Antecedentes para Derivación</label>
+        <div class="col-sm-6">
+          <input type="text" name="antecedentes_der" class="form-control" value="{{ valoracion.antecedentes_der }}">
+        </div>
+      </div>
+    </div>
+
+  <!-- Botón -->
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button type="submit" name="actualizar" id="actualizar" class="btn btn-primary">
+        <i class="fas fa-sync-alt"></i> Actualizar
+      </button>
+    </div>
+  </div>
+
+</form>

@@ -1,0 +1,63 @@
+<form id="formEditarTocup">
+    <input type="hidden" name="id" value="{{ tocup.id_estudiante }}">
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ tocup.nombre_completo }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ tocup.rutdv }}" readonly>
+    </div>
+  </div>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="gestion" class="form-label"><b>Gestion</b></label>
+        <input type="text" class="form-control" name="gestion" value="{{ tocup.gestion }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="semestre" class="form-label"><b>Semestre</b></label>
+        <input type="text" class="form-control" name="semestre" value="{{ tocup.semestre }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="rutdv" class="form-label"><b>Rutdv</b></label>
+        <input type="text" class="form-control" name="rutdv" value="{{ tocup.rutdv }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="rut_evaluador" class="form-label"><b>Rut evaluador</b></label>
+        <input type="text" class="form-control" name="rut_evaluador" value="{{ tocup.rut_evaluador }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="fecha_evaluacion" class="form-label"><b>Fecha evaluacion</b></label>
+        <input type="date" class="form-control" name="fecha_evaluacion" value="{{ tocup.fecha_evaluacion }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="par_reev" class="form-label"><b>Par reev</b></label>
+        <input type="text" class="form-control" name="par_reev" value="{{ tocup.par_reev }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="fortalezas" class="form-label"><b>Fortalezas</b></label>
+        <input type="text" class="form-control" name="fortalezas" value="{{ tocup.fortalezas }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="debilidades" class="form-label"><b>Debilidades</b></label>
+        <input type="text" class="form-control" name="debilidades" value="{{ tocup.debilidades }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="par_eva_pai_psicomotor" class="form-label"><b>Par eva pai psicomotor</b></label>
+        <input type="text" class="form-control" name="par_eva_pai_psicomotor" value="{{ tocup.par_eva_pai_psicomotor }}" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="puntaje" class="form-label"><b>Puntaje</b></label>
+        <input type="text" class="form-control" name="puntaje" value="{{ tocup.puntaje }}" required>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+        <div class="col-sm-9">
+          <input type="number" name="estado_tocup" class="form-control" value="{{ tocup.estado_ev }}" min="0" max="2" required>
+        </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Actualizar</button>  </div>
+</form>

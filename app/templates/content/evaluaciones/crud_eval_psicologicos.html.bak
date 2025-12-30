@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+{% block content %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Administración de Evaluaciones ADIR</h1>
+</div>
+
+<div class="card-header">
+    <div class="row card" id="log">
+        <form method="post" id="form_listantecedentes" class="was-validated card-body col-xl-12 col-md-12 mb-12">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <label class="form-label">Establecimiento</label>
+                    <select class="form-control select-search" id="idestablecimiento" name="idestablecimiento" required>
+                        <option value="">-- Seleccione una opción --</option>
+                    </select>
+                </div>
+               
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-end">
+                    <br>
+                    <button type="submit" id="procesar" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Procesar
+                    </button>
+                </div>
+            </div>
+
+            <div class="row" id="loading" style="display:none;">
+                <div class="d-flex justify-content-center">
+                    <img src="{{ url_for('static', filename='img/loading2.gif')}}" width="50" height="50" class="align-middle">
+                </div>
+            </div>
+
+
+
+        </form>
+
+    </div>
+
+   <!-- Botón agregar estudiante -->
+   <!-- 
+    <div id="AgregarEstudiante" class="mb-3 text-end mt-4">
+        <button class="btn btn-primary"  id="btnAgregarEstudiante">
+            <i class="fas fa-user-plus"></i> Agregar estudiante
+        </button>
+    </div>  -->
+
+    <!-- Tabla de estudiantes -->
+    <div class="table-responsive">
+        <table class="table table-bordered" id="tablaEstudiantes">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Fecha Nacimiento</th>
+                    <th>Nacionalidad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTablaEstudiantes">
+                <!-- Se llena dinámicamente con JS -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Bootstrap para Ver/Editar/Agregar -->
+<div class="modal fade" id="modalEstudiante" tabindex="-1" role="dialog" aria-labelledby="modalEstudianteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+
+        <div class="d-sm-flex align-items-center justify-content-between mb-2 ">
+            <h3 class="modal-title  text-white" id="modalEstudianteLabel" > Estudiantes</h3>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="modalEstudianteBody">
+        <!-- Aquí se cargará el contenido dinámicamente -->
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/evaluaciones/crud_eval_psicologicos.js') }}"></script>
+{% endblock %}

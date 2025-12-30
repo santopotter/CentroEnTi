@@ -1,0 +1,86 @@
+<form id="formEditarAdir">
+  <input type="hidden" name="id" value="{{ adir.id_estudiante }}">
+  <div class="mb-3">
+    <label>Nombre completo</label>
+    <input type="text" name="nombre_completo" class="form-control" readonly value="{{ adir.nombre_completo }}" >
+  </div>
+  <div class="mb-3">
+    <label>RUT</label>
+    <input type="text" name="rut" class="form-control" readonly value="{{ adir.rutdv }}" >
+  </div>
+  <div class="mb-3">
+    <label>Edad</label>
+    <input type="text" name="edad" class="form-control" readonly value="{{ adir.edad }}" >
+  </div>  
+  <div class="mb-3">
+    <label>Año</label>
+    <input type="text" name="gestion" class="form-control" value="{{ adir.gestion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Semestre</label>
+    <input type="text" name="semestre" class="form-control" value="{{ adir.semestre }}" >
+  </div>
+  <div class="mb-3">
+    <label>Rut evaluador</label>
+    <input type="text" name="rut_evaluador" class="form-control" value="{{ adir.rut_evaluador }}" >
+  </div>
+  <div class="mb-3">
+    <label>Fecha evaluación</label>
+    <input type="text" name="fecha_evaluacion" class="form-control" value="{{ adir.fecha_evaluacion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Resultado</label>
+    <input type="text" name="resultado" class="form-control" value="{{ adir.resultado }}" >
+  </div>
+  <div class="mb-3">
+    <label>Observación</label>
+    <input type="text" name="observacion" class="form-control" value="{{ adir.observacion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Análisis</label>
+    <input type="text" name="analisis" class="form-control" value="{{ adir.analisis }}" >
+  </div>
+  <div class="mb-3">
+    <label>Conclusión</label>
+    <input type="text" name="conclusion" class="form-control" value="{{ adir.conclusion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Corte Interacción</label>
+    <input type="text" name="corte_int" class="form-control" value="{{ adir.corte_int }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Algoritmo Interacción</label>
+    <input type="text" name="algor_int" class="form-control" value="{{ adir.algor_int }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Corte Comunicación</label>
+    <input type="text" name="corte_com" class="form-control" value="{{ adir.corte_com }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Algoritmo Comunicación</label>
+    <input type="text" name="algor_com" class="form-control" value="{{ adir.algor_com }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Corte Conductas</label>
+    <input type="text" name="corte_con" class="form-control" value="{{ adir.corte_con }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Algoritmo Conductas</label>
+    <input type="text" name="algor_con" class="form-control" value="{{ adir.algor_con }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Corte Alteraciones en el desarrollo</label>
+    <input type="text" name="corte_alt" class="form-control" value="{{ adir.corte_alt }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Algoritmo Alteraciones en el desarrollo</label>
+    <input type="text" name="algor_alt" class="form-control" value="{{ adir.algor_alt }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <input type="number" name="estado_adir" class="form-control" value="{{ adir.estado_ev }}" min="0" max="2" required>
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+
+
+

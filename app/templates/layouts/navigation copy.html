@@ -1,0 +1,136 @@
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+    <!-- Sidebar - Brand -->
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/index">
+
+        <div class="sidebar-brand-icon">
+            <img src="{{ url_for('static', filename='img/centroti.png')}}" class="img-logo-brand" Alt="Logo" width="80">
+        </div>
+        <div class="sidebar-brand-text mx-3 text-center font-weight-light">
+            Sistema<br>CentroEnti
+        </div>
+    </a>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0" style="border-color: white;">
+
+    <br><br>
+    <!-- Menú colapsable: Configuración -->
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseConfig" aria-expanded="true"
+            aria-controls="collapseConfig">
+            <i class="fas fa-fw fa-cogs"></i>
+            <span>Configuración</span>
+        </a>
+        <div id="collapseConfig" class="collapse" aria-labelledby="headingConfig" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+
+               <a class="collapse-item" href="{{ url_for('rutas_comunes.crud_estudiantes') }}">
+                    <i class="fas fa-user-graduate fa-sm"></i> Estudiantes</a>
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.crud_antecedentes') }}">
+                    <i class="fas fa-user-graduate fa-sm"></i> Antecedentes Estudiante</a>
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_cursos') }}">
+                    <i class="fas fa-book fa-sm"></i> Cursos</a>
+                 <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_establecimientos') }}">
+                    <i class="fas fa-book fa-sm"></i> Establecimientos</a>
+                 <!-- <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_establecimientos') }}">
+                    <i class="fas fa-book fa-sm"></i> Informacion Parental</a> -->
+                 <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_establecimientos') }}">
+                    <i class="fas fa-book fa-sm"></i>Especialistas</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.fonoaudio') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Participacion Familiar</a>
+            </div>
+        </div>
+    </li>
+
+    <!-- Menú colapsable: Evaluaciones -->
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEval" aria-expanded="true"
+            aria-controls="collapseEval">
+            <i class="fas fa-fw fa-notes-medical"></i>
+            <span>Evaluaciones</span>
+        </a>
+        <div id="collapseEval" class="collapse" aria-labelledby="headingEval" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                      
+          
+               <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_valoraciones') }}"><i
+                        class="fas fa-poll fa-sm"></i> Valoracion de Salud</a>
+               <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_ados2') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones  ADOS-2</a>
+               <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_adirr') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones  ADI-R</a>
+                <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_psicologicos') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones Psicologicas</a>
+                <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_fonoaudiologicos') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones Fonoaudiologicas</a>
+                <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_terapiaocupacional') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones Terapia Ocupacional</a>
+                <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.crud_psicopedagogicos') }}"><i
+                        class="fas fa-poll fa-sm"></i>  Evaluaciones Psicopedagogicas</a>
+            </div>
+        </div>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseListado" aria-expanded="true"
+            aria-controls="collapseListado">
+            <i class="fas fa-fw fa-notes-medical"></i>
+            <span>Listados</span>
+        </a>
+        <div id="collapseListado" class="collapse" aria-labelledby="headingEval" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_estudiantes') }}"><i
+                        class="fas fa-user-graduate"></i> Estudiantes</a>
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_cursos') }}"><i
+                        class="fas fa-book fa-sm"></i> Cursos</a>
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_establecimientos') }}"><i
+                        class="fas fa-school fa-sm"></i> Establecimientos</a>
+                <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_especialistas') }}"><i
+                        class="fas fa-school fa-sm"></i> Especialistas</a>
+                 <a class="collapse-item" href="{{ url_for('rutas_comunes.listado_familia') }}"><i
+                        class="fas fa-school fa-sm"></i> Participacion Familiar</a>
+               
+                        <br>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_psicologicos') }}"><i
+                        class="fas fa-poll fa-sm"></i> Psicologicos</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_fonoaudiologicos') }}"><i
+                        class="fas fa-poll fa-sm"></i> Fonoaudiologicos</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_terapiaocupacional') }}"><i
+                        class="fas fa-poll fa-sm"></i> Terapia Ocupacional</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_psicopedagogicos') }}"><i
+                        class="fas fa-poll fa-sm"></i> Psicopedagogicos</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_transdiciplinarios') }}"><i
+                        class="fas fa-poll fa-sm"></i> Transdisciplinario</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_ados2') }}"><i
+                        class="fas fa-school fa-sm"></i> ADOS-2</a>
+                 <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.listado_adirr') }}"><i
+                        class="fas fa-school fa-sm"></i> ADIR R</a>
+            </div>
+        </div>
+    </li>
+     <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReport" aria-expanded="true"
+            aria-controls="collapseReport">
+            <i class="fas fa-fw fa-notes-medical"></i>
+            <span>Reportes</span>
+        </a>
+        <div id="collapseReport" class="collapse" aria-labelledby="headingEval" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item text-wrap" href="{{ url_for('rutas_comunes.informes') }}"><i
+                class="fas fa-poll fa-sm"></i> Gestion de Informes</a>
+                <hr>
+           </div>
+        </div>
+    </li>        
+
+
+    <!-- Divider -->
+    <hr class="sidebar-divider d-none d-md-block">
+
+    <!-- Sidebar Toggler (Sidebar) -->
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
+</ul>
+<!-- End of Sidebar -->

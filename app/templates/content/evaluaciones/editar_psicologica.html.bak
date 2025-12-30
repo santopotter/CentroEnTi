@@ -1,0 +1,705 @@
+<form id="formEditarPsico">
+ <input name="id" type="hidden" value="{{ psico.id_estudiante }}" />
+ <!-- ver_psico.html -->
+<div class="modal-body">
+<div class="form-row">
+        <div class="form-group col-md-3">
+                    <label>Nombre completo</label>
+        <input class="form-control" name="nombre_completo" readonly="" type="text"
+            value="{{ psico.nombre_completo }}" />
+        </div>
+        <div class="form-group col-md-3">
+            <label>RUT</label>
+        <input class="form-control" name="rut" readonly="" type="text" value="{{ psico.rutdv }}" />
+    </div>
+          <div class="form-group col-md-3">
+            <label for="gestion">Gestion</label>
+            <input type="text" class="form-control" id="gestion" name="gestion" value="{{ psico.gestion }}" >
+        </div>
+        </div>
+
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="semestre">Semestre</label>
+            <input type="text" class="form-control" id="semestre" name="semestre" value="{{ psico.semestre }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rut_evaluador">Rut evaluador</label>
+            <input type="text" class="form-control" id="rut_evaluador" name="rut_evaluador" value="{{ psico.rut_evaluador }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="fecha_evaluacion">Fecha evaluacion</label>
+            <input type="text" class="form-control" id="fecha_evaluacion" name="fecha_evaluacion" value="{{ psico.fecha_evaluacion }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rut_proceso">Rut proceso</label>
+            <input type="text" class="form-control" id="rut_proceso" name="rut_proceso" value="{{ psico.rut_proceso }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="fecha_proceso">Fecha proceso</label>
+            <input type="text" class="form-control" id="fecha_proceso" name="fecha_proceso" value="{{ psico.fecha_proceso }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="edad_social">Edad social</label>
+            <input type="text" class="form-control" id="edad_social" name="edad_social" value="{{ psico.edad_social }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="edad_cronol">Edad cronol</label>
+            <input type="text" class="form-control" id="edad_cronol" name="edad_cronol" value="{{ psico.edad_cronol }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="reev_w">Reev w</label>
+            <input type="text" class="form-control" id="reev_w" name="reev_w" value="{{ psico.reev_w }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="psd_a">Psd a</label>
+            <input type="text" class="form-control" id="psd_a" name="psd_a" value="{{ psico.psd_a }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="psd_b">Psd b</label>
+            <input type="text" class="form-control" id="psd_b" name="psd_b" value="{{ psico.psd_b }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="pscca_a">Pscca a</label>
+            <input type="text" class="form-control" id="pscca_a" name="pscca_a" value="{{ psico.pscca_a }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="pscca_b">Pscca b</label>
+            <input type="text" class="form-control" id="pscca_b" name="pscca_b" value="{{ psico.pscca_b }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="psctda_a">Psctda a</label>
+            <input type="text" class="form-control" id="psctda_a" name="psctda_a" value="{{ psico.psctda_a }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="psctda_b">Psctda b</label>
+            <input type="text" class="form-control" id="psctda_b" name="psctda_b" value="{{ psico.psctda_b }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="pscoc_a">Pscoc a</label>
+            <input type="text" class="form-control" id="pscoc_a" name="pscoc_a" value="{{ psico.pscoc_a }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="pscoc_b">Pscoc b</label>
+            <input type="text" class="form-control" id="pscoc_b" name="pscoc_b" value="{{ psico.pscoc_b }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="cit_punt">Cit punt</label>
+            <input type="text" class="form-control" id="cit_punt" name="cit_punt" value="{{ psico.cit_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cit_per">Cit per</label>
+            <input type="text" class="form-control" id="cit_per" name="cit_per" value="{{ psico.cit_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cit_desc">Cit desc</label>
+            <input type="text" class="form-control" id="cit_desc" name="cit_desc" value="{{ psico.cit_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cit_diag">Cit diag</label>
+            <input type="text" class="form-control" id="cit_diag" name="cit_diag" value="{{ psico.cit_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="cv_punt">Cv punt</label>
+            <input type="text" class="form-control" id="cv_punt" name="cv_punt" value="{{ psico.cv_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cv_per">Cv per</label>
+            <input type="text" class="form-control" id="cv_per" name="cv_per" value="{{ psico.cv_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cv_desc">Cv desc</label>
+            <input type="text" class="form-control" id="cv_desc" name="cv_desc" value="{{ psico.cv_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cv_diag">Cv diag</label>
+            <input type="text" class="form-control" id="cv_diag" name="cv_diag" value="{{ psico.cv_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="ve_punt">Ve punt</label>
+            <input type="text" class="form-control" id="ve_punt" name="ve_punt" value="{{ psico.ve_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ve_per">Ve per</label>
+            <input type="text" class="form-control" id="ve_per" name="ve_per" value="{{ psico.ve_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ve_desc">Ve desc</label>
+            <input type="text" class="form-control" id="ve_desc" name="ve_desc" value="{{ psico.ve_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ve_diag">Ve diag</label>
+            <input type="text" class="form-control" id="ve_diag" name="ve_diag" value="{{ psico.ve_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="rf_punt">Rf punt</label>
+            <input type="text" class="form-control" id="rf_punt" name="rf_punt" value="{{ psico.rf_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rf_per">Rf per</label>
+            <input type="text" class="form-control" id="rf_per" name="rf_per" value="{{ psico.rf_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rf_desc">Rf desc</label>
+            <input type="text" class="form-control" id="rf_desc" name="rf_desc" value="{{ psico.rf_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rf_diag">Rf diag</label>
+            <input type="text" class="form-control" id="rf_diag" name="rf_diag" value="{{ psico.rf_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="mt_punt">Mt punt</label>
+            <input type="text" class="form-control" id="mt_punt" name="mt_punt" value="{{ psico.mt_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mt_per">Mt per</label>
+            <input type="text" class="form-control" id="mt_per" name="mt_per" value="{{ psico.mt_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mt_desc">Mt desc</label>
+            <input type="text" class="form-control" id="mt_desc" name="mt_desc" value="{{ psico.mt_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mt_diag">Mt diag</label>
+            <input type="text" class="form-control" id="mt_diag" name="mt_diag" value="{{ psico.mt_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="vp_punt">Vp punt</label>
+            <input type="text" class="form-control" id="vp_punt" name="vp_punt" value="{{ psico.vp_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="vp_per">Vp per</label>
+            <input type="text" class="form-control" id="vp_per" name="vp_per" value="{{ psico.vp_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="vp_desc">Vp desc</label>
+            <input type="text" class="form-control" id="vp_desc" name="vp_desc" value="{{ psico.vp_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="vp_diag">Vp diag</label>
+            <input type="text" class="form-control" id="vp_diag" name="vp_diag" value="{{ psico.vp_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="ca_punt">Ca punt</label>
+            <input type="text" class="form-control" id="ca_punt" name="ca_punt" value="{{ psico.ca_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ca_per">Ca per</label>
+            <input type="text" class="form-control" id="ca_per" name="ca_per" value="{{ psico.ca_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ca_desc">Ca desc</label>
+            <input type="text" class="form-control" id="ca_desc" name="ca_desc" value="{{ psico.ca_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ca_diag">Ca diag</label>
+            <input type="text" class="form-control" id="ca_diag" name="ca_diag" value="{{ psico.ca_diag }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="cat">Cat</label>
+            <input type="text" class="form-control" id="cat" name="cat" value="{{ psico.cat }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rp_punt">Rp punt</label>
+            <input type="text" class="form-control" id="rp_punt" name="rp_punt" value="{{ psico.rp_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rp_per">Rp per</label>
+            <input type="text" class="form-control" id="rp_per" name="rp_per" value="{{ psico.rp_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rp_desc">Rp desc</label>
+            <input type="text" class="form-control" id="rp_desc" name="rp_desc" value="{{ psico.rp_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="rp_diag">Rp diag</label>
+            <input type="text" class="form-control" id="rp_diag" name="rp_diag" value="{{ psico.rp_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cc_punt">Cc punt</label>
+            <input type="text" class="form-control" id="cc_punt" name="cc_punt" value="{{ psico.cc_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cc_per">Cc per</label>
+            <input type="text" class="form-control" id="cc_per" name="cc_per" value="{{ psico.cc_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cc_desc">Cc desc</label>
+            <input type="text" class="form-control" id="cc_desc" name="cc_desc" value="{{ psico.cc_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="cc_diag">Cc diag</label>
+            <input type="text" class="form-control" id="cc_diag" name="cc_diag" value="{{ psico.cc_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="an_punt">An punt</label>
+            <input type="text" class="form-control" id="an_punt" name="an_punt" value="{{ psico.an_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="an_per">An per</label>
+            <input type="text" class="form-control" id="an_per" name="an_per" value="{{ psico.an_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="an_desc">An desc</label>
+            <input type="text" class="form-control" id="an_desc" name="an_desc" value="{{ psico.an_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="an_diag">An diag</label>
+            <input type="text" class="form-control" id="an_diag" name="an_diag" value="{{ psico.an_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mr_punt">Mr punt</label>
+            <input type="text" class="form-control" id="mr_punt" name="mr_punt" value="{{ psico.mr_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mr_per">Mr per</label>
+            <input type="text" class="form-control" id="mr_per" name="mr_per" value="{{ psico.mr_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="mr_desc">Mr desc</label>
+            <input type="text" class="form-control" id="mr_desc" name="mr_desc" value="{{ psico.mr_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="mr_diag">Mr diag</label>
+            <input type="text" class="form-control" id="mr_diag" name="mr_diag" value="{{ psico.mr_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rd_punt">Rd punt</label>
+            <input type="text" class="form-control" id="rd_punt" name="rd_punt" value="{{ psico.rd_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rd_per">Rd per</label>
+            <input type="text" class="form-control" id="rd_per" name="rd_per" value="{{ psico.rd_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rd_desc">Rd desc</label>
+            <input type="text" class="form-control" id="rd_desc" name="rd_desc" value="{{ psico.rd_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="rd_diag">Rd diag</label>
+            <input type="text" class="form-control" id="rd_diag" name="rd_diag" value="{{ psico.rd_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cl_punt">Cl punt</label>
+            <input type="text" class="form-control" id="cl_punt" name="cl_punt" value="{{ psico.cl_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cl_per">Cl per</label>
+            <input type="text" class="form-control" id="cl_per" name="cl_per" value="{{ psico.cl_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="cl_desc">Cl desc</label>
+            <input type="text" class="form-control" id="cl_desc" name="cl_desc" value="{{ psico.cl_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="cl_diag">Cl diag</label>
+            <input type="text" class="form-control" id="cl_diag" name="cl_diag" value="{{ psico.cl_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="voc_punt">Voc punt</label>
+            <input type="text" class="form-control" id="voc_punt" name="voc_punt" value="{{ psico.voc_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="voc_per">Voc per</label>
+            <input type="text" class="form-control" id="voc_per" name="voc_per" value="{{ psico.voc_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="voc_desc">Voc desc</label>
+            <input type="text" class="form-control" id="voc_desc" name="voc_desc" value="{{ psico.voc_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="voc_diag">Voc diag</label>
+            <input type="text" class="form-control" id="voc_diag" name="voc_diag" value="{{ psico.voc_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bal_punt">Bal punt</label>
+            <input type="text" class="form-control" id="bal_punt" name="bal_punt" value="{{ psico.bal_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bal_per">Bal per</label>
+            <input type="text" class="form-control" id="bal_per" name="bal_per" value="{{ psico.bal_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bal_desc">Bal desc</label>
+            <input type="text" class="form-control" id="bal_desc" name="bal_desc" value="{{ psico.bal_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="bal_diag">Bal diag</label>
+            <input type="text" class="form-control" id="bal_diag" name="bal_diag" value="{{ psico.bal_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rv_punt">Rv punt</label>
+            <input type="text" class="form-control" id="rv_punt" name="rv_punt" value="{{ psico.rv_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rv_per">Rv per</label>
+            <input type="text" class="form-control" id="rv_per" name="rv_per" value="{{ psico.rv_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="rv_desc">Rv desc</label>
+            <input type="text" class="form-control" id="rv_desc" name="rv_desc" value="{{ psico.rv_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="rv_diag">Rv diag</label>
+            <input type="text" class="form-control" id="rv_diag" name="rv_diag" value="{{ psico.rv_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ri_punt">Ri punt</label>
+            <input type="text" class="form-control" id="ri_punt" name="ri_punt" value="{{ psico.ri_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ri_per">Ri per</label>
+            <input type="text" class="form-control" id="ri_per" name="ri_per" value="{{ psico.ri_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ri_desc">Ri desc</label>
+            <input type="text" class="form-control" id="ri_desc" name="ri_desc" value="{{ psico.ri_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="ri_diag">Ri diag</label>
+            <input type="text" class="form-control" id="ri_diag" name="ri_diag" value="{{ psico.ri_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bs_punt">Bs punt</label>
+            <input type="text" class="form-control" id="bs_punt" name="bs_punt" value="{{ psico.bs_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bs_per">Bs per</label>
+            <input type="text" class="form-control" id="bs_per" name="bs_per" value="{{ psico.bs_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="bs_desc">Bs desc</label>
+            <input type="text" class="form-control" id="bs_desc" name="bs_desc" value="{{ psico.bs_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="bs_diag">Bs diag</label>
+            <input type="text" class="form-control" id="bs_diag" name="bs_diag" value="{{ psico.bs_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ari_punt">Ari punt</label>
+            <input type="text" class="form-control" id="ari_punt" name="ari_punt" value="{{ psico.ari_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ari_per">Ari per</label>
+            <input type="text" class="form-control" id="ari_per" name="ari_per" value="{{ psico.ari_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ari_desc">Ari desc</label>
+            <input type="text" class="form-control" id="ari_desc" name="ari_desc" value="{{ psico.ari_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="ari_diag">Ari diag</label>
+            <input type="text" class="form-control" id="ari_diag" name="ari_diag" value="{{ psico.ari_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="inf_punt">Inf punt</label>
+            <input type="text" class="form-control" id="inf_punt" name="inf_punt" value="{{ psico.inf_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="inf_per">Inf per</label>
+            <input type="text" class="form-control" id="inf_per" name="inf_per" value="{{ psico.inf_per }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="inf_desc">Inf desc</label>
+            <input type="text" class="form-control" id="inf_desc" name="inf_desc" value="{{ psico.inf_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="inf_diag">Inf diag</label>
+            <input type="text" class="form-control" id="inf_diag" name="inf_diag" value="{{ psico.inf_diag }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="hab_con">Hab con</label>
+            <input type="text" class="form-control" id="hab_con" name="hab_con" value="{{ psico.hab_con }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="hab_soc">Hab soc</label>
+            <input type="text" class="form-control" id="hab_soc" name="hab_soc" value="{{ psico.hab_soc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="hab_pra">Hab pra</label>
+            <input type="text" class="form-control" id="hab_pra" name="hab_pra" value="{{ psico.hab_pra }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="icapmot_punt">Icapmot punt</label>
+            <input type="text" class="form-control" id="icapmot_punt" name="icapmot_punt" value="{{ psico.icapmot_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapmot_desc">Icapmot desc</label>
+            <input type="text" class="form-control" id="icapmot_desc" name="icapmot_desc" value="{{ psico.icapmot_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapsoc_punt">Icapsoc punt</label>
+            <input type="text" class="form-control" id="icapsoc_punt" name="icapsoc_punt" value="{{ psico.icapsoc_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapsoc_desc">Icapsoc desc</label>
+            <input type="text" class="form-control" id="icapsoc_desc" name="icapsoc_desc" value="{{ psico.icapsoc_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="icapper_punt">Icapper punt</label>
+            <input type="text" class="form-control" id="icapper_punt" name="icapper_punt" value="{{ psico.icapper_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapper_desc">Icapper desc</label>
+            <input type="text" class="form-control" id="icapper_desc" name="icapper_desc" value="{{ psico.icapper_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapdia_punt">Icapdia punt</label>
+            <input type="text" class="form-control" id="icapdia_punt" name="icapdia_punt" value="{{ psico.icapdia_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="icapdia_desc">Icapdia desc</label>
+            <input type="text" class="form-control" id="icapdia_desc" name="icapdia_desc" value="{{ psico.icapdia_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="psicotda">Psicotda</label>
+            <input type="text" class="form-control" id="psicotda" name="psicotda" value="{{ psico.psicotda }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="evtda">Evtda</label>
+            <input type="text" class="form-control" id="evtda" name="evtda" value="{{ psico.evtda }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tr_punt">Tr punt</label>
+            <input type="text" class="form-control" id="tr_punt" name="tr_punt" value="{{ psico.tr_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tr_comp">Tr comp</label>
+            <input type="text" class="form-control" id="tr_comp" name="tr_comp" value="{{ psico.tr_comp }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="ta_punt">Ta punt</label>
+            <input type="text" class="form-control" id="ta_punt" name="ta_punt" value="{{ psico.ta_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="ta_comp">Ta comp</label>
+            <input type="text" class="form-control" id="ta_comp" name="ta_comp" value="{{ psico.ta_comp }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="o_punt">O punt</label>
+            <input type="text" class="form-control" id="o_punt" name="o_punt" value="{{ psico.o_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="o_desc">O desc</label>
+            <input type="text" class="form-control" id="o_desc" name="o_desc" value="{{ psico.o_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="o_comp">O comp</label>
+            <input type="text" class="form-control" id="o_comp" name="o_comp" value="{{ psico.o_comp }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="c_desc">C desc</label>
+            <input type="text" class="form-control" id="c_desc" name="c_desc" value="{{ psico.c_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="c_punt">C punt</label>
+            <input type="text" class="form-control" id="c_punt" name="c_punt" value="{{ psico.c_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="c_comp">C comp</label>
+            <input type="text" class="form-control" id="c_comp" name="c_comp" value="{{ psico.c_comp }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="tot_punt">Tot punt</label>
+            <input type="text" class="form-control" id="tot_punt" name="tot_punt" value="{{ psico.tot_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tot_desc">Tot desc</label>
+            <input type="text" class="form-control" id="tot_desc" name="tot_desc" value="{{ psico.tot_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tot_comp">Tot comp</label>
+            <input type="text" class="form-control" id="tot_comp" name="tot_comp" value="{{ psico.tot_comp }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="con_desc">Con desc</label>
+            <input type="text" class="form-control" id="con_desc" name="con_desc" value="{{ psico.con_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="con_punt">Con punt</label>
+            <input type="text" class="form-control" id="con_punt" name="con_punt" value="{{ psico.con_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="con_comp">Con comp</label>
+            <input type="text" class="form-control" id="con_comp" name="con_comp" value="{{ psico.con_comp }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="var_comp">Var comp</label>
+            <input type="text" class="form-control" id="var_comp" name="var_comp" value="{{ psico.var_comp }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="var_desc">Var desc</label>
+            <input type="text" class="form-control" id="var_desc" name="var_desc" value="{{ psico.var_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="var_punt">Var punt</label>
+            <input type="text" class="form-control" id="var_punt" name="var_punt" value="{{ psico.var_punt }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tmta_desc">Tmta desc</label>
+            <input type="text" class="form-control" id="tmta_desc" name="tmta_desc" value="{{ psico.tmta_desc }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tmta_time">Tmta time</label>
+            <input type="text" class="form-control" id="tmta_time" name="tmta_time" value="{{ psico.tmta_time }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tmtb_desc">Tmtb desc</label>
+            <input type="text" class="form-control" id="tmtb_desc" name="tmtb_desc" value="{{ psico.tmtb_desc }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="tmtb_time">Tmtb time</label>
+            <input type="text" class="form-control" id="tmtb_time" name="tmtb_time" value="{{ psico.tmtb_time }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="obser_psi">Obser psi</label>
+            <input type="text" class="form-control" id="obser_psi" name="obser_psi" value="{{ psico.obser_psi }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="tda">Tda</label>
+            <input type="text" class="form-control" id="tda" name="tda" value="{{ psico.tda }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="fortalezas">Fortalezas</label>
+            <input type="text" class="form-control" id="fortalezas" name="fortalezas" value="{{ psico.fortalezas }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="debilidades">Debilidades</label>
+            <input type="text" class="form-control" id="debilidades" name="debilidades" value="{{ psico.debilidades }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="fun_pie">Fun pie</label>
+            <input type="text" class="form-control" id="fun_pie" name="fun_pie" value="{{ psico.fun_pie }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="sugerencia">Sugerencia</label>
+            <input type="text" class="form-control" id="sugerencia" name="sugerencia" value="{{ psico.sugerencia }}" >
+        </div>
+        <div class="form-group col-md-3">
+            <label for="evapaicog">Evapaicog</label>
+            <input type="text" class="form-control" id="evapaicog" name="evapaicog" value="{{ psico.evapaicog }}" >
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="puntaje">Puntaje</label>
+            <input type="text" class="form-control" id="puntaje" name="puntaje" value="{{ psico.puntaje }}" >
+        </div>
+
+          </div>
+    <div class="mb-3"> 
+    <label>Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <input type="number" name="estado_psico" class="form-control" value="{{ pisco.estado_ev }}" min="0" max="2" required>
+</div>      
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+    </div>
+</div>
+
+</form>
+
+<script>

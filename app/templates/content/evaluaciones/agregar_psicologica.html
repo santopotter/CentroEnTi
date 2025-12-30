@@ -1,0 +1,1138 @@
+
+<form id="formAgregarpsico">
+  <input type="hidden" name="id" value="{{ psico.id_estudiante }}">
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ psico.nombre_completo }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ psico.rutdv }}" readonly>
+    </div>
+  </div>
+
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Año</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="gestion" class="form-control" >
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Semestre</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="semestre" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Rut Evaluador</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rut_evaluador" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha de Evaluación</label>
+    <div class="col-sm-9">
+      
+        <input type="date" name="fecha_evaluacion" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Rut Evaluador de Proceso</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rut_proceso" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha de Evaluación de Proceso</label>
+    <div class="col-sm-9">
+      
+        <input type="date" name="fecha_proceso" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Edad Social</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="edad_social" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Edad Cronológica</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="edad_cronol" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Periodo Reevaluación</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="reev_w" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSd Evaluación Diagnóstica A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="psd_a" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSd Evaluación Diagnóstica B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="psd_b" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Conducta Adapatativa A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pscca_a" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Conducta Adaptativa B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pscca_b" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Evaluación TDA A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="psctda_a" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Evaluación TDA B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="psctda_b" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Obersvación Clínica A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pscoc_a" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PSc Obersvación Clínica B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pscoc_b" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje CIT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cit_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Intervalo CIT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cit_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor CIT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cit_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Diagnóstico CIT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cit_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Comprensión Verbal</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cv_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor Comprensión Verbal</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cv_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Compresión Verbal</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cv_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Visoespacial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ve_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor Visoespacial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ve_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Visoespacial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ve_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Razonamiento Fluido</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rf_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor de Razonamiento FLuido</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rf_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Razonamiento Fluido</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rf_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Memoria de Trabajo</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mt_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor de Memoria de Trabajo</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mt_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Velocidad de Procesamiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mt_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje de Velocidad de Procesamiento </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="vp_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor de Velocidad de Procesamiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="vp_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Velocidad de Procesamiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="vp_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Vineland</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ca_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Adicional Vineland</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ca_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Total Vineland</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ca_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Conducta Adaptativa</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ca_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Informante</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cat" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Razonamiento Perceptual</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rp_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor de Razonamiento Perceptual</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rp_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Razonamiento Perceptual</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rp_diag" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje de Construcción con Cubos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cc_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de construcción con Cubos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cc_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Analogías</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="an_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Analogías</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="an_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Matrices de Razonamiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mr_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Matrices de Razonamiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mr_per" class="form-control" >
+      
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje de Retención de Dígitos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rd_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Retención de Dígitos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rd_per" class="form-control" >
+      
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Claves</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cl_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño  Claves</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cl_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntajes Vocabulario</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="voc_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Vocabulario</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="voc_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Balanzas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="bal_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desemepeño Balanzas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="bal_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Rompecabezas Visuales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rv_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desemepeño Rompecabezas Visuales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rv_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Retención de Imágenes</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ri_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Retención de Imágenes</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ri_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Búsqueda de Símbolos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="bs_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño Búsqueda de Símbolos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="bs_per" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje de Aritmética</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ari_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Aritmética</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ari_per" class="form-control" >
+      
+    </div>
+  </div>
+    
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje de Información</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="inf_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Desempeño de Información</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="inf_per" class="form-control" >
+      
+    </div>
+  </div>
+
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Habilidades Conceptuales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="hab_con" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Habilidades Sociales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="hab_soc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Habilidades Prácticas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="hab_pra" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntajes ICAP Motoras</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapmot_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor ICAP Motoras</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapmot_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje ICAP Motoras</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapsoc_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor ICAP Sociales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapsoc_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje ICAP Sociales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapper_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor ICAP Personales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapper_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje ICAP Vida Diaria</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapdia_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor ICAP Vida Diaria</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="icapdia_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Rut Evaluador TDA</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="psicotda" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha Evaluación TDA</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="evtda" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje TR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tr_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto TR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tr_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje TA</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ta_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto TA</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ta_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje O</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="o_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor O</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="o_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto O</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="o_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor C</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="c_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje C</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="c_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto C</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="c_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje TOT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tot_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor TOT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tot_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto TOT</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tot_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor CON</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="con_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje CON</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="con_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto CON</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="con_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje Compuesto VAR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="var_comp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor VAR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="var_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje VAR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="var_punt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor TMT A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tmta_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tiempo TMT A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tmta_time" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Descriptor TMT B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tmtb_desc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tiempo TMT B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tmtb_time" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Observación Directa</label>
+    <div class="col-sm-9">
+      
+        <textarea rows="3" name="obser_psi" class="form-control" ></textarea>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Posible TDA/H</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tda" class="form-control" >
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipología</label>
+    <div class="col-sm-9">
+
+        <input type="text" name="tipologia" class="form-control" >
+
+    </div>
+  </div>
+  
+  
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fortalezas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="fortalezas" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Debilidades</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="debilidades" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fundamentación PIE</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="fun_pie" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Sugerencia</label>
+    <div class="col-sm-9">
+      
+        <textarea rows="3" name="sugerencia" class="form-control" ></textarea>
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Error TMT A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="error_tmta" class="form-control" >
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Error TMT B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="error_tmtb" class="form-control" >
+      
+    </div>
+  </div>
+  
+    </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Evaluador PSd</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="cv_per" class="form-control" >
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Evaluador PSc</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="ve_per" class="form-control" >
+      
+    </div>
+  </div>
+    </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Dificultad ICAP</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rf_per" class="form-control" >
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Edad Cronológica ICAP</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="mt_per" class="form-control" >
+      
+    </div>
+  </div>
+
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Evaluacion PAI Cognitivo</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="evapaicog" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje PAI Cognitivo</label>
+    <div class="col-sm-9">
+      
+        <input type="number" name="puntaje" class="form-control" value="0" min="0" max="4">
+      
+    </div>
+  </div>
+  
+   <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Evaluacion PAI Cognitivo 2ndo semestre</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="evapaicog_b" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje PAI Cognitivo 2ndo semestre</label>
+    <div class="col-sm-9">
+      
+        <input type="number" name="puntaje_b" class="form-control" value="0" min="0" max="4">
+      
+    </div>
+  </div>
+  
+    
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <div class="col-sm-9">
+      
+        <input type="number" name="estado_psico" class="form-control" value="0" min="0" max="1" required>
+      
+    </div>
+  </div>
+  
+  
+
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button type="submit" name="guardar" id="guardar" class="btn btn-primary">
+        <i class="fas fa-sync-alt"></i> Guardar
+      </button>
+    </div>
+  </div>
+</form>

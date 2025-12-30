@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="{{ url_for('static', filename='js/verificar_rut/verificar_rut.js')}}"></script>
+<script src="{{ url_for('static', filename='js/helpers/comunHelpers.js')}}"></script>
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-12">
+    <h1 class="h3 mb-0 text-gray-800"> Verificar Rut Empresas- Personas</h1>
+    <div>
+        <!-- Manual de usuario   -->
+        <a href="" target="_blank" class="btn btn-circle align-middle" alt="Manual de usuario" id="manual"
+            name="manual">
+            <i class="fas fa-book" title="manual de usuario"></i>
+        </a>
+        <!-- fin manual de usuario -->
+        <a href="/index" class="btn btn-circle align-middle">
+            <i class="fas fa-house-chimney"></i>
+        </a>
+    </div>
+</div>
+
+<h6 class="m-0 font-weight-bold text-dark title-content">Complete el formulario</h6>
+<div class="card-header">
+    <ul class="nav nav-tabs card-header-tabs">
+        <li class="nav-item"><a class="nav-link active" href="verificar_rut">Verificar rut</a></li>
+        <li class="nav-item"><a class="nav-link " href="buscador_rut">Buscar Rut No clientes</a></li>
+    </ul>
+</div>
+<div class="row card " id="log">
+    <form action="javascript:void()" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_verificar_rut"
+        id="form_verificar_rut" class="form-horizontal">
+        <!-- VERIFICACION -->
+        <div id="divDatos" class="row justify-content-left">
+            <!-- TextBox Para ingresar Rut -->
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <label for="inputRutEmpresa" class="col-form-label-lg">Rut</label>
+                <div id="rutEmpresa"></div>
+            </div>
+            <!-- Ambiente -->
+            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                <label for="inputAmbiente" class="col-form-label-lg">Ambiente</label>
+                <div id="ambiente"></div>
+            </div>
+
+        </div>
+        <!-- class="mx-auto" -->
+        <div id="cargando" class="row justify-content-center">
+            <img src="{{ url_for('static', filename='img/loading.gif')}}" alt="" width="100" height="100"
+                class="align-middle" />
+        </div>
+        <br> <br>
+
+
+        <!-- id="divResultados" -->
+    </form>
+</div>
+
+{% endblock content %}

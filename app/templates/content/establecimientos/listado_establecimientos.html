@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+ 
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Listado de Establecimientos</h1>
+</div>
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" method="post" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_listestable"
+            id="form_listestable" class="form-horizontal">
+           
+        </form>
+   
+    
+    </div>
+    <div class="mb-3">
+  <button class="btn btn-primary" data-toggle="modal" data-target="#modalEstablecimiento">
+    + Ingresar establecimiento
+  </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalEstablecimiento" tabindex="-1" role="dialog" aria-labelledby="modalEstablecimientoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <form id="formAgregarEstablecimiento">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEstablecimientoLabel">Agregar establecimiento</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-md-8">
+              <label>Nombre *</label>
+              <input type="text" id="est_nombre" class="form-control" required>
+            </div>
+            <div class="form-group col-md-4">
+              <label>RBD</label>
+              <input type="text" id="est_rbd" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-8">
+              <label>Dirección *</label>
+              <input type="text" id="est_direccion" class="form-control" required>
+            </div>
+            <div class="form-group col-md-4">
+              <label>Comuna *</label>
+              <input type="text" id="est_comuna" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-4">
+              <label>RUT</label>
+              <input type="text" id="est_rut" class="form-control">
+            </div>
+            <div class="form-group col-md-4">
+              <label>Email</label>
+              <input type="email" id="est_email" class="form-control">
+            </div>
+            <div class="form-group col-md-4">
+              <label>Num. celular</label>
+              <input type="text" id="est_numcelular" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-8">
+              <label>Representante legal</label>
+              <input type="text" id="est_representante" class="form-control">
+            </div>
+            <div class="form-group col-md-4">
+              <label>Fecha de creación</label>
+              <input type="datetime-local" id="est_feccreacion" class="form-control">
+              <!-- Si se deja vacío, el backend usará NOW() -->
+            </div>
+          </div>
+
+          <!-- par_estado NO va en el form: se fuerza a 1 en el backend -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+    <div class="row card " >
+      <table id="tablaEstablecimiento" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th  style="width:2%;">ID</th>
+                    <th  style="width:20%;">Nombre</th>
+                    <th  style="width:20%;">Dirección</th>
+                    <th  style="width:10%;">Comuna</th>
+                    <th  style="width:20%;">Email</th>
+                    <th  style="width:8%;">Num. Cel.</th>
+                    <th  style="width:20%;">Representante Legal</th>
+                </tr>
+            </thead>
+            <tbody>
+               
+            </tbody>
+        </table>
+        </div>
+</div>
+
+<!-- 
+<div class="mt-4">
+  <nav>
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if num == pagina %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">{{ num }}</a>
+        </li>
+    </ul>
+  </nav>
+</div> -->
+</div> <!-- cierra container -->
+
+
+
+ <script src="{{ url_for('static', filename='js/establecimientos/listado_establecimientos.js') }}"></script>
+{% endblock %}
+

@@ -1,0 +1,2438 @@
+
+<form id="formAgregarfono">
+  <input type="hidden" name="id" value="{{ fonoaudio.id_estudiante }}">
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre completo</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ fonoaudio.nombre_completo }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9">
+      <input type="text" name="rut" class="form-control" value="{{ fonoaudio.rutdv }}" readonly>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT Evaluador</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="rut_evaluador" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Año</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="gestion" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha de Proceso</label>
+    <div class="col-sm-9">
+      
+        <input type="date" name="fecha_proceso" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Periodo Evaluativo</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="semestre" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fecha de Diagnóstico</label>
+    <div class="col-sm-9">
+      
+        <input type="date" name="fecha_diagnostico" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipo de Evaluación</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tipoevaluacion" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Periodo de Reevaluación</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_reev" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Postulación TEPROSIF</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_teprosif" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Postulación TECAL</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_tecal" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Postulación STSGR</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_stsgr" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Postulación STSGE</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_stsge" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Postulación IDTEL</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_idtel" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TEPROSIF D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="teprosif_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TEPROSIF Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="teprosif_infpun" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TEPROSIF Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="teprosif_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL GLOBAL D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_global_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL GLOBAL Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_global_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL GLOBAL Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_global_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Vocabulario D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_voc_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Vocabulario Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_voc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Vocabulario Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_voc_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Morfología D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_morf_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Morfología Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_morf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Morfología Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_morf_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Sintaxis D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_sint_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Sintaxis Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_sint_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">TECAL Sintaxis Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="tecal_sint_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG R D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsgr_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG R Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsgr_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG R Percentil</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsgr_infper" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG R Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsgr_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG E D.E.</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsge_infde" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG E Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsge_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG E Percentil</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsge_infper" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">STSG E Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsge_infren" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Puntaje Fonológico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1f_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Corte Fonológico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1f_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Puntaje Morfosintáctico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1m_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Corte Morfosintáctico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1m_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Puntaje Semántico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1s_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Corte Semántico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1s_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Puntaje Pragmático</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1p_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Corte Pragmático</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1p_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Puntaje Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1t_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 Corte Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1t_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Reconocimiento prosódico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rp_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C  Reconocimiento Prosódico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rp_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Sufijación de Profesiones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1sp_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Sufijación de Profesiones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1sp_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Sufijación de Aumentativos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1sa_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Sufijación de Aumentativos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1sa_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Relación Funcional</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Relación Funcional</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Relación de Metonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rm_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Relación de Metonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rm_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Reconocimiento de Conceptos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1rc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Reconocimiento de Conceptos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1trc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P Frases Hechas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1fh_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C Frases Hechas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1fh_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 P total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1tot_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 1 C total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel1tot_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Puntaje Fonológico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2f_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Corte Fonológico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2f_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Puntaje Morfosintáctico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2m_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Corte Morfosintáctico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2m_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Puntaje Semántico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2s_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Corte Semántico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2s_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Puntaje Pragmático</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2p_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Corte Pragmático</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2p_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Puntaje Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2t_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 Corte Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2t_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL P Reconocimiento Prosódico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rp_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Reconocimiento Prosódico</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rp_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Sufijación de profesiones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2sp_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Sufijación de profesiones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2sp_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Sufijación de aumentativos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2sa_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Sufijación de aumentativos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2sa_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Relación Funcional</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Relación Funcional</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Relación Metonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rm_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Relación Metonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rm_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Reconocimiento de conceptos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2rc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTELC C Resolución inferencial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2trc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Frases Hechas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2fh_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Frases Hechas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2fh_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2tot_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Total</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="idtel2tot_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Evocación Categorial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1ec_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Evocación Categorial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1ec_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Relación Términos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1rtu_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Relación Términos</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1rtu_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Definiciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1d_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Definiciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1d_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Semejanzas Verbales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1sv_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Semejanzas Verbales</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1sv_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Asociación Auditiva</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1aa_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Asociación Auditiva</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1aa_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Sinonimia Antonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1sa_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Sinonimia Antonimia</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1sa_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Comprensión Lenguaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1clf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Comprensión Lenguaje</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1clf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S P Total A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1tota_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2S C Total A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes1tota_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Construcción Oraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1co_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Construcción Oraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1co_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Completación Oraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1com_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Completación Oraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1com_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Narraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1n_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Narraciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1n_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Descripciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1desc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Descripciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1desc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Argumentaciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1arg_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Argumentaciones</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1arg_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M P Total B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1totb_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2M C Total B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem1totb_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2 P Total A+B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe1totab_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2 C Total A+B</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe1totab_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE2 Rendimiento</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe1ren_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S P Manejo vocabulario </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2mv_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S C Manejo vocabulario </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2mv_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S P Sinonimia antonimia </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2sa_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S C Sinonimia antonimia </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2sa_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S P Evocación Categorial </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2ec_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S C Evocación Categorial</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2ec_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S P Lenguaje Figurado </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2lf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S C Lenguaje Figurado </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2lf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S P Total (A) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2tota_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3S C Total (A) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefes2tota_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M P Construcción oracional </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2co_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M C Construcción oracional </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2co_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M P clausula sindéticas </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2ucs_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M C clausula sindéticas </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2ucs_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M P Manejo del discurso </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2md_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M C Manejo del discurso </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2md_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M P Comprensión </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2com_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M C Comprensión </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2com_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M P Total (B) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2totb_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3M C Total (B) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefem2totb_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3P P Situaciones </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefep2sit_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3P C Situaciones </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefep2sit_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3P P Total (C) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefep2totc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3P C Total (C) </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefep2totc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3 P Total A+B+C</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe2totabc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label"> PEFE3 C Total A+B+C  </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe2totabc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE3 Rendimiento </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="pefe2ren_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Sinónimos </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predis_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Sinónimos </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predis_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Coherencia local 1 </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicl1_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Coherencia local 1 </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicl1_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Antónimos </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predia_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label"> PREDI C Antónimos </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predia_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Coherencia local 2 </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicl2_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Coherencia local 2 </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicl2_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Inferencias </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="prediinf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Inferencias </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="prediinf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Total A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="preditota_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Total A</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="preditota_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Puntaje Total </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="prediptot_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Puntaje Total </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="prediptot_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Descripción de Escena </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predide_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI Per Descripción de Escena </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predide_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Narración </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predin_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI Per Narración </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predin_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Total Forma </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="preditotf_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI Per Total Forma </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="preditotf_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI P Total Contenido </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predisitotc_infpunt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI Per Total Contenido </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predisitotc_infcor" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Personaje Principal </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifpp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Espacio</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predife" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Objetos marco </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifom" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Personaje marco </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifpm" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Marco </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifm" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Acción personaje </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifapp" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI F Complejidad </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predifcs" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Presentación  </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predinprep" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Acciones </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predinnacc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Obstáculo </label>
+    <div class="col-sm-9">
+      
+        <textarea rows="3" name="predinnobs" class="form-control" ></textarea>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Resultados </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predinres" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Episodio </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predinepc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N Final</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predinfin" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI N superestructura </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predincoms" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Temas </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicte" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Espaciales </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicre" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Cualidad </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicrc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C macroestructura </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predictm" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Total Descripción </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predictd" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Temas </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predictem" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Espaciales </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicrelt" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Cualidad </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicrelc" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Macroestructura </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predictipm" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PREDI C Total Narración </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="predicntotn" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Habla</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="habla" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nivel fonético fonológico </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="nivel_fonetico" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nivel semántico </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="nivel_semantico" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nivel Morfosintáctico </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="nivel_morfosin" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nivel Pragmático </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="nivel_pragmatico" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Sugerencias</label>
+    <div class="col-sm-9">
+      
+        <textarea rows="3" name="sugerencias" class="form-control" ></textarea>
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fortalezas</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="fortalezas" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Debilidades</label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="debilidades" class="form-control" >
+      
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PAI comunicacional </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="par_eva_pai_comunicacional" class="form-control" >
+      
+    </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Inversión silábica</label>
+    <div class="col-sm-9">
+      <input type="text" name="idtel2p_invsil" id="idtel2p_invsil" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Inversión silábica</label>
+    <div class="col-sm-9">
+      <input type="text" name="idtel2c_invsil" id="idtel2c_invsil" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Unión de fonemas</label>
+    <div class="col-sm-9">
+      <input type="text" name="idtel2p_unfon" id="idtel2p_unfon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Unión de fonemas</label>
+    <div class="col-sm-9">
+      <input type="text" name="idtel2c_unfon" id="idtel2c_unfon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Relación atributiva</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2p_relat" id="intel2p_relat" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Relación atributiva</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2c_relat" id="intel2c_relat" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Formación de conceptos</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2p_formcon" id="intel2p_formcon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Formación de conceptos</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2c_formcon" id="intel2c_formcon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 C Reconocimiento de conceptos</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2c_recon" id="intel2c_recon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">IDTEL 2 P Resolución inferencial</label>
+    <div class="col-sm-9">
+      <input type="text" name="intel2p_resin" id="intel2p_resin" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S P Evocación categorial</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sp_evcat" id="pefe1sp_evcat" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S C Evocación categorial</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sc_evcat" id="pefe1sc_evcat" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S P Definiciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sp_def" id="pefe1sp_def" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S C Definiciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sc_def" id="pefe1sc_def" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S P Asociación auditiva</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sp_aud" id="pefe1sp_aud" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S C Asociación auditiva</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sc_aud" id="pefe1sc_aud" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S P Contenidos</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sp_cont" id="pefe1sp_cont" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S C Contenidos</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sc_cont" id="pefe1sc_cont" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S P Total A</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sp_tota" id="pefe1sp_tota" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1S C Total A</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1sc_tota" id="pefe1sc_tota" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Oración extensa</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_orext" id="pefe1mp_orext" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Oración extensa</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_orext" id="pefe1mc_orext" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Completación de oraciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_compor" id="pefe1mp_compor" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Completación de oraciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_compor" id="pefe1mc_compor" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Narraciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_narr" id="pefe1mp_narr" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Narraciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_narr" id="pefe1mc_narr" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Descripciones </label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_desc" id="pefe1mp_desc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Descripciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_desc" id="pefe1mc_desc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Lenguaje espontáneo</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_lenges" id="pefe1mp_lenges" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Lenguaje espontáneo</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_lenges" id="pefe1mc_lenges" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M P Total B</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mp_totb" id="pefe1mp_totb" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1M C Total B</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1mc_totb" id="pefe1mc_totb" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C P Comprensión del relato</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_corel" id="pefe1cp_corel" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C C Comprensión del relato</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cc_corel" id="pefe1cc_corel" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C P Resolución de situaciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_resit" id="pefe1cp_resit" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C C Resolución de situaciones</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cc_resit" id="pefe1cc_resit" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C P Reconocimiento de absurdos</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_recab" id="pefe1cp_recab" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C C Reconocimiento de absurdos</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cc_recab" id="pefe1cc_recab" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C P Ejecución de órdenes</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_ejor" id="pefe1cp_ejor" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C C Ejecución de órdenes</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cc_ejor" id="pefe1cc_ejor" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C P Total C</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_totc" id="pefe1cp_totc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1C C Total C</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cc_totc" id="pefe1cc_totc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1 P Total ABC</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1cp_totabc" id="pefe1cp_totabc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE1 C Total Cort</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1c_totcort" id="pefe1c_totcort" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">PEFE 1 Rendimiento</label>
+    <div class="col-sm-9">
+      <input type="text" name="pefe1_rend" id="pefe1_rend" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Conocimiento impreso</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_conim" id="kelee1_conim" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Discriminación auditiva </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_discau" id="kelee1_discau" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Identificación de fonemas </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_idfon" id="kelee1_idfon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Velocidad Denominación </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_velden" id="kelee1_velden" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Conciencia silábica </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_consil" id="kelee1_consil" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Conciencia fonémica </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_confon" id="kelee1_confon" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Vocabulario </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_voc" id="kelee1_voc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Discurso Narrativo</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_disc" id="kelee1_disc" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Lectura de logos </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_leclog" id="kelee1_leclog" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Inferencias</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_inf" id="kelee1_inf" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Principio alfabético </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee1_prialf" id="kelee1_prialf" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Conciencia léxica </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_conlex" id="kelee2_conlex" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Conciencia fonológica </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_confono" id="kelee2_confono" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Principio alfabético </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_prialf" id="kelee2_prialf" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Decodificación </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_deco" id="kelee2_deco" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Reconocimiento visual </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_recvi" id="kelee2_recvi" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Conocimiento impreso </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_conim" id="kelee2_conim" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Fluidez lectora</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_flulec" id="kelee2_flulec" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Vocabulario</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_vocab" id="kelee2_vocab" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Conciencia morfológica </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_conmor" id="kelee2_conmor" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Conocimiento textual </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_contex" id="kelee2_contex" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Razonamiento verbal </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_razver" id="kelee2_razver" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Sintaxis</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_sint" id="kelee2_sint" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Teoría de la mente </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_teomen" id="kelee2_teomen" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Motivación implicación </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_motim" id="kelee2_motim" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Funciones ejecutivas</label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_funej" id="kelee2_funej" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Habilidades transcripción </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_habtra" id="kelee2_habtra" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Generación textos </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_gentex" id="kelee2_gentex" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Etapa lectura </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_etlec" id="kelee2_etlec" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE2 Calidad lectura </label>
+    <div class="col-sm-9">
+      <input type="text" name="kelee2_calec" id="kelee2_calec" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">DSM IV- DSM V </label>
+    <div class="col-sm-9">
+      <input type="text" name="dsmiv_dsmv" id="dsmiv_dsmv" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fonoaudióloga equipo aula </label>
+    <div class="col-sm-9">
+      <input type="text" name="fono_aula" id="fono_aula" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Apoyo comunicacional </label>
+    <div class="col-sm-9">
+      <input type="text" name="apoyo_comunicacional" id="apoyo_comunicacional" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Avances Fonético Fonológico </label>
+    <div class="col-sm-9">
+      <input type="text" name="avances_fonetico_fonologico" id="avances_fonetico_fonologico" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Avances Semántico </label>
+    <div class="col-sm-9">
+      <input type="text" name="avances_semantico" id="avances_semantico" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Avances Morfosintaxis </label>
+    <div class="col-sm-9">
+      <input type="text" name="avances_morfosintaxis" id="avances_morfosintaxis" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Avances Pragmática </label>
+    <div class="col-sm-9">
+      <input type="text" name="avances_pragmatica" id="avances_pragmatica" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Equipo Transdiciplinario </label>
+    <div class="col-sm-9">
+      <input type="text" name="equipo_transdisciplinario" id="equipo_transdisciplinario" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">KELEE1 Conciencia Léxica </label>
+    <div class="col-sm-9">
+      
+        <input type="text" name="stsge_punt" class="form-control">
+      
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fundamentación PIE </label>
+    <div class="col-sm-9">
+      <input type="text" name="stsge_de" id="stsge_de" class="form-control" >
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Puntaje</label>
+    <div class="col-sm-9">
+      
+        <input type="number" name="puntaje" class="form-control" value="0" min="0" max="4">
+      
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <div class="col-sm-9">
+      <input type="number" name="estado_fono" class="form-control" value="0" min="0" max="2" >
+    </div>
+    
+
+    
+
+  
+
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button type="submit" name="guardar" id="guardar" class="btn btn-primary">
+        <i class="fas fa-sync-alt"></i> Guardar
+      </button>
+    </div>
+  </div>
+</form>

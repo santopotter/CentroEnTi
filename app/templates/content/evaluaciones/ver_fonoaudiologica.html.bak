@@ -1,0 +1,1747 @@
+<html>
+ <head>
+  <title>
+Evaluación Fonoaudiológica
+  </title>
+ </head>
+ <body>
+  <form>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      Nombre Completo
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.nombre_completo }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      Rut
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.rutdv }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      rut_evaluador
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.rut_evaluador }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      gestion
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.gestion }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      fecha_proceso
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.fecha_proceso }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      semestre
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.semestre }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      fecha_diagnostico
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.fecha_diagnostico }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tipoevaluacion
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tipoevaluacion }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_reev
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_reev }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_teprosif
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_teprosif }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_tecal
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_tecal }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_stsgr
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_stsgr }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_stsge
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_stsge }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_idtel
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_idtel }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      teprosif_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.teprosif_infde }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      teprosif_infpun
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.teprosif_infpun }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      teprosif_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.teprosif_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_global_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_global_infde }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_global_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_global_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_global_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_global_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_voc_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_voc_infde }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_voc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_voc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_voc_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_voc_infren }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_morf_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_morf_infde }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_morf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_morf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_morf_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_morf_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_sint_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_sint_infde }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_sint_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_sint_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      tecal_sint_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.tecal_sint_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsgr_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsgr_infde }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsgr_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsgr_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsgr_infper
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsgr_infper }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsgr_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsgr_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsge_infde
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsge_infde }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsge_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsge_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsge_infper
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsge_infper }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      stsge_infren
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.stsge_infren }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1f_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1f_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1f_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1f_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1m_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1m_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1m_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1m_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1s_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1s_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1s_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1s_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1p_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1p_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1p_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1p_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1t_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1t_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1t_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1t_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rp_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rp_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rp_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rp_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1sp_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1sp_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1sp_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1sp_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1sa_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1sa_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1sa_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1sa_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rf_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rm_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rm_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rm_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rm_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1rc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1rc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1trc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1trc_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1fh_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1fh_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1fh_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1fh_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1tot_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1tot_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel1tot_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel1tot_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2f_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2f_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2f_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2f_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2m_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2m_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2m_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2m_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2s_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2s_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2s_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2s_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2p_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2p_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2p_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2p_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2t_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2t_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2t_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2t_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rp_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rp_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rp_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rp_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2sp_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2sp_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2sp_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2sp_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2sa_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2sa_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2sa_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2sa_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rf_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rm_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rm_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rm_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rm_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2rc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2rc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2trc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2trc_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2fh_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2fh_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2fh_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2fh_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2tot_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2tot_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      idtel2tot_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.idtel2tot_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1ec_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1ec_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1ec_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1ec_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1rtu_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1rtu_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1rtu_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1rtu_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1d_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1d_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1d_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1d_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1sv_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1sv_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1sv_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1sv_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1aa_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1aa_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1aa_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1aa_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1sa_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1sa_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1sa_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1sa_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1clf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1clf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1clf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1clf_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1tota_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1tota_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes1tota_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes1tota_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1co_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1co_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1co_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1co_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1com_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1com_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1com_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1com_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1n_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1n_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1n_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1n_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1desc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1desc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1desc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1desc_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1arg_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1arg_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1arg_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1arg_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1totb_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1totb_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem1totb_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem1totb_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe1totab_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe1totab_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe1totab_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe1totab_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe1ren_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe1ren_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2mv_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2mv_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2mv_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2mv_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2sa_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2sa_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2sa_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2sa_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2ec_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2ec_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2ec_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2ec_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2lf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2lf_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2lf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2lf_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2tota_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2tota_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefes2tota_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefes2tota_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2co_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2co_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2co_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2co_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2ucs_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2ucs_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2ucs_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2ucs_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2md_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2md_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2md_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2md_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2com_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2com_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2com_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2com_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2totb_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2totb_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefem2totb_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefem2totb_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefep2sit_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefep2sit_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefep2sit_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefep2sit_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefep2totc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefep2totc_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefep2totc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefep2totc_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe2totabc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe2totabc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe2totabc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe2totabc_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      pefe2ren_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.pefe2ren_infpunt }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predis_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predis_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predis_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predis_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicl1_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicl1_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicl1_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicl1_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predia_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predia_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predia_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predia_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicl2_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicl2_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicl2_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicl2_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      prediinf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.prediinf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      prediinf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.prediinf_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      preditota_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.preditota_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      preditota_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.preditota_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      prediptot_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.prediptot_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      prediptot_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.prediptot_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predide_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predide_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predide_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predide_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predin_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predin_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predin_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predin_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      preditotf_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.preditotf_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      preditotf_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.preditotf_infcor }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predisitotc_infpunt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predisitotc_infpunt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predisitotc_infcor
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predisitotc_infcor }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifpp
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifpp }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predife
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predife }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifom
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifom }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifpm
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifpm }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifm
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifm }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifapp
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifapp }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predifcs
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predifcs }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinprep
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinprep }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinnacc
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinnacc }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinnobs
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinnobs }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinres
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinres }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinepc
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinepc }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predinfin
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predinfin }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predincoms
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predincoms }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicte
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicte }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicre
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicre }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicrc
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicrc }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predictm
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predictm }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predictd
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predictd }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predictem
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predictem }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicrelt
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicrelt }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicrelc
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicrelc }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predictipm
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predictipm }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      predicntotn
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.predicntotn }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      habla
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.habla }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      nivel_fonetico
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.nivel_fonetico }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      nivel_semantico
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.nivel_semantico }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      nivel_morfosin
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.nivel_morfosin }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      nivel_pragmatico
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.nivel_pragmatico }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      sugerencias
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.sugerencias }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      fortalezas
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.fortalezas }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      debilidades
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.debilidades }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      par_eva_pai_comunicacional
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.par_eva_pai_comunicacional }}
+     </p>
+    </div>
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      puntaje
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.puntaje }}
+     </p>
+    </div>
+   </div>
+   <div class="form-row d-flex flex-wrap mb-2">
+    <div class="form-group col-md-3 pe-2">
+     <label>
+      estado
+     </label>
+     <p class="form-control" readonly="">
+      {{ fonoaudio.estado }}
+     </p>
+    </div>
+   </div>
+  </form>
+ </body>
+</html>

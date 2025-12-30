@@ -1,0 +1,72 @@
+<form id="formEditarAdos">
+<input name="id" type="hidden" value="{{ ados.id_estudiante }}"/>
+<div class="mb-3">
+<label>Nombre completo</label>
+<input class="form-control" name="nombre_completo" readonly="" type="text" value="{{ ados.nombre_completo }}"/>
+</div>
+<div class="mb-3">
+<label>RUT</label>
+<input class="form-control" name="rut" readonly="" type="text" value="{{ ados.rutdv }}"/>
+</div>
+<div class="mb-3">
+<label>Edad</label>
+<input class="form-control" name="edad" readonly="" type="text" value="{{ ados.edad }}"/>
+</div>
+<div class="mb-3">
+<label>Año</label>
+<input class="form-control" name="gestion" type="text" value="{{ ados.gestion }}"/>
+</div>
+<div class="mb-3">
+<label>Semestre</label>
+<input class="form-control" name="semestre" type="text" value="{{ ados.semestre }}"/>
+</div>
+<div class="mb-3">
+<label>Rut evaluador</label>
+<input class="form-control" name="rut_evaluador" type="text" value="{{ ados.rut_evaluador }}"/>
+</div>
+<div class="mb-3">
+<label>Fecha evaluación</label>
+<input class="form-control" name="fecha_evaluacion" type="text" value="{{ ados.fecha_evaluacion }}"/>
+</div>
+<div class="mb-3">
+<label>Resultado</label>
+<input class="form-control" name="resultado" type="text" value="{{ ados.resultado }}"/>
+</div>
+<div class="mb-3">
+<label>Observación</label>
+<input class="form-control" name="observacion" type="text" value="{{ ados.observacion }}"/>
+</div>
+<div class="mb-3">
+<label>Análisis</label>
+<input class="form-control" name="analisis" type="text" value="{{ ados.analisis }}"/>
+</div>
+<div class="mb-3">
+<label>Conclusión</label>
+<input class="form-control" name="conclusion" type="text" value="{{ ados.conclusion }}"/>
+</div>
+<div class="mb-3"> 
+    <label>Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <input type="number" name="estado_ados" class="form-control" value="{{ ados.estado_ev }}" min="0" max="2" required>
+</div>
+<div class="mb-3">
+    <label>Afectación Social Comunación</label>
+    <input type="text" name="afesoc_com" class="form-control" value="{{ ados.afesoc_com }}" required>
+</div>
+<div class="mb-3">
+    <label>Afectación Social Interacción Social</label>
+    <input type="text" name="afecsoc_inter" class="form-control" value="{{ ados.afecsoc_inter }}" required>
+</div>
+<div class="mb-3">
+    <label>Comportamiento Restringido</label>
+    <input type="text" name="compor_res" class="form-control" value="{{ ados.compor_res }}" required>
+</div>
+<div class="mb-3">
+    <label>Puntuación Global</label>
+    <input type="text" name="punt_glob" class="form-control" value="{{ ados.punt_glob }}" required>
+</div>
+<div class="mb-3">
+    <label>Edad Cronológica</label>
+    <input type="text" name="edad_crono" class="form-control" value="{{ ados.edad_crono }}" required>
+</div>
+<button class="btn btn-primary" type="submit">Actualizar</button>
+</form>

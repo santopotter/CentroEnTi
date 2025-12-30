@@ -1,0 +1,199 @@
+
+<form id="formAgregarEstudiante"  class="form-horizontal">
+  
+  
+  <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" required>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="rut" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre Social</label>
+    <div class="col-sm-9">
+      <input type="text" name="nombre" class="form-control" required>
+    </div>
+  </div>
+    <div class="row mb-3">
+    <label class="col-sm-3 col-form-label"> Edad</label>
+    <div class="col-sm-9">
+      <input type="text" name="edad" class="form-control" required>
+    </div>
+  </div>
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2022</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2022" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2021</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2021" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+  
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2020</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2020" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+  
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2019</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2019" class="form-control" maxlength="12" required>
+    </div>
+  </div>
+  
+    <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">NEE 2018</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="nee2018" class="form-control" maxlength="12" required>
+    </div>
+  </div>          
+  
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Repitencia</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="repitencia" class="form-control" maxlength="12" required>
+    </div>
+  </div>  
+  <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">Nacionalidad</label>
+      <div class="col-sm-9"> 
+         <select class="form-control select-search" id="idnacionalidad" name="idnacionalidad"  required="">
+              <option value="">-- Seleccione una opción --</option>
+        </select>
+      </div>
+  </div> 
+   <div  class="row mb-3">
+    <div class="col-sm-6">
+      <div  class="row mb-3">
+         <label class="col-sm-6 col-form-label">Fecha de nacimiento</label>
+        <div class="col-sm-6">
+        <input type="date" name="fecnacimiento" class="form-control" required>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div  class="row mb-3">
+        <label class="col-sm-6 form-check-label" for="junaebswitch">¿Tiene Junaeb?</label>
+              <div class="col-sm-6"> 
+                  <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" name="junaebswitch" id="junaebswitch">
+                </div>
+              </div>   
+      </div>
+    </div>
+  </div> 
+
+    <hr><h4 class="text-primary" >Datos de Familia</h4>
+     <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre 1°Apoderado</label>
+      <div class="col-sm-9">
+      <input type="text" name="apoderado1" class="form-control" required>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Nombre 2° Apoderado</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="apoderado2" class="form-control">
+    </div>
+  </div> 
+<div  class="row mb-3">
+    <div class="col-sm-6"> 
+       <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Participación</label>
+           <div class="col-sm-6"> 
+              <select class="form-control select-search" id="participacion" name="participacion" required="">
+                  <option value="">-- Seleccionar --</option>
+                  <option value="L">Logrado</option>
+                  <option value="ML">Medianamente Logrado</option>
+                  <option value="ED">En Desarrollo</option>
+                  <option value="NL">No Logrado</option>
+              </select> 
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6"> 
+      <div  class="row mb-3"> 
+         <label class="col-sm-6 col-form-label">Puntuación</label>
+        <div class="col-sm-6">
+            <input type="number" name="puntuacion" class="form-control" value=0 min="0" max="10" >
+        </div>
+      </div>        
+    </div>
+  </div>
+<div  class="row mb-3">
+    <div class="col-sm-6"> 
+       <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Participación 2ndo semestre</label>
+           <div class="col-sm-6"> 
+              <select class="form-control select-search" id="participacion_b" name="participacion_b" required="">
+                  <option value="">-- Seleccionar --</option>
+                  <option value="L">Logrado</option>
+                  <option value="ML">Medianamente Logrado</option>
+                  <option value="ED">En Desarrollo</option>
+                  <option value="NL">No Logrado</option>
+              </select> 
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6"> 
+      <div  class="row mb-3"> 
+         <label class="col-sm-6 col-form-label">Puntuación 2ndo semestre</label>
+        <div class="col-sm-6">
+            <input type="number" name="puntuacion_b" class="form-control" value=0 min="0" max="10" >
+        </div>
+      </div>        
+    </div>
+  </div>    
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto importante</label>
+    <div class="col-sm-9"> 
+        <textarea rows="5" name="aimportante" class="form-control" required> </textarea>
+    </div>
+  </div> 
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto Parental</label>
+    <div class="col-sm-9"> 
+        <textarea rows="5" name="aparental" class="form-control" required> </textarea>
+   </div>
+  </div> 
+    <div class="row mb-3">
+      <div class="col text-end">
+        <button type="submit" name="guardar" id="guardar"  class="btn btn-primary">
+          <i class="fas fa-sync-alt"></i> Guardar
+        </button>
+      </div>
+    </div>
+ 
+</form>
+<!-- 
+<script>
+
+  $('#formAgregarEstudiante').submit(function(e) {
+    e.preventDefault();
+    alert("entra a agregar")
+    $.post('/estudiantes/agregar', $(this).serialize(), function(data) {
+      alert("Estudiante agregado correctamente.");
+      location.reload();
+    });
+  });
+</script>
+ -->

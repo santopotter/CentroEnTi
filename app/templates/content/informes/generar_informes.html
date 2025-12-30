@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+ 
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Generación de Informes</h1>
+</div>
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" method="post" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_listestudiantes"
+            id="form_generainformes" class="form-horizontal">
+            <div id="divDatos" class="row justify-content-center">
+               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                  <div class="row justify-content-center">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                            <label for="inputState" class="form-label">Establecimiento</label>
+                            <div id="selestablecimiento">
+                                <select class="form-control select-search" id="idestablecimiento" name="idestablecimiento" 
+                                    required="">
+                                    <option value="">-- Seleccione una opción --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                            <label for="listacurso" class="form-label">Curso</label>
+                            <div id="selcurso">
+                                <select class="form-control select-search" id="idcurso" name="idcurso"
+                                  required="">
+                                    <option value="">-- Seleccionar --</option>
+                                </select>
+                            </div>
+                            
+                        </div>
+                  </div>
+                   <div class="row justify-content-center">
+                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                        <label for="listainforme" class="form-label">Informes</label>
+                          <div id="selinforme">
+                              <select class="form-control select-search" id="idinforme" name="idinforme"  required="">
+                                  <option value="">-- Seleccionar --</option>
+                              </select>
+                          </div>
+                    </div>
+                     <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                         <div class="row justify-content-center">
+                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                    <label for="gestion" class="form-label">Gestión</label>
+                                     <input type="text" id="gestion"  name="gestion" class="form-control" readonly>
+                             </div>
+                              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                     <label for="listasemestre" class="form-label">Semestre</label>
+                                    <div id="selsemestre">
+                                        <select class="form-control select-search" id="idsemestre" name="idsemestre"                              required="">
+                                            <option value="">-- Seleccionar --</option>
+                                            <option value="A">Semestre A</option>
+                                            <option value="B">Semestre B</option>
+                                        </select>
+                                    </div>
+                              </div>
+                         </div>
+                      </div>
+                   </div>
+              </div>
+          </div>
+          <br>
+          <div id="divDatosadicionales"  class="row justify-content-center border border-secondary rounded p-5 mx-auto my-2"  style="width: 80%;">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="row mb-3">
+                        <label class="col-sm-6 col-form-label text-end">Fecha de Articulacion</label>
+                        <div class="col-sm-6">
+                        <input type="text" name="fecha_articulacion" class="form-control" >
+                        </div>
+                    </div>
+                    <div  class="row mb-3">
+                      <label class="col-sm-6 col-form-label text-end">Fecha de Ajuste</label>
+                      <div class="col-sm-6">
+                      <input type="text" name="fecha_ajuste" class="form-control" >
+                      </div>
+                    </div>  
+                </div>
+                  <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                      <div  class="row mb-3">
+                          <label class="col-sm-6 col-form-label text-end">Fecha de Análisis</label>
+                          <div class="col-sm-6">
+                          <input type="text" name="fecha_analisis" class="form-control" >
+                          </div>
+                      </div>
+                      <div  class="row mb-3">
+                          <label class="col-sm-6 col-form-label text-end">Fecha de Duración</label>
+                          <div class="col-sm-6">
+                          <input type="text" name="fecha_duracion" class="form-control" >
+                          </div>
+                      </div>
+                </div>
+            </div> 
+            <div  class="row justify-content-end">
+                 <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 text-end">
+                    <br>
+                     <button type="submit" name="procesar" id="procesar" class="btn btn-primary"><i
+                                class="fas fa-sync-alt"></i> Generar Informes</button>
+                </div>
+            </div>
+            
+             
+        </form>
+      <div class="row" id="loading" >
+              <div class="d-flex justify-content-center">
+                <img src="{{ url_for('static', filename='img/loading2.gif')}}" width="50"  height="50" class="align-middle" >
+              </div>
+     </div>
+
+    </div>
+
+        <!-- Tabla de estudiantes -->
+    <div class="table-responsive">
+        <table class="table table-bordered" id="tablaEstudiantes">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Fecha Nacimiento</th>
+                    <th>Nacionalidad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTablaEstudiantes">
+                <!-- Se llena dinámicamente con JS -->
+            </tbody>
+        </table>
+    </div>
+   
+<div class="card mt-4" id="visorInforme" style="display: none;">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Informe generado</h5>
+    <button type="button" id="cerrarVisor" class="btn btn-sm btn-info">
+      <i class="fas fa-times"></i> Cerrar
+    </button>
+  </div>
+  <div class="card-body">
+    <iframe id="iframeInforme" width="100%" height="600px" style="border: 1px solid #ccc;"></iframe>
+  </div>
+</div>
+
+        <!-- Modal para mostrar el archivo generado en PDF -->
+        <div class="modal fade" id="modalPDF" tabindex="-1" aria-labelledby="modalPDFLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalPDFLabel">Informe Generado</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <iframe id="iframePDF" src="" style="width:100%; height:600px;" frameborder="0"></iframe>
+                <a id="btnDescargarPDF" class="btn btn-success me-2" href="#" download>
+                    <i class="fas fa-file-pdf"></i> Descargar PDF
+                  </a>
+                  <a id="btnDescargarWord" class="btn btn-primary" href="#" download>
+                    <i class="fas fa-file-word"></i> Descargar Word
+                  </a>
+            </div>
+            </div>
+        </div>
+        </div>
+
+
+</div>
+
+
+
+<!-- 
+<div class="mt-4">
+  <nav>
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if num == pagina %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">{{ num }}</a>
+        </li>
+    </ul>
+  </nav>
+</div> -->
+<!-- cierra container -->
+
+
+
+ <script src="{{ url_for('static', filename='js/informes/genera_informes.js') }}"></script>
+{% endblock %}
+

@@ -1,0 +1,143 @@
+<form id="formEditarPsicope">
+  <input type="hidden" name="id" value="{{ psicope.id_estudiante }}">
+  <div class="mb-3">
+    <label>Nombre completo</label>
+    <input type="text" name="nombre_completo" class="form-control" readonly value="{{ psicope.nombre_completo }}" >
+  </div>
+  <div class="mb-3">
+    <label>RUT</label>
+    <input type="text" name="rut" class="form-control" readonly value="{{ psicope.rut }}" >
+  </div>
+  <div class="mb-3">
+    <label>Gestion</label>
+    <input type="text" name="gestion" class="form-control" value="{{ psicope.gestion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Rut evaluador</label>
+    <input type="text" name="rut_evaluador" class="form-control" value="{{ psicope.rut_evaluador }}" >
+  </div>
+  <div class="mb-3">
+    <label>Fecha evaluacion</label>
+    <input type="text" name="fecha_evaluacion" class="form-control" value="{{ psicope.fecha_evaluacion }}" >
+  </div>
+  <div class="mb-3">
+    <label>Fecha proceso</label>
+    <input type="text" name="fecha_proceso" class="form-control" value="{{ psicope.fecha_proceso }}" >
+  </div>
+  <div class="mb-3">
+    <label>Par reev</label>
+    <input type="text" name="par_reev" class="form-control" value="{{ psicope.par_reev }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd eval</label>
+    <input type="text" name="pspd_eval" class="form-control" value="{{ psicope.pspd_eval }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd tabdea</label>
+    <input type="text" name="pspd_tabdea" class="form-control" value="{{ psicope.pspd_tabdea }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd dea</label>
+    <input type="text" name="pspd_dea" class="form-control" value="{{ psicope.pspd_dea }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd igc</label>
+    <input type="text" name="pspd_igc" class="form-control" value="{{ psicope.pspd_igc }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd igl</label>
+    <input type="text" name="pspd_igl" class="form-control" value="{{ psicope.pspd_igl }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd iige</label>
+    <input type="text" name="pspd_iige" class="form-control" value="{{ psicope.pspd_iige }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd igm</label>
+    <input type="text" name="pspd_igm" class="form-control" value="{{ psicope.pspd_igm }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd iprom</label>
+    <input type="text" name="pspd_iprom" class="form-control" value="{{ psicope.pspd_iprom }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pspd criterio</label>
+    <input type="text" name="pspd_criterio" class="form-control" value="{{ psicope.pspd_criterio }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2023a fi</label>
+    <input type="text" name="pse2023a_fi" class="form-control" value="{{ psicope.pse2023a_fi }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2023a fe</label>
+    <input type="text" name="pse2023a_fe" class="form-control" value="{{ psicope.pse2023a_fe }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2023a fo</label>
+    <input type="text" name="pse2023a_fo" class="form-control" value="{{ psicope.pse2023a_fo }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2023a pap</label>
+    <input type="text" name="pse2023a_pap" class="form-control" value="{{ psicope.pse2023a_pap }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2023a criterio</label>
+    <input type="text" name="pse2023a_criterio" class="form-control" value="{{ psicope.pse2023a_criterio }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2024b feb</label>
+    <input type="text" name="pse2024b_feb" class="form-control" value="{{ psicope.pse2024b_feb }}" >
+  </div>
+  <div class="mb-3">
+    <label>Pse2024b criterio</label>
+    <input type="text" name="pse2024b_criterio" class="form-control" value="{{ psicope.pse2024b_criterio }}" >
+  </div>
+  <div class="mb-3">
+    <label>Fortalezas</label>
+    <input type="text" name="fortalezas" class="form-control" value="{{ psicope.fortalezas }}" >
+  </div>
+  <div class="mb-3">
+    <label>Debilidades</label>
+    <input type="text" name="debilidades" class="form-control" value="{{ psicope.debilidades }}" >
+  </div>
+  <div class="mb-3">
+    <label>Predominio lateralidad</label>
+    <input type="text" name="predominio_lateralidad" class="form-control" value="{{ psicope.predominio_lateralidad }}" >
+  </div>
+  <div class="mb-3">
+    <label>Predominio hemisferio</label>
+    <input type="text" name="predominio_hemisferio" class="form-control" value="{{ psicope.predominio_hemisferio }}" >
+  </div>
+   <div class="mb-3">
+    <label>Intereses</label>
+    <input type="text" name="intereses" class="form-control" value="{{ psicope.intereses }}" >
+  </div>
+  <div class="mb-3">
+    <label>Conducta</label>
+    <input type="text" name="conducta" class="form-control" value="{{ psicope.conducta }}" >
+  </div>
+  <div class="mb-3">
+    <label>Puntaje</label>
+    <input type="text" name="puntaje" class="form-control" value="{{ psicope.puntaje }}" >
+  </div>  
+  <div class="mb-3">
+    <label>Logro</label>
+    <input type="text" name="logro" class="form-control" value="{{ psicope.logro }}" >
+  </div>
+  <div class="mb-3">
+    <label>Estado (0: no iniciado, 1: en desarrollo, 2: completo)</label>
+    <input type="number" name="estado_psicope" class="form-control" value="{{ psicope.estado_ev }}" min="0" max="2" required>
+ 
+  <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+
+
+<script>
+  $('#formEditarPsicope').submit(function(e) {
+    e.preventDefault();
+    $.post(window.location.pathname, $(this).serialize(), function(data) {
+      alert("Evaluacion Psicopedagogica actualizada correctamente.");
+      location.reload();
+    });
+  });
+</script>

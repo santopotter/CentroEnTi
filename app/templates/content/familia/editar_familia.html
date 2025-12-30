@@ -1,0 +1,102 @@
+
+<form id="formEditarFamilia"  class="form-horizontal">
+  <input type="hidden" name="id" value="{{ familia.id_estudiante}}">
+    <input type="hidden" name="idfam" value="{{ familia.id_familia}}">
+  <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ familia.nombre_completo }}" readonly>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+        <input type="text" name="rut" class="form-control" value="{{ familia.rutdv }}" readonly>
+    </div>
+  </div>  
+  
+  <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">Nombre 1°Apoderado</label>
+      <div class="col-sm-9"> 
+        
+        <input type="text" name="nomapoderado1" class="form-control" value="{{ familia.nomapoderado1 }}"   >
+      </div>
+  </div> 
+   <div  class="row mb-3">
+     <label class="col-sm-3 col-form-label" for="inputState">Nombre d°Apoderado</label>
+      <div class="col-sm-9"> 
+        <input type="text" name="nomapoderado2" class="form-control" value="{{ familia.nomapoderado2 }}"   >
+      </div>
+  </div> 
+   
+<div  class="row mb-3">
+    <div class="col-sm-6"> 
+       <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Participación</label>
+           <div class="col-sm-6"> 
+              <select class="form-control select-search" id="participacion" name="participacion" >
+                  <option value="">-- Seleccionar --</option>
+                  <option value="L" {% if familia.participacion == 'L' %}selected{% endif %}>Logrado</option>
+                  <option value="ML" {% if familia.participacion == 'ML' %}selected{% endif %}>Medianamente Logrado</option>
+                  <option value="ED" {% if familia.participacion == 'ED' %}selected{% endif %}>En Desarrollo</option>
+                  <option value="ED" {% if familia.participacion == 'NL' %}selected{% endif %}>No Logrado</option>
+              </select> 
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6"> 
+      <div  class="row mb-3"> 
+         <label class="col-sm-6 col-form-label">Puntuación</label>
+        <div class="col-sm-6">
+            <input type="number" name="puntuacion" class="form-control"  value="{{ familia.puntuacion }}" min="0" max="10" >
+        </div>
+      </div>        
+    </div>
+  </div>
+  <div  class="row mb-3">
+    <div class="col-sm-6"> 
+       <div  class="row mb-3">
+          <label class="col-sm-6 col-form-label">Participación 2ndo semestre</label>
+           <div class="col-sm-6"> 
+              <select class="form-control select-search" id="participacion_b" name="participacion_b" >
+                  <option value="">-- Seleccionar --</option>
+                  <option value="L" {% if familia.participacion_b == 'L' %}selected{% endif %}>Logrado</option>
+                  <option value="ML" {% if familia.participacion_b == 'ML' %}selected{% endif %}>Medianamente Logrado</option>
+                  <option value="ED" {% if familia.participacion_b == 'ED' %}selected{% endif %}>En Desarrollo</option>
+                  <option value="ED" {% if familia.participacion_b == 'NL' %}selected{% endif %}>No Logrado</option>
+              </select> 
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6"> 
+      <div  class="row mb-3"> 
+         <label class="col-sm-6 col-form-label">Puntuación 2ndo semestre</label>
+        <div class="col-sm-6">
+            <input type="number" name="puntuacion_b" class="form-control"  value="{{ familia.puntuacion_b }}" min="0" max="10" >
+        </div>
+      </div>        
+    </div>
+  </div>  
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto importante</label>
+    <div class="col-sm-9"> 
+        <textarea rows="3" name="aimportante" class="form-control" required> {{ familia.aspectoimportante }} </textarea>
+      </div>
+  </div> 
+   <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">Aspecto Parental</label>
+    <div class="col-sm-9"> 
+       <textarea rows="3" name="aparental" class="form-control" required> {{ familia.aspectopaternal }} </textarea>
+    </div>
+  </div> 
+
+
+  <div class="row mb-3">
+      <div class="col text-end">
+        <button type="submit" name="actualizar" id="actualizar"  class="btn btn-primary">
+          <i class="fas fa-save"></i> Actualizar
+        </button>
+      </div>
+    </div>
+
+</form>

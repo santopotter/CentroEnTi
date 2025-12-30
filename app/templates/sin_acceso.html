@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">No cuentas con acceso a este módulo</h1>
+    <a href="javascript:history.back()" name="volver" class="btn btn-circle align-middle"><i class="fas fa-undo-alt"></i></a>
+</div>
+<div class="row card" id="log">
+    <div class="mb-3 row">
+        <div class="col-sm-6">
+            <img src="{{ url_for('static', filename='img/monosbci.png')}}">
+        </div>
+        <div class="col-sm-6" class="align-middle" style="padding: 10%;">
+            Para acceder a este módulo debes escribir :
+            <ul>
+                <li>Usuario NT</li>
+                <li>Cargo</li>
+                <li>Célula</li>
+                <li>Tiempo acceso</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock content %}

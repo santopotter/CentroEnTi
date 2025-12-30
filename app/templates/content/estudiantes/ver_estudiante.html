@@ -1,0 +1,28 @@
+
+<ul class="list-group">
+  <li class="list-group-item"><strong>Nombre:</strong> {{ estudiante.nombre_completo }}</li>
+  <li class="list-group-item"><strong>Nombre Social:</strong> {{ estudiante.nombre }}</li>
+  <li class="list-group-item"><strong>RUT:</strong> {{ estudiante.rutdv }}</li>
+  <li class="list-group-item"><strong>Edad:</strong> {{ estudiante.edad }}</li>  
+  <li class="list-group-item"><strong>NEE:</strong> {{ estudiante.nee }}</li>
+  <li class="list-group-item"><strong>NEE 2022:</strong> {{ estudiante.nee2022 }}</li>
+  <li class="list-group-item"><strong>NEE 2021:</strong> {{ estudiante.nee2021 }}</li>
+  <li class="list-group-item"><strong>NEE 2020:</strong> {{ estudiante.nee2020 }}</li>
+  <li class="list-group-item"><strong>NEE 2019:</strong> {{ estudiante.nee2019 }}</li>
+  <li class="list-group-item"><strong>NEE 2018:</strong> {{ estudiante.nee2018 }}</li>
+  <li class="list-group-item"><strong>Repitencias:</strong> {{ estudiante.repitencia }}</li>
+  <li class="list-group-item"><strong>Fecha de nacimiento:</strong> {{ estudiante.fecnacimiento }}</li>
+  <li class="list-group-item"><strong>Nacionalidad:</strong> {{ estudiante.nacionalidad }}</li>
+  <li class="list-group-item"><strong>Junaeb:</strong>
+    {% if estudiante.junaeb == 1 %}   Sí   {% else %}     No   {% endif %}
+  
+ <hr>
+  <li class="list-group-item"><strong>1° Apoderado:</strong> {{ estudiante.nomapoderado1 }}</li>
+  <li class="list-group-item"><strong>2° Apoderado:</strong> {{ estudiante.nomapoderado2 }}</li>
+  <li class="list-group-item"><strong>Participacion:</strong> {{ estudiante.participacion }}</li>
+ <li class="list-group-item"><strong>Puntuacion:</strong> {{ estudiante.puntuacion }}</li>
+ <hr>
+ <!-- <li class="list-group-item"><strong>Anamnesis:</strong> {{ estudiante.Anamnesis }}</li>--> 
+  <li class="list-group-item"><strong>Aspecto importante:</strong> {{ estudiante.aspectoimportante }}</li>
+  <li class="list-group-item"><strong>Aspecto paternal:</strong> {{ estudiante.aspectopaternal }}</li>  
+</ul>

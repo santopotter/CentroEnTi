@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="46px" height="47px" viewBox="0 0 46 47" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
+    <title>Group</title>
+    <desc>Created with Sketch.</desc>
+    <g id="chat-2.0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="cha1" transform="translate(-923.000000, -517.000000)">
+            <g id="Group" transform="translate(923.000000, 517.000000)">
+                <path d="M0,46 L0,23 L23,23 L23,46 L0,46 Z" id="Combined-Shape" fill="#FFE300"></path>
+                <path d="M0.00308134287,22.6196529 C0.204158443,10.2178027 10.221112,0.202094089 22.6234491,0.0030201015 L23,0 L23,23 L0,23 L0.00308134287,22.6196529 Z" id="Combined-Shape" fill="#28892B"></path>
+                <path d="M22.5242062,22.9192374 C22.7252833,10.5173872 32.7422369,0.501678541 45.144574,0.302604553 L45.5211248,0.299584452 L45.5211248,23.2995845 L22.5211248,23.2995845 L22.5242062,22.9192374 Z" id="Combined-Shape-Copy-2" fill="#ED0C19" transform="translate(34.021125, 11.799584) rotate(90.000000) translate(-34.021125, -11.799584) "></path>
+                <path d="M22.5242062,45.9192374 C22.7252833,33.5173872 32.7422369,23.5016785 45.144574,23.3026046 L45.5211248,23.2995845 L45.5211248,46.2995845 L22.5211248,46.2995845 L22.5242062,45.9192374 Z" id="Combined-Shape-Copy-4" fill="#2772CC" transform="translate(34.021125, 34.799584) scale(1, -1) rotate(90.000000) translate(-34.021125, -34.799584) "></path>
+                <circle id="Oval" fill="#FFFFFF" cx="23" cy="23" r="19"></circle>
+                <circle id="Oval" fill="#37474F" cx="15" cy="23" r="3"></circle>
+                <circle id="Oval-Copy-2" fill="#37474F" cx="24" cy="23" r="3"></circle>
+                <circle id="Oval-Copy-3" fill="#37474F" cx="32" cy="23" r="3"></circle>
+            </g>
+        </g>
+    </g>
+</svg>

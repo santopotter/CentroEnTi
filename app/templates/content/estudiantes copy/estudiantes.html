@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="{{ url_for('static', filename='js/estudiantes/estudiantes.js')}}"></script>
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Listado de Estudiantes</h1>
+</div>
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_estudiantes"
+            id="form_estudiantes" class="form-horizontal">
+            <div id="divDatos" class="row justify-content-center">
+               <input type="hidden" id="hdnUsuario" name="hdnUsuario" value="{{ session['ursNT'] }}" />
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="inputState" class="form-label">Establecimiento</label>
+                    <div id="selconvenio">
+                        <select class="form-control select-search" id="idconvenio" name="idconvenio" disabled="true"
+                            required="">
+                            <option value="">-- Seleccione una opción --</option>
+                        </select>
+                    </div>
+                </div>
+               
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="tipoRutUsuario" class="form-label">Tipo Rut Usuario</label>
+                    <select class="form-control select-search" id="cboTipoRutUsuario" name="cboTipoRutUsuario"
+                        required="">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="MA10">Rut Mayor 10 millones</option>
+                        <option value="ME10">Rut Menor 10 millones</option>
+                        <option value="FICT">Rut Ficticio</option>
+                    </select>
+                </div>
+             
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                    <label for="tipoUsuario" class="form-label">Tipo de Usuario</label>
+                    <select class="form-control select-search" id="cboTipoUsuario" name="cboTipoUsuario" required="">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="APO">Apoderado</option>
+                        <option value="OPR">Operador</option>
+                        <option value="CON">Contralor</option>
+                        <option value="SUP">Supervisor</option>
+                    </select>
+                </div>
+            </div>
+              <div id="divSend" class="mb-3 row float-right">
+                    <div class="col-sm-12">
+                        <button type="submit" name="procesar" id="procesar" class="btn btn-primary"><i
+                                class="fas fa-sync-alt"></i> Procesar</button>
+                    </div>
+                </div>
+        </form>
+        <div id="loading" class="mx-auto"><img src="{{ url_for('static', filename='img/loading2.gif')}}" width="100"
+                height="100" class="align-middle"></div>
+    </div>
+</div>
+
+<!-- <table border="1">
+    <tr>
+        <th>Nombre</th><th>RUT</th><th>F. Nacimiento</th><th>Nacionalidad</th>
+        {% if current_user.is_authenticated and current_user.es_admin() %}
+        <th>Acciones</th>
+        {% endif %}
+    </tr>
+    {% for est in estudiantes %}
+    <tr>
+        <td>{{ est[1] }}</td><td>{{ est[2] }}</td><td>{{ est[3] }}</td><td>{{ est[4] }}</td>
+        {% if current_user.is_authenticated and current_user.es_admin() %}
+        <td>
+            <a href="{{ url_for('estudiantes.editar_estudiante', id=est[0]) }}">Editar</a> |
+            <a href="{{ url_for('estudiantes.eliminar_estudiante', id=est[0]) }}" onclick="return confirm('¿Eliminar estudiante?');">Eliminar</a>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table> -->
+
+{% endblock %}
+
+

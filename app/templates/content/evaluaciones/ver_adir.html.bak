@@ -1,0 +1,12 @@
+<ul class="list-group">
+  <li class="list-group-item"><strong>Nombre:</strong> {{ adir.nombre_completo }}</li>
+  <li class="list-group-item"><strong>RUT:</strong> {{ adir.rut }}</li>
+  <li class="list-group-item"><strong>Gestion:</strong> {{ adir.gestion }}</li>
+  <li class="list-group-item"><strong>Semestre:</strong> {{ adir.semestre }}</li>
+  <li class="list-group-item"><strong>Rut evaluador:</strong> {{ adir.rut_evaluador }}</li>
+  <li class="list-group-item"><strong>Fecha evaluacion:</strong> {{ adir.fecha_evaluacion }}</li>
+  <li class="list-group-item"><strong>Resultado:</strong> {{ adir.resultado }}</li>
+  <li class="list-group-item"><strong>Observacion:</strong> {{ adir.observacion }}</li>
+  <li class="list-group-item"><strong>Analisis:</strong> {{ adir.analisis }}</li>
+  <li class="list-group-item"><strong>Conclusion:</strong> {{ adir.conclusion }}</li>
+</ul>

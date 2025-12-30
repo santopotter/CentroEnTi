@@ -1,0 +1,221 @@
+<form id="formEditarPda">
+ 
+   <input type="hidden" name="id" value="{{ pda.id_estudiante}}">
+ <div class="row mb-3">
+      <label class="col-sm-3 col-form-label">Nombre completo</label>
+      <div class="col-sm-9">
+      <input type="text" name="nombre_completo" class="form-control" value="{{ pda.nombre_completo }}" readonly>
+      </div>
+   </div>
+  <div  class="row mb-3">
+    <label class="col-sm-3 col-form-label">RUT</label>
+    <div class="col-sm-9"> 
+          <input type="text" name="rut" class="form-control" value="{{ pda.rutdv }}" readonly>
+    </div>
+  </div>  
+   
+<div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Gestión</label>
+    <div class="col-sm-9">
+      <input type="text" name="gestion" class="form-control" value="{{ pda.gestion }}" required>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Semestre</label>
+    <div class="col-sm-9">
+      <input type="text" name="semestre" class="form-control" value="{{ pda.semestre }}" required>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Profesor Jefe</label>
+    <div class="col-sm-9">
+      <input type="text" name="profesor_jefe" class="form-control" value="{{ pda.profesor_jefe }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Profesión 1</label>
+    <div class="col-sm-9">
+      <input type="text" name="profesion1" class="form-control" value="{{ pda.profesion1 }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Asistente Aula</label>
+    <div class="col-sm-9">
+      <input type="text" name="asistente_aula" class="form-control" value="{{ pda.asistente_aula }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Educador/a Diferencial</label>
+    <div class="col-sm-9">
+      <input type="text" name="educador_diferencial" class="form-control" value="{{ pda.educador_diferencial }}">
+    </div>
+  </div>
+  
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Profesión 2</label>
+    <div class="col-sm-9">
+      <input type="text" name="profesion2" class="form-control" value="{{ pda.profesion2 }}">
+    </div>
+  </div>  
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Horario Aula</label>
+    <div class="col-sm-9">
+      <input type="text" name="horario_aula" class="form-control" value="{{ pda.horario_aula }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Horario Recursos</label>
+    <div class="col-sm-9">
+      <input type="text" name="horario_recursos" class="form-control" value="{{ pda.horario_recursos }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipo de Apoyo</label>
+    <div class="col-sm-9">
+      <input type="text" name="tipo_apoyo" class="form-control" value="{{ pda.tipo_apoyo }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Psicólogo</label>
+    <div class="col-sm-9">
+      <input type="text" name="psicologo" class="form-control" value="{{ pda.psicologo }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Horario Psicólogo</label>
+    <div class="col-sm-9">
+      <input type="text" name="horariopsi" class="form-control" value="{{ pda.horariopsi }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipo Apoyo Psicólogo</label>
+    <div class="col-sm-9">
+      <input type="text" name="tipo_apoyo_psi" class="form-control" value="{{ pda.tipo_apoyo_psi }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Fonoaudiólogo</label>
+    <div class="col-sm-9">
+      <input type="text" name="fonoaudiologo" class="form-control" value="{{ pda.fonoaudiologo }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Horario Fonoaudiólogo</label>
+    <div class="col-sm-9">
+      <input type="text" name="horariofono" class="form-control" value="{{ pda.horariofono }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipo Apoyo Fono</label>
+    <div class="col-sm-9">
+      <input type="text" name="tipo_apoyo_fono" class="form-control" value="{{ pda.tipo_apoyo_fono }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Terapeuta Ocupacional</label>
+    <div class="col-sm-9">
+      <input type="text" name="tocupacional" class="form-control" value="{{ pda.tocupacional }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Horario Terapia Ocupacional</label>
+    <div class="col-sm-9">
+      <input type="text" name="horariotocup" class="form-control" value="{{ pda.horariotocup }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Tipo Apoyo TO</label>
+    <div class="col-sm-9">
+      <input type="text" name="tipo_apoyo_tocup" class="form-control" value="{{ pda.tipo_apoyo_tocup }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Pre Información</label>
+    <div class="col-sm-9">
+      <input type="text" name="pre_informacion" class="form-control" value="{{ pda.pre_informacion }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Forma de Respuesta</label>
+    <div class="col-sm-9">
+      <input type="text" name="forma_respuesta" class="form-control" value="{{ pda.forma_respuesta }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Entorno</label>
+    <div class="col-sm-9">
+      <input type="text" name="entorno" class="form-control" value="{{ pda.entorno }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Organización TH</label>
+    <div class="col-sm-9">
+      <input type="text" name="org_th" class="form-control" value="{{ pda.org_th }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Grado/Nivel de Competencia</label>
+    <div class="col-sm-9">
+      <input type="text" name="grad_niv_comp" class="form-control" value="{{ pda.grad_niv_comp }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Priorización de Objetivos</label>
+    <div class="col-sm-9">
+      <input type="text" name="prio_obj" class="form-control" value="{{ pda.prio_obj }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Temporalización</label>
+    <div class="col-sm-9">
+      <input type="text" name="temporalizacion" class="form-control" value="{{ pda.temporalizacion }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Enriquecimiento</label>
+    <div class="col-sm-9">
+      <input type="text" name="enriquecimiento" class="form-control" value="{{ pda.enriquecimiento }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <label class="col-sm-3 col-form-label">Eliminación</label>
+    <div class="col-sm-9">
+      <input type="text" name="eliminacion" class="form-control" value="{{ pda.eliminacion }}">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-sync-alt"></i> Actualizar
+      </button>
+    </div>
+  </div>
+
+  </form>

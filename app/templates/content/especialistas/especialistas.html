@@ -1,0 +1,134 @@
+<meta charset="utf-8">
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Listado de Especialistas</h2>
+    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalEspecialista" onclick="abrirModalAgregar()">
+        Nuevo Especialista
+    </button>
+
+    <table id="tablaEspecialistas" class="table table-bordered table-striped" style="width:100%">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>RUT</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Modal para agregar/editar -->
+<div class="modal fade" id="modalEspecialista" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloModal">Agregar Especialista</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formEspecialista">
+          <input type="hidden" id="id_especialista" />
+          <div class="mb-3">
+            <label for="nombre_completo" class="form-label">Nombre</label>
+            <input type="text" id="nombre_completo" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="rut" class="form-label">RUT</label>
+            <input type="text" id="rut" class="form-control" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnGuardar">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- DataTables CSS y JS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css"/>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<!-- Bootstrap (necesario para modales si no está ya en base.html) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let tabla;
+
+$(document).ready(function () {
+    tabla = $('#tablaEspecialistas').DataTable({
+        ajax: { url: "/listado_especialistas_todos", dataSrc: "data" },
+        columns: [
+            { data: "nombre_especialista" },
+            { data: "rut" },
+            {
+                data: null,
+                render: function (data, type, row) {
+                    return `
+                        <button class="btn btn-sm btn-warning" onclick="abrirModalEditar(${row.id_especialista}, '${row.nombre_especialista}', '${row.rut}')">Editar</button>
+                    `;
+                }
+            }
+        ],
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50, 100],
+        language: { url: "//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json" },
+        responsive: true
+    });
+
+    // Guardar especialista (Agregar o Editar)
+    $('#btnGuardar').on('click', function () {
+        const id = $('#id_especialista').val();
+        const nombre = $('#nombre_completo').val();
+        const rut = $('#rut').val();
+
+        if (!nombre || !rut) {
+            alert("Debe ingresar todos los campos");
+            return;
+        }
+
+        const url = id ? `/editar_especialista/${id}` : "/agregar_especialista";
+        const data = JSON.stringify({ nombre_completo: nombre, rut: rut });
+
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: data,
+            contentType: "application/json",
+            success: function (resp) {
+                alert(resp.mensaje);
+                $('#modalEspecialista').modal('hide');
+                tabla.ajax.reload();
+            },
+            error: function (xhr) {
+                alert("Error: " + xhr.responseJSON.mensaje);
+            }
+        });
+    });
+});
+
+// Abrir modal para agregar
+function abrirModalAgregar() {
+    $('#tituloModal').text("Agregar Especialista");
+    $('#id_especialista').val('');
+    $('#nombre_completo').val('');
+    $('#rut').val('');
+}
+
+// Abrir modal para editar
+function abrirModalEditar(id, nombre, rut) {
+    $('#tituloModal').text("Editar Especialista");
+    $('#id_especialista').val(id);
+    $('#nombre_completo').val(nombre);
+    $('#rut').val(rut);
+    $('#modalEspecialista').modal('show');
+}
+</script>
+
+{% endblock %}

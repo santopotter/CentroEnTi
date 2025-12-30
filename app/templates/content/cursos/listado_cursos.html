@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+ 
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Listado de Cursos</h1>
+</div>
+<div class="card-header">
+    <div class="row card " id="log">
+        <form action="javascript:void()" method="post" class="was-validated card-body col-xl-12 col-md-12 mb-12" name="form_listacursos"
+            id="form_listacursos" class="form-horizontal">
+            <div id="divDatos" class="row justify-content-center">
+              
+               <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                     <label for="inputState" class="form-label">Establecimiento</label>
+                    <div id="selestablecimiento">
+                        <select class="form-control select-search" id="idestablecimiento" name="idestablecimiento" 
+                            required="">
+                            <option value="">-- Seleccione una opción --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 text-end">
+                    <br>
+                     <button type="submit" name="procesar" id="procesar" class="btn btn-primary"><i
+                                class="fas fa-sync-alt"></i> Procesar</button>
+                </div>
+            </div>
+                  
+        </form>
+      <div class="row" id="loading">
+              <div  class="d-flex justify-content-center">
+                <img src="{{ url_for('static', filename='img/loading2.gif')}}" width="50"  height="50" class="align-middle" >
+              </div>
+     </div>
+
+    </div>
+    <div class="row card mt-3">
+  <div class="col text-end">
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalNuevoCurso">
+      <i class="fas fa-plus"></i> Nuevo Curso
+    </button>
+  </div>
+</div>
+
+    <div class="row card " >
+      <table id="tablaCursos" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sigla</th>
+                    <th>Descripción</th>
+                      <th>Responsable</th>
+                </tr>
+            </thead>
+            <tbody>
+               
+            </tbody>
+        </table>
+        </div>
+</div>
+<!-- Modal Nuevo Curso -->
+<div class="modal fade" id="modalNuevoCurso" tabindex="-1" aria-labelledby="modalNuevoCursoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalNuevoCursoLabel">Agregar Nuevo Curso</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="form_nuevocurso">
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label for="sigla" class="form-label">Sigla</label>
+              <input type="text" class="form-control" id="sigla" name="sigla" required>
+            </div>
+            <div class="col-md-4">
+              <label for="descripcion" class="form-label">Descripción</label>
+              <input type="text" class="form-control" id="descripcion" name="descripcion" required>
+            </div>
+            <div class="col-md-4">
+              <label for="responsable" class="form-label">Responsable</label>
+              <input type="text" class="form-control" id="responsable" name="responsable" required>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" form="form_nuevocurso" class="btn btn-success">
+          <i class="fas fa-save"></i> Guardar Curso
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 
+<div class="mt-4">
+  <nav>
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if num == pagina %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">{{ num }}</a>
+        </li>
+    </ul>
+  </nav>
+</div> -->
+</div> <!-- cierra container -->
+
+
+
+ <script src="{{ url_for('static', filename='js/cursos/listado_cursos.js') }}"></script>
+{% endblock %}
+

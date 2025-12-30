@@ -1,0 +1,30 @@
+
+<form id="formAgregarEstudiante">
+  <div class="mb-3">
+    <label>Nombre completo</label>
+    <input type="text" name="nombre_completo" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>RUT</label>
+    <input type="text" name="rut" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Fecha de nacimiento</label>
+    <input type="date" name="fecnacimiento" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Nacionalidad</label>
+    <input type="text" name="nacionalidad" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+<script>
+  $('#formAgregarEstudiante').submit(function(e) {
+    e.preventDefault();
+    $.post('/estudiantes/agregar', $(this).serialize(), function(data) {
+      alert("Estudiante agregado correctamente.");
+      location.reload();
+    });
+  });
+</script>
